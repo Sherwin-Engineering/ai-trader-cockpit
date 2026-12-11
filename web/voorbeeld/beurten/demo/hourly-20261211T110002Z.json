@@ -14,7 +14,17 @@
   "model": "gpt-6.1-sol",
   "redeneerniveau": "xhigh",
   "besluit": "WAIT",
-  "aanvragen": []
+  "aanvragen": [],
+  "technische_problemen": [
+   {
+    "wat": "Indicatorscan over het universum (H1, H4, D1)",
+    "foutmelding": "Onvolledig: 9 van 28 rijen ontbreken.",
+    "gevolg": "Geen conclusie getrokken uit de ontbrekende rijen; geen order.",
+    "uit": [
+     "dagboek"
+    ]
+   }
+  ]
  },
  "stappen": [
   {

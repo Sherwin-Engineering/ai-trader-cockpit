@@ -198,6 +198,24 @@ code { font: 500 11px/1.3 var(--mono); color: var(--sub); background: var(--vlak
 .aanvraag-details { font-size: 12px; color: var(--sub); margin-top: 2px; }
 .aanvraag-antwoord { margin-top: 4px; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; }
 
+/* ------------------------------------------------------------ technische problemen van een beurt */
+.problemen { border-radius: 8px; padding: 10px 12px; border: 1px solid var(--lijn); }
+.problemen-kop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+.problemen-aantal { font-weight: 600; letter-spacing: 0.02em; }
+.problemen p { margin-top: 3px; color: var(--sub); font-size: 12px; }
+.problemen-geen { background: var(--kaart); }
+.problemen-geen .problemen-aantal { color: var(--ok); }
+.problemen-onbekend { background: var(--vlak); border-style: dashed; border-color: var(--lijn-donker); }
+.problemen-onbekend .problemen-aantal { color: var(--letop-tekst); }
+.problemen-wel { background: var(--letop-zacht); border: 1px solid var(--letop); border-left-width: 4px; }
+.problemen-wel .problemen-kop { color: var(--letop-tekst); font-size: 12px; }
+.problemen-wel .problemen-aantal { background: var(--letop); color: #fff; border-radius: 10px; padding: 0 7px; }
+.problemen-wel ol { margin-top: 6px; }
+.problemen-wel li + li { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(217, 146, 46, 0.35); }
+.problemen-wel li strong { font-size: 14px; }
+.problemen-label { display: inline-block; min-width: 92px; margin-right: 6px; font-size: 11px; color: var(--letop-tekst); text-transform: uppercase; letter-spacing: 0.04em; }
+.problemen-uit { font-size: 11px; color: var(--sub); margin-top: 2px; }
+
 /* ------------------------------------------------------------ overzicht */
 .geld { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; align-items: start; }
 .geld-groot { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
@@ -260,6 +278,10 @@ code { font: 500 11px/1.3 var(--mono); color: var(--sub); background: var(--vlak
 .uurblok-geen { border: 1px dashed var(--lijn-donker); }
 .uurblok-toekomst { border: 1px solid var(--lijn); }
 .uurblok-nu { box-shadow: inset 0 0 0 2px var(--accent); }
+/* Technisch probleem in de beurt: een donker hoekje, zichtbaar op elke kleur. */
+.uurblok.heeft-probleem { position: relative; overflow: hidden; }
+.uurblok.heeft-probleem::after { content: ""; position: absolute; top: 0; right: 0; border-style: solid; border-width: 0 9px 9px 0; border-color: transparent var(--inkt) transparent transparent; filter: drop-shadow(-1px 1px 0 rgba(255, 255, 255, 0.9)); }
+.uren-compact .uurblok.heeft-probleem::after { border-width: 0 7px 7px 0; }
 .uurblok.is-dit-uur:not(.uurblok-nu) { box-shadow: inset 0 -2px 0 var(--inkt); }
 .uur:hover .uurblok { filter: brightness(0.93); }
 .uur.is-gekozen .uurblok { outline: 2px solid var(--inkt); outline-offset: 1px; }
@@ -384,8 +406,9 @@ summary { cursor: pointer; color: var(--sub); }
 /* ------------------------------------------------------------ telefoon: één kolom, de dringendste kamer eerst */
 @media (max-width: 760px) {
   body { height: auto; min-height: 100dvh; display: block; font-size: 14px; }
-  .balk { flex-wrap: wrap; gap: 8px; padding: 8px 12px; }
-  .balk-links { flex: 1; }
+  .balk { flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; }
+  .balk-links { order: 1; flex: 1 1 100%; justify-content: space-between; }
+  .balk-rechts { order: 2; flex: 1 1 100%; justify-content: space-between; }
   .balk-midden { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }
   .balk-midden::-webkit-scrollbar { display: none; }
   .balk-tekst { max-width: 30ch; }
@@ -400,11 +423,13 @@ summary { cursor: pointer; color: var(--sub); }
   .tegel-naam { flex: 1; }
   .statuszin { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
   .tegel-rustig .statuszin { font-weight: 500; }
-  .tabs { padding: 0 6px; }
+  .tabs { padding: 0 6px; -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); }
+  .lijn-labels { height: 32px; }
+  .lijn-label-start { top: 15px; }
   .tab { padding: 10px 9px 11px; }
   .tegel-lichaam { overflow: visible; padding: 14px; }
   .tegel-strook { padding: 8px 14px 12px; border-radius: 0 0 var(--straal) var(--straal); }
-  .minuut-kop { top: 0; }
+  .minuut-kop { position: static; }
   .geld { grid-template-columns: 1fr 1fr; }
   .geld-hoofd { grid-column: 1 / -1; }
   .meters { grid-template-columns: 1fr; gap: 10px; }

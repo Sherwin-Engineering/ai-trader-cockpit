@@ -4,7 +4,7 @@
 import { el } from '../dom.js';
 import { aanraakbaar } from '../herkomst.js';
 import { beurtenVan } from '../afleiden.js';
-import { aanvraagKaart, bronregel, leegte, oudLabel } from '../delen.js';
+import { aanvraagKaart, bronregel, leegte, oudLabel, problemenBlok } from '../delen.js';
 import { besluitInhoud } from './besluit.js';
 import { besluitNaam, dag, dagTijd, duur, eindstatusNaam, gereedschapNaam, leeftijd, tijd, tijdOfDag, tijdSec } from '../opmaak.js';
 
@@ -175,6 +175,7 @@ export function teken(ctx) {
         ` · ${meervoudStappen(lw.stappen.length)}`),
       el('p', { class: 'zacht live-model' }, 'Model volgens de beurt zelf: ',
         aanraakbaar(el('span', { class: 'w', tekst: `${lw.model ?? 'onbekend'}${lw.redeneerniveau ? ` · ${lw.redeneerniveau}` : ''}` }), { titel: 'Model van de lopende beurt', paden: [live.pad] })),
+      problemenBlok(lw.technische_problemen, { loopt: true }),
       el('p', { class: 'zacht', tekst: 'Nieuwste minuut bovenaan.' }),
       stappenLijst(lw.stappen, ctx, true),
       bronregel(ctx, 'live'));
@@ -206,7 +207,7 @@ export function teken(ctx) {
       })),
     ];
   }
-  return el('div', { class: 'weergave-live' }, kop, beurtKop, lichaam);
+  return el('div', { class: 'weergave-live' }, kop, beurtKop, beurt ? problemenBlok(beurt.technische_problemen, { loopt: beurt.staat === 'loopt' }) : null, lichaam);
 }
 
 function meervoudStappen(n) { return meervoud(n, 'stap', 'stappen'); }

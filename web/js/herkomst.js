@@ -3,7 +3,7 @@
 
 import { el, leeg } from './dom.js';
 import { blokStaat } from './afleiden.js';
-import { dagTijd, leeftijd, tijdSec } from './opmaak.js';
+import { dagTijd, leeftijd, tijdSec, tussenpoos } from './opmaak.js';
 
 const beschrijvingen = new WeakMap();
 
@@ -28,7 +28,7 @@ function bronDeel(stand, pad) {
   if (bron) rij('Plek', `${SOORT[bron.soort] ?? bron.soort} · ${bron.plek}`);
   if (blok?.gemeten_op) rij('Gemeten', `${dagTijd(blok.gemeten_op)}:${tijdSec(blok.gemeten_op).slice(-2)} · ${leeftijd(s.leeftijd_s)} geleden`);
   if (blok?.gelezen_op) rij('Gelezen', `${tijdSec(blok.gelezen_op)} door de verzamelaar`);
-  if (bron) rij('Verversing', `elke ${leeftijd(bron.verversing_s)} · verouderd na ${leeftijd(bron.max_leeftijd_s)}`);
+  if (bron) rij('Verversing', `elke ${tussenpoos(bron.verversing_s)} · verouderd na ${tussenpoos(bron.max_leeftijd_s)}`);
   if (s.staat === 'ok') rij('Staat', 'vers', 'is-ok');
   else if (s.staat === 'verouderd') rij('Staat', `verouderd${s.sinds ? ` sinds ${dagTijd(s.sinds)}` : ''}. ${s.melding ?? ''}`.trim(), 'is-letop');
   else rij('Staat', `onbekend. ${s.melding ?? ''}`.trim(), 'is-letop');

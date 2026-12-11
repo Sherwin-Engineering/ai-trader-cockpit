@@ -85,6 +85,12 @@ export function leeftijd(seconden) {
   return `${Math.round(u / 24)} dagen`;
 }
 
+/** Een ingestelde tussenpoos, precies: "15 s", "90 s", "5 min". */
+export function tussenpoos(seconden) {
+  if (seconden == null) return STREEP;
+  return seconden >= 120 && seconden % 60 === 0 ? `${seconden / 60} min` : `${seconden} s`;
+}
+
 /** "over 42 min" of "over 2 u 05 min"; in het verleden: "nu". */
 export function over(doelMs, nuMs) {
   const s = (ms(doelMs) - nuMs) / 1000;

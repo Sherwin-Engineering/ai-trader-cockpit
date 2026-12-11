@@ -97,6 +97,8 @@ function laatsteBeurt(ctx) {
   stukken.push(b.staat === 'loopt' ? 'loopt nu' : b.staat === 'onvolledig' ? `onvolledig (${b.eindstatus ?? 'geen eindstatus'})` : eindstatusNaam(b.eindstatus));
   if (b.besluit) stukken.push(`besluit: ${besluitNaam(b.besluit)}`);
   if (b.aanvragen.length) stukken.push(`${ja} toegestaan${nee ? `, ${nee} geweigerd` : ''}`);
+  const problemen = b.technische_problemen?.length ?? 0;
+  if (problemen) stukken.push(`${problemen} ${problemen === 1 ? 'technisch probleem' : 'technische problemen'}`);
   return el('p', { class: 'laatste' }, 'Laatste beurt: ', w(ctx, 'beurten', 'Laatste beurt', () => stukken.join(' · ')), ' ',
     el('button', { type: 'button', class: 'knop-tekst', tekst: 'stappen', op: { click: () => ctx.naarLive(b.id) } }));
 }

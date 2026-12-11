@@ -10,7 +10,8 @@ import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const UIT = join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'voorbeeld');
+// Een andere map kan met VOORBEELD_UIT (gebruikt door de tests om te zien of web/voorbeeld bij is).
+const UIT = process.env.VOORBEELD_UIT ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'web', 'voorbeeld');
 const z = (dagTijd) => `2026-12-${dagTijd.replace(' ', 'T')}Z`; // z('11 12:18:20')
 const NU = z('11 12:18:20');
 const ms = (iso) => Date.parse(iso);
@@ -77,8 +78,12 @@ function beurt(kamerPrefix, start, eind, o = {}) {
     model: o.model ?? 'gpt-6.1-sol', redeneerniveau: o.redeneerniveau ?? 'xhigh',
     besluit: o.besluit === undefined ? 'WAIT' : o.besluit,
     aanvragen: o.aanvragen ?? [],
+    // Een nette beurt schreef "geen"; een afgebroken of lopende beurt heeft de kop (nog) niet: null.
+    technische_problemen: o.problemen !== undefined ? o.problemen : eind && (o.staat ?? 'klaar') === 'klaar' ? [] : null,
   };
 }
+const BEIDE = ['dagboek', 'verslag'];
+const probleem = (wat, foutmelding, gevolg, uit = BEIDE) => ({ wat, foutmelding, gevolg, uit });
 /** Alle hele uren (UTC) van `van` t/m vlak voor `tot`. */
 function uren(van, tot) {
   const lijst = [];
@@ -99,7 +104,7 @@ function kamer1() {
   const id = 'kamer1';
   const b = (naam, waarden, oud) => blok(`${id}.${naam}`, waarden, oud);
   const beurten = [
-    beurt(id, z('11 08:14:17'), z('11 08:22:11'), { besluit: 'WAIT' }),
+    beurt(id, z('11 08:14:17'), z('11 08:22:11'), { besluit: 'WAIT', problemen: [probleem('Rekeningstand bij de broker opvragen', 'Lege brokerdata; de laatste rekeningstand is van gisteren.', 'Geen trade overwogen. Alleen kalender en marktnieuws gelezen.')] }),
   ];
   const metBeurt = new Set(beurten.map((x) => x.gepland_op));
   const overgeslagen = uren(VENSTER_VAN, NU).filter((u) => !metBeurt.has(u)).map((u) => (
@@ -190,6 +195,8 @@ function kamer3() {
     const o = { model: 'gpt-6-luna', redeneerniveau: 'max', aanvragen: A[sleutel] ?? [] };
     if (A[sleutel]?.some((x) => x.toegestaan && x.actie === 'PLACE')) o.besluit = 'TRADE';
     if (sleutel === '10 19') { o.staat = 'onvolledig'; o.eindstatus = 'TIMEOUT'; o.besluit = null; }
+    if (sleutel === '10 15') o.problemen = [probleem('Koers van US100.cash bij de broker', 'QUOTE_STALE: de koers was ouder dan de bewaker toestaat.', 'Verkooporder geweigerd; geen nieuwe poging in deze beurt.')];
+    if (sleutel === '11 10') o.problemen = [probleem('Koers van US500.cash bij de broker', 'QUOTE_STALE: de koers was ouder dan de bewaker toestaat.', 'Kooplimiet geweigerd; twee uur later opnieuw aangevraagd met een verse koers.')];
     if (ms(eind) > ms(NU)) continue;
     const einde = sleutel === '10 19' ? plus(u, 1502) : sleutel === '11 12' ? z('11 12:09:14') : eind;
     beurten.push(beurt(id, start, einde, o));
@@ -387,6 +394,10 @@ function demo() {
     '09 12': ['COMPLETE', 'MANAGE'], '09 13': ['COMPLETE', 'TRADE'], '09 14': ['COMPLETE', 'MANAGE'], '09 20': ['COMPLETE', 'MANAGE'],
     '10 06': ['KILLED', 'WAIT'], '11 10': ['ERROR', 'WAIT'], '11 11': ['INCOMPLETE', 'WAIT'],
   };
+  const PROBLEMEN = {
+    '09 20': [probleem('Vervallen GBPAUD-order intrekken', 'UNSUPPORTED_MANAGEMENT_FIELD, daarna RESOURCE_NOT_IN_BOUND_ACCOUNT.', 'De order bleek al vervallen. De positie is daarna gewoon gesloten.')],
+    '11 11': [probleem('Indicatorscan over het universum (H1, H4, D1)', 'Onvolledig: 9 van 28 rijen ontbreken.', 'Geen conclusie getrokken uit de ontbrekende rijen; geen order.', ['dagboek'])],
+  };
   const GEEN = new Set(['09 00', '09 01', '09 02', '09 03', '09 04', '09 05', '09 06', '09 15', '09 16', '09 17', '09 18', '09 19', '11 09']);
   const beurten = [];
   for (const u of uren(z('08 23:00:00'), z('11 12:00:00'))) {
@@ -395,7 +406,7 @@ function demo() {
     const [eindstatus, besluit, vertraging] = ECHT[sleutel] ?? ['COMPLETE', 'WAIT'];
     const start = plus(u, (vertraging ?? 0) + 1 + (Number(u.slice(11, 13)) % 5));
     const duur = eindstatus === 'KILLED' ? 372 : eindstatus === 'COMPLETE' ? 470 + ((Number(u.slice(11, 13)) * 53) % 160) : 905;
-    beurten.push(beurt(id, start, plus(start, duur), { staat: eindstatus === 'COMPLETE' ? 'klaar' : 'onvolledig', eindstatus, besluit, aanvragen: A[sleutel] ?? [] }));
+    beurten.push(beurt(id, start, plus(start, duur), { staat: eindstatus === 'COMPLETE' ? 'klaar' : 'onvolledig', eindstatus, besluit, aanvragen: A[sleutel] ?? [], problemen: PROBLEMEN[sleutel] }));
     if (sleutel === '10 06') beurten.push(beurt(id, z('10 06:06:24'), z('10 06:15:02'), {}));
   }
   const vorigeBeurt = beurten.at(-1); // de onvolledige beurt van 12:00 Nederlandse tijd
@@ -441,7 +452,7 @@ function demo() {
       punten,
       dagstarten: [['08', 10000], ['09', 9998.04], ['10', 10038.82], ['11', 10038.82]].map(([d, v]) => ({ dag: `2026-12-${d}`, begint_op: z(`${pad2(Number(d) - 1)} 23:00:00`), vermogen: v })),
     }, 31),
-    live: b('live', { beurt_id: 'hourly-20261211T120003Z', gestart_op: z('11 12:00:03'), model: 'gpt-6.1-sol', redeneerniveau: 'xhigh', stappen: [...stappen, bezig] }, 1),
+    live: b('live', { beurt_id: 'hourly-20261211T120003Z', gestart_op: z('11 12:00:03'), model: 'gpt-6.1-sol', redeneerniveau: 'xhigh', stappen: [...stappen, bezig], technische_problemen: null }, 1),
     besluit: b('besluit', {
       beurt_id: vorigeBeurt.id, vastgelegd_op: z('11 11:14:36'), actie: 'WAIT',
       reden: 'Geen order: een deel van de brokerkoersen was verouderd en de TA-scan was onvolledig. Kalender gelezen; geen nieuwe positie vóór de Amerikaanse producentenprijzen van 14:30.',
@@ -610,7 +621,7 @@ const rapportBezig = stap(plus(NU, 20), null, 'report_write', {});
 const rapportKlaar = { ...rapportBezig, klaar_op: plus(NU, 25), staat: 'klaar', details: { tekst: SAMENVATTING } };
 const eindStap = stap(plus(NU, 31), 1, 'beurt', { tekst: 'Beurt afgerond.' });
 const eindTijd = plus(NU, 32);
-const klaarBeurt = { ...lopend, geeindigd_op: eindTijd, staat: 'klaar', eindstatus: 'COMPLETE', besluit: 'WAIT' };
+const klaarBeurt = { ...lopend, geeindigd_op: eindTijd, staat: 'klaar', eindstatus: 'COMPLETE', besluit: 'WAIT', technische_problemen: [] };
 const naBeurten = { ...d.kamer.beurten, gemeten_op: eindTijd, gelezen_op: eindTijd, waarden: { ...d.kamer.beurten.waarden, beurten: [...d.kamer.beurten.waarden.beurten.slice(0, -1), klaarBeurt] } };
 const naBesluit = { ...d.kamer.besluit, gemeten_op: eindTijd, gelezen_op: eindTijd, waarden: { beurt_id: lopend.id, vastgelegd_op: plus(NU, 6), ...DEMO_BESLUIT } };
 const naLive = { ...d.kamer.live, gemeten_op: eindTijd, gelezen_op: eindTijd, waarden: null };
@@ -658,7 +669,7 @@ const verslagen = [
   verslagen.push(verslag('demo', b, s, { eindstatus: b.eindstatus, besluit: 'WAIT', duur_s: 905, tellingen: tel(s), tekst: null }));
 }
 
-rmSync(UIT, { recursive: true, force: true });
+if (!process.env.VOORBEELD_UIT) rmSync(UIT, { recursive: true, force: true }); // alleen de eigen map wordt eerst leeggemaakt
 mkdirSync(UIT, { recursive: true });
 const schrijf = (pad, inhoud) => { mkdirSync(dirname(join(UIT, pad)), { recursive: true }); writeFileSync(join(UIT, pad), JSON.stringify(inhoud, null, 1) + '\n'); };
 schrijf('snapshot.json', momentopname);

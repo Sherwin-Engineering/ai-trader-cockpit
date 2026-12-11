@@ -16,7 +16,7 @@ const BEGIN = '<!-- velden:begin (gemaakt door hulp/contract-doc.mjs; alleen de 
 const EIND = '<!-- velden:eind -->';
 const KAMERBLOKKEN = ['instellingen', 'klok', 'noodstop', 'bewaker', 'rekening', 'markt', 'posities', 'beurten', 'handelingen', 'vermogensreeks', 'live', 'besluit', 'strategie'];
 const BOVENBLOKKEN = ['kuma', 'tests', 'meldingen'];
-const VORMEN = ['beurt', 'aanvraag', 'stap', 'besluit', 'kandidaat', 'belemmering', 'samenvatting'];
+const VORMEN = ['beurt', 'aanvraag', 'probleem', 'stap', 'besluit', 'kandidaat', 'belemmering', 'samenvatting'];
 
 const TYPENAAM = { string: 'tekst', number: 'getal', integer: 'geheel getal', boolean: 'ja/nee', object: 'object', array: 'lijst' };
 

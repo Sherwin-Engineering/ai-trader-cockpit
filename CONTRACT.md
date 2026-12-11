@@ -73,7 +73,8 @@ De voorkant rekent alleen met waarden uit het contract en laat bij aanraken zien
 | Model wijkt af | `instellingen.model`/`redeneerniveau` verschilt van het model van de laatste of lopende beurt |
 | Kleur van een uurblok | uit `beurten`: loopt nu · bewaker weigerde · onvolledig · klaar · overgeslagen |
 | Bolletjes in de tijdlijn | uit `handelingen`; winst of verlies uit `resultaat_usd` |
-| Statuszin en kleur van de tegel | de zwaarste van: geen verbinding, noodstop, rem geraakt, verouderde of onbekende bron, doelslot, vastgelopen beurt, weigering in de laatste beurt, onvolledige beurt, Kuma neer, lopende beurt |
+| Markering "technisch probleem" op een uurblok | de beurt van dat uur heeft minstens één regel in `technische_problemen` |
+| Statuszin en kleur van de tegel | de zwaarste van, in deze volgorde. Rood: geen verbinding, noodstop, rem geraakt, bewaker niet actief, Kuma neer voor deze kamer. Goud: doelslot bereikt. Oranje: onbekende of verouderde bron, vastgelopen beurt, rem bijna geraakt, weigering in de laatste beurt, onvolledige laatste beurt, klok uit, model wijkt onverwacht af. Blauw: er loopt een beurt. Anders grijs. |
 
 ## 6. Versies en contracttests
 
@@ -99,12 +100,13 @@ Kort, per soort bron. De precieze velden staan in de tabellen bij [Velden](#9-ve
 | 10 | Per kamer: het vermogen in de tijd sinds het begin van de fase, en per handelsdag de dagbasis | Grafiek | 60 s |
 | 11 | Per kamer: de lopende beurt stap voor stap, **niet afgeschermd**: per gereedschap welke markten, periodes en indicatoren, welke nieuwskoppen, welke artikelen (volledig gelezen of niet), welke zoekopdrachten, de kandidaten met reden, elke aanvraag met het antwoord van de bewaker, en de eindsamenvatting | Live | per stap, binnen 2 s |
 | 12 | Per kamer en beurt: hetzelfde als 11 voor een afgeronde beurt | terugkijken vanuit de tijdlijn; de proef "klopt het exact met wat er gebeurde" | op aanvraag |
-| 13 | Per kamer: het laatst vastgelegde besluit (actie, reden, horizon, kandidaten, belemmeringen) | Besluit | 15 s |
-| 14 | Per kamer: het universum (klassen en markten), de instructie (versie, datum, vingerafdruk, kernregels letterlijk), sinds wanneer dit geldt en de wijzigingsgeschiedenis | Strategie | 60 s |
-| 15 | Uptime Kuma: alle monitors met stand, sinds wanneer, laatste controle, reactietijd, bericht, en bij welke kamer een monitor hoort | bovenbalk, lampje Kuma, melding | 30 s |
-| 16 | De achtergrondtests: naam, stand, voortgang, laatste bericht | bovenbalk | 15 s |
-| 17 | De meldingen van de bewakers over alle kamers (soort, code, Nederlandse tekst) | bovenbalk, browsermeldingen | 5 s |
-| 18 | Leesrechten voor één aparte gebruiker die alleen mag lezen, en een alleen-lezen ingang bij Kuma | de verzamelaar | eenmalig |
+| 13 | Per kamer en beurt: wat de trader onder de kop **TECHNISCHE PROBLEMEN** schreef in zijn dagboek en in zijn verslag (wat faalde, foutmelding, gevolg), letterlijk; of dat hij "geen" schreef; of dat de kop ontbreekt | bovenaan in Live, markering in de tijdlijn | 15 s (met de beurten) |
+| 14 | Per kamer: het laatst vastgelegde besluit (actie, reden, horizon, kandidaten, belemmeringen) | Besluit | 15 s |
+| 15 | Per kamer: het universum (klassen en markten), de instructie (versie, datum, vingerafdruk, kernregels letterlijk), sinds wanneer dit geldt en de wijzigingsgeschiedenis | Strategie | 60 s |
+| 16 | Uptime Kuma: alle monitors met stand, sinds wanneer, laatste controle, reactietijd, bericht, en bij welke kamer een monitor hoort | bovenbalk, lampje Kuma, melding | 30 s |
+| 17 | De achtergrondtests: naam, stand, voortgang, laatste bericht | bovenbalk | 15 s |
+| 18 | De meldingen van de bewakers over alle kamers (soort, code, Nederlandse tekst) | bovenbalk, browsermeldingen | 5 s |
+| 19 | Leesrechten voor één aparte gebruiker die alleen mag lezen, en een alleen-lezen ingang bij Kuma | de verzamelaar | eenmalig |
 
 ## 8. Open vragen aan Surgical
 
@@ -123,6 +125,7 @@ Kort, per soort bron. De precieze velden staan in de tabellen bij [Velden](#9-ve
 13. **Overgeslagen uren.** Is ergens vastgelegd waarom een uur geen beurt had (klok uit, markt dicht, noodstop)? Anders toont de tijdlijn "geen beurt, reden onbekend".
 14. **Verzamelaar.** Mijn voorstel: Python 3, alleen de standaardbibliotheek, één bestand plus instellingenbestand, eigen gebruiker met alleen leesrechten. Staat er Python 3.11 of nieuwer op de VPS, en is dat akkoord?
 15. **Verversing.** De tijden bij elk blok zijn een voorstel. Zeg waar een bron minder vaak schrijft dan ik aanneem; dan zetten we `max_leeftijd_s` daar ruimer, zodat "verouderd" alleen verschijnt als er echt iets mis is.
+16. **Technische problemen.** Hoe ziet de kop TECHNISCHE PROBLEMEN er precies uit in het dagboek en in het verslag van de trader: één regel per probleem, met vaste onderdelen (wat faalde, foutmelding, gevolg)? Zo ja, dan neemt de verzamelaar die drie onderdelen letterlijk over. Is het vrije tekst, dan komt de hele regel in `wat` en blijven `foutmelding` en `gevolg` leeg. Schrijft de trader letterlijk "geen" als er niets was? Alleen dan toont de Cockpit "geen"; ontbreekt de kop, dan toont hij "onbekend".
 
 ## 9. Velden
 
@@ -389,6 +392,7 @@ De beurt die nu loopt, stap voor stap. Nieuwe stappen komen ook los binnen via d
 | `model` | tekst, of leeg | Model van deze beurt. |  |
 | `redeneerniveau` | tekst, of leeg | Redeneerniveau van deze beurt. |  |
 | `stappen` | lijst van → stap | Alle stappen tot nu toe, in volgorde. |  |
+| `technische_problemen` | lijst van → probleem, of leeg | Wat de trader tot nu toe onder de kop TECHNISCHE PROBLEMEN schreef. null zolang hij dagboek en verslag van deze beurt nog niet geschreven heeft. |  |
 
 #### besluit — Laatste besluit
 
@@ -510,6 +514,7 @@ Eén beurt van de uurklok.
 | `redeneerniveau` | tekst, of leeg | Redeneerniveau van deze beurt, uit het eigen beurtverslag. |  |
 | `besluit` | tekst, of leeg | Besluit van de beurt, ruwe code: WAIT, TRADE of MANAGE. |  |
 | `aanvragen` | lijst van → aanvraag | Alle aanvragen aan de bewaker in deze beurt. |  |
+| `technische_problemen` | lijst van → probleem, of leeg | Wat de trader onder de kop TECHNISCHE PROBLEMEN schreef in zijn dagboek en verslag van deze beurt. Lege lijst = de trader schreef "geen". null = de kop ontbreekt of is nog niet geschreven (lopende of afgebroken beurt): dan toont de voorkant "onbekend", niet "geen". |  |
 
 #### aanvraag
 
@@ -532,6 +537,17 @@ Eén aanvraag aan de bewaker met zijn oordeel.
 | `code` | tekst | Code van het oordeel (bv. RISK_CHECKS_PASS, QUOTE_STALE). |  |
 | `reden` | tekst | De Nederlandse reden van de bewaker, letterlijk, met getallen. De voorkant vertaalt of bewerkt deze tekst niet. |  |
 | `verzonden` | ja/nee, of leeg | true = naar de broker verzonden; false = niet verzonden. |  |
+
+#### probleem
+
+Eén technisch probleem onder de kop TECHNISCHE PROBLEMEN in het dagboek of het verslag van de trader. Letterlijk overgenomen, niet door de verzamelaar bedacht.
+
+| Veld | Type | Betekenis | Bron op de server |
+|---|---|---|---|
+| `wat` | tekst | Wat er faalde, in de woorden van de trader. |  |
+| `foutmelding` | tekst, of leeg | De foutmelding zoals de trader haar noteerde; leeg als hij er geen gaf. |  |
+| `gevolg` | tekst, of leeg | Wat het gevolg was voor de beurt; leeg als hij dat niet noteerde. |  |
+| `uit` | lijst van tekst | In welk stuk van de trader dit staat: zijn dagboek, zijn verslag of allebei. |  |
 
 #### stap
 

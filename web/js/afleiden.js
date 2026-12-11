@@ -311,6 +311,7 @@ export function tijdlijn(lees, nuMs, dagen = 3) {
       beurten: bs,
       overslag: bs.length ? null : overslag.get(u) ?? null,
       stippen: stippen.get(u) ?? [],
+      problemen: bs.flatMap((b) => b.technische_problemen ?? []),
     });
   }
   return rijen.reverse(); // vandaag bovenaan

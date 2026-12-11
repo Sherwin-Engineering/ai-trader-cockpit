@@ -14,7 +14,18 @@
   "model": "gpt-6.1-sol",
   "redeneerniveau": "xhigh",
   "besluit": "WAIT",
-  "aanvragen": []
+  "aanvragen": [],
+  "technische_problemen": [
+   {
+    "wat": "Rekeningstand bij de broker opvragen",
+    "foutmelding": "Lege brokerdata; de laatste rekeningstand is van gisteren.",
+    "gevolg": "Geen trade overwogen. Alleen kalender en marktnieuws gelezen.",
+    "uit": [
+     "dagboek",
+     "verslag"
+    ]
+   }
+  ]
  },
  "stappen": [
   {

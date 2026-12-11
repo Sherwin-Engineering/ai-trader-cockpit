@@ -308,6 +308,48 @@
       ],
       "additionalProperties": false
     },
+    "probleem": {
+      "type": "object",
+      "properties": {
+        "wat": {
+          "type": "string",
+          "description": "Wat er faalde, in de woorden van de trader."
+        },
+        "foutmelding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "De foutmelding zoals de trader haar noteerde; leeg als hij er geen gaf."
+        },
+        "gevolg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Wat het gevolg was voor de beurt; leeg als hij dat niet noteerde."
+        },
+        "uit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "dagboek",
+              "verslag"
+            ]
+          },
+          "description": "In welk stuk van de trader dit staat: zijn dagboek, zijn verslag of allebei."
+        }
+      },
+      "required": [
+        "wat",
+        "foutmelding",
+        "gevolg",
+        "uit"
+      ],
+      "additionalProperties": false,
+      "description": "Eén technisch probleem onder de kop TECHNISCHE PROBLEMEN in het dagboek of het verslag van de trader. Letterlijk overgenomen, niet door de verzamelaar bedacht."
+    },
     "besluit": {
       "type": "object",
       "properties": {
@@ -694,6 +736,16 @@
             "$ref": "#/$defs/aanvraag"
           },
           "description": "Alle aanvragen aan de bewaker in deze beurt."
+        },
+        "technische_problemen": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/probleem"
+          },
+          "description": "Wat de trader onder de kop TECHNISCHE PROBLEMEN schreef in zijn dagboek en verslag van deze beurt. Lege lijst = de trader schreef \"geen\". null = de kop ontbreekt of is nog niet geschreven (lopende of afgebroken beurt): dan toont de voorkant \"onbekend\", niet \"geen\"."
         }
       },
       "required": [
@@ -706,7 +758,8 @@
         "model",
         "redeneerniveau",
         "besluit",
-        "aanvragen"
+        "aanvragen",
+        "technische_problemen"
       ],
       "additionalProperties": false,
       "description": "Eén beurt van de uurklok."
@@ -2300,6 +2353,16 @@
                 "$ref": "#/$defs/stap"
               },
               "description": "Alle stappen tot nu toe, in volgorde."
+            },
+            "technische_problemen": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "$ref": "#/$defs/probleem"
+              },
+              "description": "Wat de trader tot nu toe onder de kop TECHNISCHE PROBLEMEN schreef. null zolang hij dagboek en verslag van deze beurt nog niet geschreven heeft."
             }
           },
           "required": [
@@ -2307,7 +2370,8 @@
             "gestart_op",
             "model",
             "redeneerniveau",
-            "stappen"
+            "stappen",
+            "technische_problemen"
           ],
           "additionalProperties": false,
           "description": "De inhoud van dit blok. Leeg (null) betekent: er loopt nu geen beurt."

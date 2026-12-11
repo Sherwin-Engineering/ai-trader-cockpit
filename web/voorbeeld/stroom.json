@@ -249,7 +249,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T072003Z",
@@ -279,7 +280,8 @@
          "reden": "GBPAUD kooplimiet 30.000 toegestaan: risico $79,60 past binnen $300,00 per trade; ruimte tot de dagrem $298,04.",
          "verzonden": true
         }
-       ]
+       ],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T080004Z",
@@ -291,7 +293,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "MANAGE",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T090005Z",
@@ -303,7 +306,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "MANAGE",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T100001Z",
@@ -333,7 +337,8 @@
          "reden": "AUDNZD verkooplimiet 20.000 toegestaan: risico $40,30 past binnen $300,00 per trade.",
          "verzonden": true
         }
-       ]
+       ],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T110002Z",
@@ -345,7 +350,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": null,
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": null
       },
       {
        "id": "hourly-20261209T120003Z",
@@ -375,7 +381,8 @@
          "reden": "Intrekken van de wachtende AUDNZD-order toegestaan: de order hoort bij deze rekening en verkleint het risico.",
          "verzonden": true
         }
-       ]
+       ],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T130004Z",
@@ -405,7 +412,8 @@
          "reden": "GBPAUD kooplimiet 20.000 toegestaan: risico $59,70 past binnen $300,00 per trade.",
          "verzonden": true
         }
-       ]
+       ],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T140005Z",
@@ -417,7 +425,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "MANAGE",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T200001Z",
@@ -481,6 +490,17 @@
          "reden": "Sluiten van de GBPAUD-positie toegestaan: sluiten verkleint het risico en hoort bij deze rekening.",
          "verzonden": true
         }
+       ],
+       "technische_problemen": [
+        {
+         "wat": "Vervallen GBPAUD-order intrekken",
+         "foutmelding": "UNSUPPORTED_MANAGEMENT_FIELD, daarna RESOURCE_NOT_IN_BOUND_ACCOUNT.",
+         "gevolg": "De order bleek al vervallen. De positie is daarna gewoon gesloten.",
+         "uit": [
+          "dagboek",
+          "verslag"
+         ]
+        }
        ]
       },
       {
@@ -493,7 +513,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T220003Z",
@@ -505,7 +526,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261209T230004Z",
@@ -517,7 +539,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T000001Z",
@@ -529,7 +552,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T010002Z",
@@ -541,7 +565,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T020003Z",
@@ -553,7 +578,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T030004Z",
@@ -565,7 +591,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T040005Z",
@@ -577,7 +604,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T050001Z",
@@ -589,7 +617,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T060002Z",
@@ -601,7 +630,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": null
       },
       {
        "id": "hourly-20261210T060624Z",
@@ -613,7 +643,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T070003Z",
@@ -625,7 +656,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T080004Z",
@@ -637,7 +669,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T090005Z",
@@ -649,7 +682,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T100001Z",
@@ -661,7 +695,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T110002Z",
@@ -673,7 +708,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T120003Z",
@@ -685,7 +721,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T130004Z",
@@ -697,7 +734,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T140005Z",
@@ -709,7 +747,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T150001Z",
@@ -721,7 +760,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T160002Z",
@@ -733,7 +773,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T170003Z",
@@ -745,7 +786,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T180004Z",
@@ -757,7 +799,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T190005Z",
@@ -769,7 +812,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T200001Z",
@@ -781,7 +825,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T210002Z",
@@ -793,7 +838,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T220003Z",
@@ -805,7 +851,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261210T230004Z",
@@ -817,7 +864,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T000001Z",
@@ -829,7 +877,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T010002Z",
@@ -841,7 +890,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T020003Z",
@@ -853,7 +903,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T030004Z",
@@ -865,7 +916,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T040005Z",
@@ -877,7 +929,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T050001Z",
@@ -889,7 +942,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T060002Z",
@@ -901,7 +955,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T070003Z",
@@ -913,7 +968,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T080004Z",
@@ -925,7 +981,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       },
       {
        "id": "hourly-20261211T100001Z",
@@ -937,7 +994,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": null
       },
       {
        "id": "hourly-20261211T110002Z",
@@ -949,7 +1007,17 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": [
+        {
+         "wat": "Indicatorscan over het universum (H1, H4, D1)",
+         "foutmelding": "Onvolledig: 9 van 28 rijen ontbreken.",
+         "gevolg": "Geen conclusie getrokken uit de ontbrekende rijen; geen order.",
+         "uit": [
+          "dagboek"
+         ]
+        }
+       ]
       },
       {
        "id": "hourly-20261211T120003Z",
@@ -961,7 +1029,8 @@
        "model": "gpt-6.1-sol",
        "redeneerniveau": "xhigh",
        "besluit": "WAIT",
-       "aanvragen": []
+       "aanvragen": [],
+       "technische_problemen": []
       }
      ],
      "overgeslagen": []

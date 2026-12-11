@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Cockpit: alleen-lezen bewakingsscherm voor de AI Trader-kamers",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test",
     "voorbeeld": "node hulp/maak-voorbeeld.mjs",
     "contract-doc": "node hulp/contract-doc.mjs",
     "start": "node hulp/voorbeeldserver.mjs"

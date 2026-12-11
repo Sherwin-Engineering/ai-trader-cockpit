@@ -14,7 +14,8 @@
   "model": "gpt-6.1-sol",
   "redeneerniveau": "xhigh",
   "besluit": "WAIT",
-  "aanvragen": []
+  "aanvragen": [],
+  "technische_problemen": []
  },
  "stappen": [
   {

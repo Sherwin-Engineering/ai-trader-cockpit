@@ -98,4 +98,23 @@ export function aanvraagKaart(a, ctx) {
     a.toegestaan && a.verzonden === false ? el('div', { class: 'aanvraag-details', tekst: 'Niet naar de broker verzonden.' }) : null);
 }
 
+/**
+ * De kop TECHNISCHE PROBLEMEN uit het dagboek en het verslag van de trader.
+ * Een lijst = wat hij schreef; een lege lijst = hij schreef "geen"; null = de kop is er (nog) niet.
+ */
+export function problemenBlok(problemen, { loopt = false } = {}) {
+  const kop = (extra) => el('h4', { class: 'problemen-kop' }, 'Technische problemen', extra ? el('span', { class: 'problemen-aantal', tekst: extra }) : null);
+  if (problemen == null) {
+    return el('div', { class: 'problemen problemen-onbekend' }, kop(loopt ? 'nog niet geschreven' : 'onbekend'),
+      el('p', { tekst: loopt ? 'De trader schrijft deze kop aan het eind van de beurt in zijn dagboek en verslag.' : 'Het dagboek en het verslag van deze beurt bevatten de kop niet, of zijn niet geschreven. Dat is niet hetzelfde als "geen".' }));
+  }
+  if (!problemen.length) return el('div', { class: 'problemen problemen-geen' }, kop('geen'), el('p', { tekst: 'De trader meldt geen technische problemen in deze beurt.' }));
+  return el('div', { class: 'problemen problemen-wel' }, kop(String(problemen.length)),
+    el('ol', {}, problemen.map((p) => el('li', {},
+      el('strong', { tekst: p.wat }),
+      el('div', {}, el('span', { class: 'problemen-label', tekst: 'Foutmelding' }), p.foutmelding ?? 'niet genoteerd'),
+      el('div', {}, el('span', { class: 'problemen-label', tekst: 'Gevolg' }), p.gevolg ?? 'niet genoteerd'),
+      el('div', { class: 'problemen-uit', tekst: p.uit.length ? `Uit het ${p.uit.join(' en het ')} van de trader` : 'Bron niet vermeld' })))));
+}
+
 export { actieNaam };
