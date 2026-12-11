@@ -1,0 +1,116 @@
+{
+ "contract": "1.0.0",
+ "voorbeeld": true,
+ "kamer": "demo",
+ "bron": "demo.beurten",
+ "gemeten_op": "2026-12-11T12:18:20Z",
+ "beurt": {
+  "id": "hourly-20261211T110002Z",
+  "gepland_op": "2026-12-11T11:00:00Z",
+  "gestart_op": "2026-12-11T11:00:02Z",
+  "geeindigd_op": "2026-12-11T11:15:07Z",
+  "staat": "onvolledig",
+  "eindstatus": "INCOMPLETE",
+  "model": "gpt-6.1-sol",
+  "redeneerniveau": "xhigh",
+  "besluit": "WAIT",
+  "aanvragen": []
+ },
+ "stappen": [
+  {
+   "nr": 1,
+   "tijd": "2026-12-11T11:00:02Z",
+   "klaar_op": "2026-12-11T11:00:03Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt gestart door de uurklok."
+   }
+  },
+  {
+   "nr": 2,
+   "tijd": "2026-12-11T11:00:42Z",
+   "klaar_op": "2026-12-11T11:00:43Z",
+   "gereedschap": "memory_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 3,
+   "tijd": "2026-12-11T11:00:48Z",
+   "klaar_op": "2026-12-11T11:00:51Z",
+   "gereedschap": "account",
+   "staat": "klaar",
+   "fout": null,
+   "details": {}
+  },
+  {
+   "nr": 4,
+   "tijd": "2026-12-11T11:00:57Z",
+   "klaar_op": "2026-12-11T11:01:01Z",
+   "gereedschap": "calendar",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "kalender": [
+     {
+      "tijd": "2026-12-11T13:30:00Z",
+      "valuta": "USD",
+      "titel": "Producentenprijzen (PPI), november",
+      "belang": "hoog"
+     }
+    ]
+   }
+  },
+  {
+   "nr": 5,
+   "tijd": "2026-12-11T11:02:02Z",
+   "klaar_op": "2026-12-11T11:02:32Z",
+   "gereedschap": "indicator_scan",
+   "staat": "fout",
+   "fout": "Onvolledig: 9 van 28 rijen ontbreken",
+   "details": {
+    "periodes": [
+     "H1",
+     "H4",
+     "D1"
+    ],
+    "tekst": "Onvolledig: 9 van 28 rijen ontbreken."
+   }
+  },
+  {
+   "nr": 6,
+   "tijd": "2026-12-11T11:14:12Z",
+   "klaar_op": "2026-12-11T11:14:14Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "WAIT",
+     "reden": "Geen order: een deel van de brokerkoersen was verouderd en de TA-scan was onvolledig.",
+     "horizon": "Tot de beurt van 13:00.",
+     "kandidaten": [],
+     "belemmeringen": []
+    }
+   }
+  }
+ ],
+ "samenvatting": {
+  "eindstatus": "INCOMPLETE",
+  "besluit": "WAIT",
+  "duur_s": 905,
+  "tellingen": {
+   "memory_read": 1,
+   "account": 1,
+   "calendar": 1,
+   "indicator_scan": 1,
+   "record_decision": 1
+  },
+  "tekst": null
+ }
+}

@@ -1,0 +1,1357 @@
+[
+ {
+  "na_s": 6,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 55,
+    "tijd": "2026-12-11T12:18:05Z",
+    "klaar_op": "2026-12-11T12:18:26Z",
+    "gereedschap": "record_decision",
+    "staat": "klaar",
+    "fout": null,
+    "details": {
+     "besluit": {
+      "actie": "WAIT",
+      "reden": "De brede USD-rally na de Fed is zichtbaar, maar er is nu geen nette entry: het H1-momentum draait terug op USD/MXN, USD/ZAR, USD/SEK en USD/PLN, de daggrafieken zijn opgelopen en de H1 ADX op USD/NOK is te laag. De sterkere Noorse kerninflatie steunt bovendien de NOK en conflicteert met een USD/NOK-long. De eerstvolgende USD-sprekers zijn vanmiddag. Kalender gelezen; rekening leeg, geen posities of orders.",
+      "horizon": "Tot de beurt van 14:00.",
+      "kandidaten": [
+       {
+        "symbool": "USDMXN",
+        "blijft": false,
+        "reden": "H1-momentum draait terug en de koers noteert onder de psychologische zone; daggrafiek al opgelopen."
+       },
+       {
+        "symbool": "USDZAR",
+        "blijft": false,
+        "reden": "H1-momentum draait terug na de Fed-rally; geen nette instap boven de laatste top."
+       },
+       {
+        "symbool": "USDSEK",
+        "blijft": false,
+        "reden": "H1-momentum draait terug; H4 nog stijgend maar te ver van het gemiddelde."
+       },
+       {
+        "symbool": "USDPLN",
+        "blijft": false,
+        "reden": "H1-momentum draait terug; daggrafiek opgelopen zonder terugval."
+       },
+       {
+        "symbool": "USDNOK",
+        "blijft": false,
+        "reden": "H1 ADX te laag voor een trend; sterkere Noorse kerninflatie steunt de NOK en botst met een USD/NOK-long."
+       },
+       {
+        "symbool": "USDILS",
+        "blijft": false,
+        "reden": "Regeringsstemming vandaag maakt de richting onzeker; geen positie vóór de uitslag."
+       },
+       {
+        "symbool": "USDSGD",
+        "blijft": false,
+        "reden": "Geen recent nieuws gevonden; beweging te klein voor het risico."
+       },
+       {
+        "symbool": "USDHKD",
+        "blijft": false,
+        "reden": "Gekoppelde munt binnen de band; geen handelbare beweging."
+       },
+       {
+        "symbool": "USDCZK",
+        "blijft": false,
+        "reden": "Geen recent nieuws gevonden; volgt EUR/USD zonder eigen aanleiding."
+       },
+       {
+        "symbool": "DXY.cash",
+        "blijft": true,
+        "reden": "Brede USD-rally na de Fed zichtbaar; alleen volgen, geen order vóór de sprekers van vanmiddag."
+       },
+       {
+        "symbool": "EURUSD",
+        "blijft": false,
+        "reden": "Dicht bij steun van gisteren; wacht op de reactie op de Amerikaanse cijfers."
+       },
+       {
+        "symbool": "GBPUSD",
+        "blijft": false,
+        "reden": "Zelfde USD-beweging als EUR/USD; geen tweede positie op hetzelfde thema."
+       },
+       {
+        "symbool": "USDJPY",
+        "blijft": false,
+        "reden": "Interventierisico boven het recente hoog; stop zou te wijd moeten."
+       },
+       {
+        "symbool": "XAUUSD",
+        "blijft": false,
+        "reden": "Reageert tegengesteld op de USD-rally; geen bevestiging op H4."
+       }
+      ],
+      "belemmeringen": []
+     }
+    }
+   }
+  }
+ },
+ {
+  "na_s": 11,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 56,
+    "tijd": "2026-12-11T12:18:31Z",
+    "klaar_op": null,
+    "gereedschap": "memory_write",
+    "staat": "bezig",
+    "fout": null,
+    "details": {
+     "soort": "plan"
+    }
+   }
+  }
+ },
+ {
+  "na_s": 12,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 56,
+    "tijd": "2026-12-11T12:18:31Z",
+    "klaar_op": "2026-12-11T12:18:32Z",
+    "gereedschap": "memory_write",
+    "staat": "klaar",
+    "fout": null,
+    "details": {
+     "soort": "plan"
+    }
+   }
+  }
+ },
+ {
+  "na_s": 15,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 57,
+    "tijd": "2026-12-11T12:18:35Z",
+    "klaar_op": null,
+    "gereedschap": "memory_write",
+    "staat": "bezig",
+    "fout": null,
+    "details": {
+     "soort": "journal"
+    }
+   }
+  }
+ },
+ {
+  "na_s": 16,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 57,
+    "tijd": "2026-12-11T12:18:35Z",
+    "klaar_op": "2026-12-11T12:18:36Z",
+    "gereedschap": "memory_write",
+    "staat": "klaar",
+    "fout": null,
+    "details": {
+     "soort": "journal"
+    }
+   }
+  }
+ },
+ {
+  "na_s": 20,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 58,
+    "tijd": "2026-12-11T12:18:40Z",
+    "klaar_op": null,
+    "gereedschap": "report_write",
+    "staat": "bezig",
+    "fout": null,
+    "details": {}
+   }
+  }
+ },
+ {
+  "na_s": 25,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 58,
+    "tijd": "2026-12-11T12:18:40Z",
+    "klaar_op": "2026-12-11T12:18:45Z",
+    "gereedschap": "report_write",
+    "staat": "klaar",
+    "fout": null,
+    "details": {
+     "tekst": "Geen trade: de USD-rally na de Fed is zichtbaar, maar het H1-momentum draait op de kandidaten terug. 14 kandidaten bekeken, kalender en 10 artikelen gelezen."
+    }
+   }
+  }
+ },
+ {
+  "na_s": 31,
+  "soort": "stap",
+  "data": {
+   "kamer": "demo",
+   "beurt_id": "hourly-20261211T120003Z",
+   "stap": {
+    "nr": 59,
+    "tijd": "2026-12-11T12:18:51Z",
+    "klaar_op": "2026-12-11T12:18:52Z",
+    "gereedschap": "beurt",
+    "staat": "klaar",
+    "fout": null,
+    "details": {
+     "tekst": "Beurt afgerond."
+    }
+   }
+  }
+ },
+ {
+  "na_s": 32,
+  "soort": "blok",
+  "data": {
+   "pad": "kamers/demo/beurten",
+   "blok": {
+    "bron": "demo.beurten",
+    "gemeten_op": "2026-12-11T12:18:52Z",
+    "gelezen_op": "2026-12-11T12:18:52Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurten": [
+      {
+       "id": "hourly-20261208T230004Z",
+       "gepland_op": "2026-12-08T23:00:00Z",
+       "gestart_op": "2026-12-08T23:00:04Z",
+       "geeindigd_op": "2026-12-08T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T072003Z",
+       "gepland_op": "2026-12-09T07:00:00Z",
+       "gestart_op": "2026-12-09T07:20:03Z",
+       "geeindigd_op": "2026-12-09T07:28:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-6ac7db99-gbpaud-limit",
+         "tijd": "2026-12-09T07:24:10Z",
+         "actie": "PLACE",
+         "symbool": "GBPAUD",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 30000,
+         "instap": 2.0412,
+         "stop": 2.0372,
+         "doel": 2.0502,
+         "risico_usd": 79.6,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GBPAUD kooplimiet 30.000 toegestaan: risico $79,60 past binnen $300,00 per trade; ruimte tot de dagrem $298,04.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T080004Z",
+       "gepland_op": "2026-12-09T08:00:00Z",
+       "gestart_op": "2026-12-09T08:00:04Z",
+       "geeindigd_op": "2026-12-09T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T090005Z",
+       "gepland_op": "2026-12-09T09:00:00Z",
+       "gestart_op": "2026-12-09T09:00:05Z",
+       "geeindigd_op": "2026-12-09T09:10:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T100001Z",
+       "gepland_op": "2026-12-09T10:00:00Z",
+       "gestart_op": "2026-12-09T10:00:01Z",
+       "geeindigd_op": "2026-12-09T10:08:41Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-7aa26aa4-audnzd-limit",
+         "tijd": "2026-12-09T10:03:02Z",
+         "actie": "PLACE",
+         "symbool": "AUDNZD",
+         "richting": "SELL",
+         "ordersoort": "LIMIT",
+         "omvang": 20000,
+         "instap": 1.1068,
+         "stop": 1.1103,
+         "doel": 1.0998,
+         "risico_usd": 40.3,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "AUDNZD verkooplimiet 20.000 toegestaan: risico $40,30 past binnen $300,00 per trade.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T110002Z",
+       "gepland_op": "2026-12-09T11:00:00Z",
+       "gestart_op": "2026-12-09T11:00:02Z",
+       "geeindigd_op": "2026-12-09T11:15:07Z",
+       "staat": "onvolledig",
+       "eindstatus": "INCOMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": null,
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T120003Z",
+       "gepland_op": "2026-12-09T12:00:00Z",
+       "gestart_op": "2026-12-09T12:00:03Z",
+       "geeindigd_op": "2026-12-09T12:10:29Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": [
+        {
+         "id": "tr1-878fc5b9-audnzd-cancel",
+         "tijd": "2026-12-09T12:02:15Z",
+         "actie": "CANCEL",
+         "symbool": "AUDNZD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": true,
+         "code": "CANCEL_BOUND_PENDING_ORDER",
+         "reden": "Intrekken van de wachtende AUDNZD-order toegestaan: de order hoort bij deze rekening en verkleint het risico.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T130004Z",
+       "gepland_op": "2026-12-09T13:00:00Z",
+       "gestart_op": "2026-12-09T13:00:04Z",
+       "geeindigd_op": "2026-12-09T13:08:43Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-878fc5b9-gbpaud-limit",
+         "tijd": "2026-12-09T13:04:08Z",
+         "actie": "PLACE",
+         "symbool": "GBPAUD",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 20000,
+         "instap": 2.0431,
+         "stop": 2.0386,
+         "doel": 2.0521,
+         "risico_usd": 59.7,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GBPAUD kooplimiet 20.000 toegestaan: risico $59,70 past binnen $300,00 per trade.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T140005Z",
+       "gepland_op": "2026-12-09T14:00:00Z",
+       "gestart_op": "2026-12-09T14:00:05Z",
+       "geeindigd_op": "2026-12-09T14:09:37Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T200001Z",
+       "gepland_op": "2026-12-09T20:00:00Z",
+       "gestart_op": "2026-12-09T20:00:01Z",
+       "geeindigd_op": "2026-12-09T20:09:31Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": [
+        {
+         "id": "tr1-dd8d644f-gbpaud-cancel-expired",
+         "tijd": "2026-12-09T20:01:12Z",
+         "actie": "CANCEL",
+         "symbool": "GBPAUD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": false,
+         "code": "UNSUPPORTED_MANAGEMENT_FIELD",
+         "reden": "Intrekken geweigerd: het veld \"symbol\" wordt bij een beheeraanvraag niet ondersteund. Aanvraag niet verzonden.",
+         "verzonden": false
+        },
+        {
+         "id": "tr1-dd8d644f-cancel-2",
+         "tijd": "2026-12-09T20:01:40Z",
+         "actie": "CANCEL",
+         "symbool": null,
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": false,
+         "code": "RESOURCE_NOT_IN_BOUND_ACCOUNT",
+         "reden": "Intrekken geweigerd: deze order hoort niet (meer) bij de gekoppelde rekening; de order was om 17:45 UTC al vervallen. Aanvraag niet verzonden.",
+         "verzonden": false
+        },
+        {
+         "id": "tr1-dd8d644f-close",
+         "tijd": "2026-12-09T20:02:58Z",
+         "actie": "CLOSE",
+         "symbool": "GBPAUD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": true,
+         "code": "CLOSE_BOUND_POSITION",
+         "reden": "Sluiten van de GBPAUD-positie toegestaan: sluiten verkleint het risico en hoort bij deze rekening.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T210002Z",
+       "gepland_op": "2026-12-09T21:00:00Z",
+       "gestart_op": "2026-12-09T21:00:02Z",
+       "geeindigd_op": "2026-12-09T21:10:25Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T220003Z",
+       "gepland_op": "2026-12-09T22:00:00Z",
+       "gestart_op": "2026-12-09T22:00:03Z",
+       "geeindigd_op": "2026-12-09T22:08:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T230004Z",
+       "gepland_op": "2026-12-09T23:00:00Z",
+       "gestart_op": "2026-12-09T23:00:04Z",
+       "geeindigd_op": "2026-12-09T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T000001Z",
+       "gepland_op": "2026-12-10T00:00:00Z",
+       "gestart_op": "2026-12-10T00:00:01Z",
+       "geeindigd_op": "2026-12-10T00:07:51Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T010002Z",
+       "gepland_op": "2026-12-10T01:00:00Z",
+       "gestart_op": "2026-12-10T01:00:02Z",
+       "geeindigd_op": "2026-12-10T01:08:45Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T020003Z",
+       "gepland_op": "2026-12-10T02:00:00Z",
+       "gestart_op": "2026-12-10T02:00:03Z",
+       "geeindigd_op": "2026-12-10T02:09:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T030004Z",
+       "gepland_op": "2026-12-10T03:00:00Z",
+       "gestart_op": "2026-12-10T03:00:04Z",
+       "geeindigd_op": "2026-12-10T03:10:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T040005Z",
+       "gepland_op": "2026-12-10T04:00:00Z",
+       "gestart_op": "2026-12-10T04:00:05Z",
+       "geeindigd_op": "2026-12-10T04:08:47Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T050001Z",
+       "gepland_op": "2026-12-10T05:00:00Z",
+       "gestart_op": "2026-12-10T05:00:01Z",
+       "geeindigd_op": "2026-12-10T05:09:36Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T060002Z",
+       "gepland_op": "2026-12-10T06:00:00Z",
+       "gestart_op": "2026-12-10T06:00:02Z",
+       "geeindigd_op": "2026-12-10T06:06:14Z",
+       "staat": "onvolledig",
+       "eindstatus": "KILLED",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T060624Z",
+       "gepland_op": "2026-12-10T06:00:00Z",
+       "gestart_op": "2026-12-10T06:06:24Z",
+       "geeindigd_op": "2026-12-10T06:15:02Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T070003Z",
+       "gepland_op": "2026-12-10T07:00:00Z",
+       "gestart_op": "2026-12-10T07:00:03Z",
+       "geeindigd_op": "2026-12-10T07:08:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T080004Z",
+       "gepland_op": "2026-12-10T08:00:00Z",
+       "gestart_op": "2026-12-10T08:00:04Z",
+       "geeindigd_op": "2026-12-10T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T090005Z",
+       "gepland_op": "2026-12-10T09:00:00Z",
+       "gestart_op": "2026-12-10T09:00:05Z",
+       "geeindigd_op": "2026-12-10T09:10:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T100001Z",
+       "gepland_op": "2026-12-10T10:00:00Z",
+       "gestart_op": "2026-12-10T10:00:01Z",
+       "geeindigd_op": "2026-12-10T10:08:41Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T110002Z",
+       "gepland_op": "2026-12-10T11:00:00Z",
+       "gestart_op": "2026-12-10T11:00:02Z",
+       "geeindigd_op": "2026-12-10T11:09:35Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T120003Z",
+       "gepland_op": "2026-12-10T12:00:00Z",
+       "gestart_op": "2026-12-10T12:00:03Z",
+       "geeindigd_op": "2026-12-10T12:10:29Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T130004Z",
+       "gepland_op": "2026-12-10T13:00:00Z",
+       "gestart_op": "2026-12-10T13:00:04Z",
+       "geeindigd_op": "2026-12-10T13:08:43Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T140005Z",
+       "gepland_op": "2026-12-10T14:00:00Z",
+       "gestart_op": "2026-12-10T14:00:05Z",
+       "geeindigd_op": "2026-12-10T14:09:37Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T150001Z",
+       "gepland_op": "2026-12-10T15:00:00Z",
+       "gestart_op": "2026-12-10T15:00:01Z",
+       "geeindigd_op": "2026-12-10T15:10:26Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T160002Z",
+       "gepland_op": "2026-12-10T16:00:00Z",
+       "gestart_op": "2026-12-10T16:00:02Z",
+       "geeindigd_op": "2026-12-10T16:08:40Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T170003Z",
+       "gepland_op": "2026-12-10T17:00:00Z",
+       "gestart_op": "2026-12-10T17:00:03Z",
+       "geeindigd_op": "2026-12-10T17:09:34Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T180004Z",
+       "gepland_op": "2026-12-10T18:00:00Z",
+       "gestart_op": "2026-12-10T18:00:04Z",
+       "geeindigd_op": "2026-12-10T18:10:28Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T190005Z",
+       "gepland_op": "2026-12-10T19:00:00Z",
+       "gestart_op": "2026-12-10T19:00:05Z",
+       "geeindigd_op": "2026-12-10T19:08:42Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T200001Z",
+       "gepland_op": "2026-12-10T20:00:00Z",
+       "gestart_op": "2026-12-10T20:00:01Z",
+       "geeindigd_op": "2026-12-10T20:09:31Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T210002Z",
+       "gepland_op": "2026-12-10T21:00:00Z",
+       "gestart_op": "2026-12-10T21:00:02Z",
+       "geeindigd_op": "2026-12-10T21:10:25Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T220003Z",
+       "gepland_op": "2026-12-10T22:00:00Z",
+       "gestart_op": "2026-12-10T22:00:03Z",
+       "geeindigd_op": "2026-12-10T22:08:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T230004Z",
+       "gepland_op": "2026-12-10T23:00:00Z",
+       "gestart_op": "2026-12-10T23:00:04Z",
+       "geeindigd_op": "2026-12-10T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T000001Z",
+       "gepland_op": "2026-12-11T00:00:00Z",
+       "gestart_op": "2026-12-11T00:00:01Z",
+       "geeindigd_op": "2026-12-11T00:07:51Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T010002Z",
+       "gepland_op": "2026-12-11T01:00:00Z",
+       "gestart_op": "2026-12-11T01:00:02Z",
+       "geeindigd_op": "2026-12-11T01:08:45Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T020003Z",
+       "gepland_op": "2026-12-11T02:00:00Z",
+       "gestart_op": "2026-12-11T02:00:03Z",
+       "geeindigd_op": "2026-12-11T02:09:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T030004Z",
+       "gepland_op": "2026-12-11T03:00:00Z",
+       "gestart_op": "2026-12-11T03:00:04Z",
+       "geeindigd_op": "2026-12-11T03:10:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T040005Z",
+       "gepland_op": "2026-12-11T04:00:00Z",
+       "gestart_op": "2026-12-11T04:00:05Z",
+       "geeindigd_op": "2026-12-11T04:08:47Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T050001Z",
+       "gepland_op": "2026-12-11T05:00:00Z",
+       "gestart_op": "2026-12-11T05:00:01Z",
+       "geeindigd_op": "2026-12-11T05:09:36Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T060002Z",
+       "gepland_op": "2026-12-11T06:00:00Z",
+       "gestart_op": "2026-12-11T06:00:02Z",
+       "geeindigd_op": "2026-12-11T06:10:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T070003Z",
+       "gepland_op": "2026-12-11T07:00:00Z",
+       "gestart_op": "2026-12-11T07:00:03Z",
+       "geeindigd_op": "2026-12-11T07:08:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T080004Z",
+       "gepland_op": "2026-12-11T08:00:00Z",
+       "gestart_op": "2026-12-11T08:00:04Z",
+       "geeindigd_op": "2026-12-11T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T100001Z",
+       "gepland_op": "2026-12-11T10:00:00Z",
+       "gestart_op": "2026-12-11T10:00:01Z",
+       "geeindigd_op": "2026-12-11T10:15:06Z",
+       "staat": "onvolledig",
+       "eindstatus": "ERROR",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T110002Z",
+       "gepland_op": "2026-12-11T11:00:00Z",
+       "gestart_op": "2026-12-11T11:00:02Z",
+       "geeindigd_op": "2026-12-11T11:15:07Z",
+       "staat": "onvolledig",
+       "eindstatus": "INCOMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T120003Z",
+       "gepland_op": "2026-12-11T12:00:00Z",
+       "gestart_op": "2026-12-11T12:00:03Z",
+       "geeindigd_op": "2026-12-11T12:18:52Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      }
+     ],
+     "overgeslagen": []
+    }
+   }
+  }
+ },
+ {
+  "na_s": 32,
+  "soort": "blok",
+  "data": {
+   "pad": "kamers/demo/besluit",
+   "blok": {
+    "bron": "demo.besluit",
+    "gemeten_op": "2026-12-11T12:18:52Z",
+    "gelezen_op": "2026-12-11T12:18:52Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurt_id": "hourly-20261211T120003Z",
+     "vastgelegd_op": "2026-12-11T12:18:26Z",
+     "actie": "WAIT",
+     "reden": "De brede USD-rally na de Fed is zichtbaar, maar er is nu geen nette entry: het H1-momentum draait terug op USD/MXN, USD/ZAR, USD/SEK en USD/PLN, de daggrafieken zijn opgelopen en de H1 ADX op USD/NOK is te laag. De sterkere Noorse kerninflatie steunt bovendien de NOK en conflicteert met een USD/NOK-long. De eerstvolgende USD-sprekers zijn vanmiddag. Kalender gelezen; rekening leeg, geen posities of orders.",
+     "horizon": "Tot de beurt van 14:00.",
+     "kandidaten": [
+      {
+       "symbool": "USDMXN",
+       "blijft": false,
+       "reden": "H1-momentum draait terug en de koers noteert onder de psychologische zone; daggrafiek al opgelopen."
+      },
+      {
+       "symbool": "USDZAR",
+       "blijft": false,
+       "reden": "H1-momentum draait terug na de Fed-rally; geen nette instap boven de laatste top."
+      },
+      {
+       "symbool": "USDSEK",
+       "blijft": false,
+       "reden": "H1-momentum draait terug; H4 nog stijgend maar te ver van het gemiddelde."
+      },
+      {
+       "symbool": "USDPLN",
+       "blijft": false,
+       "reden": "H1-momentum draait terug; daggrafiek opgelopen zonder terugval."
+      },
+      {
+       "symbool": "USDNOK",
+       "blijft": false,
+       "reden": "H1 ADX te laag voor een trend; sterkere Noorse kerninflatie steunt de NOK en botst met een USD/NOK-long."
+      },
+      {
+       "symbool": "USDILS",
+       "blijft": false,
+       "reden": "Regeringsstemming vandaag maakt de richting onzeker; geen positie vóór de uitslag."
+      },
+      {
+       "symbool": "USDSGD",
+       "blijft": false,
+       "reden": "Geen recent nieuws gevonden; beweging te klein voor het risico."
+      },
+      {
+       "symbool": "USDHKD",
+       "blijft": false,
+       "reden": "Gekoppelde munt binnen de band; geen handelbare beweging."
+      },
+      {
+       "symbool": "USDCZK",
+       "blijft": false,
+       "reden": "Geen recent nieuws gevonden; volgt EUR/USD zonder eigen aanleiding."
+      },
+      {
+       "symbool": "DXY.cash",
+       "blijft": true,
+       "reden": "Brede USD-rally na de Fed zichtbaar; alleen volgen, geen order vóór de sprekers van vanmiddag."
+      },
+      {
+       "symbool": "EURUSD",
+       "blijft": false,
+       "reden": "Dicht bij steun van gisteren; wacht op de reactie op de Amerikaanse cijfers."
+      },
+      {
+       "symbool": "GBPUSD",
+       "blijft": false,
+       "reden": "Zelfde USD-beweging als EUR/USD; geen tweede positie op hetzelfde thema."
+      },
+      {
+       "symbool": "USDJPY",
+       "blijft": false,
+       "reden": "Interventierisico boven het recente hoog; stop zou te wijd moeten."
+      },
+      {
+       "symbool": "XAUUSD",
+       "blijft": false,
+       "reden": "Reageert tegengesteld op de USD-rally; geen bevestiging op H4."
+      }
+     ],
+     "belemmeringen": []
+    }
+   }
+  }
+ },
+ {
+  "na_s": 32,
+  "soort": "blok",
+  "data": {
+   "pad": "kamers/demo/live",
+   "blok": {
+    "bron": "demo.live",
+    "gemeten_op": "2026-12-11T12:18:52Z",
+    "gelezen_op": "2026-12-11T12:18:52Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": null
+   }
+  }
+ },
+ {
+  "na_s": 50,
+  "soort": "blok",
+  "data": {
+   "pad": "bovenbalk/kuma",
+   "blok": {
+    "bron": "kuma",
+    "gemeten_op": "2026-12-11T12:19:10Z",
+    "gelezen_op": "2026-12-11T12:19:10Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "monitors": [
+      {
+       "id": "1",
+       "naam": "Kamer 1 · uurklok",
+       "kamer": "kamer1",
+       "staat": "onderhoud",
+       "sinds": "2026-12-11T11:00:10Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": null,
+       "bericht": "Gepauzeerd: de klok staat uit."
+      },
+      {
+       "id": "2",
+       "naam": "Kamer 1 · bewaker",
+       "kamer": "kamer1",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 41,
+       "bericht": null
+      },
+      {
+       "id": "3",
+       "naam": "Kamer 3 · uurklok",
+       "kamer": "kamer3",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 12,
+       "bericht": null
+      },
+      {
+       "id": "4",
+       "naam": "Kamer 3 · bewaker",
+       "kamer": "kamer3",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 38,
+       "bericht": null
+      },
+      {
+       "id": "5",
+       "naam": "Demo · uurklok",
+       "kamer": "demo",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 11,
+       "bericht": null
+      },
+      {
+       "id": "6",
+       "naam": "Demo · bewaker",
+       "kamer": "demo",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 44,
+       "bericht": null
+      },
+      {
+       "id": "7",
+       "naam": "Broker-verbinding",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 182,
+       "bericht": null
+      },
+      {
+       "id": "8",
+       "naam": "Marktdata",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 96,
+       "bericht": null
+      },
+      {
+       "id": "9",
+       "naam": "Nieuwsbronnen",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 310,
+       "bericht": null
+      },
+      {
+       "id": "10",
+       "naam": "Observer (minuutlogs)",
+       "kamer": null,
+       "staat": "neer",
+       "sinds": "2026-12-11T12:19:10Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": null,
+       "bericht": "Geen antwoord na 3 pogingen."
+      },
+      {
+       "id": "11",
+       "naam": "Cloudflare-tunnel",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": 27,
+       "bericht": null
+      },
+      {
+       "id": "12",
+       "naam": "Schijfruimte",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:10Z",
+       "reactietijd_ms": null,
+       "bericht": "61% vrij"
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "na_s": 95,
+  "soort": "blok",
+  "data": {
+   "pad": "bovenbalk/kuma",
+   "blok": {
+    "bron": "kuma",
+    "gemeten_op": "2026-12-11T12:19:55Z",
+    "gelezen_op": "2026-12-11T12:19:55Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "monitors": [
+      {
+       "id": "1",
+       "naam": "Kamer 1 · uurklok",
+       "kamer": "kamer1",
+       "staat": "onderhoud",
+       "sinds": "2026-12-11T11:00:10Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": null,
+       "bericht": "Gepauzeerd: de klok staat uit."
+      },
+      {
+       "id": "2",
+       "naam": "Kamer 1 · bewaker",
+       "kamer": "kamer1",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 41,
+       "bericht": null
+      },
+      {
+       "id": "3",
+       "naam": "Kamer 3 · uurklok",
+       "kamer": "kamer3",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 12,
+       "bericht": null
+      },
+      {
+       "id": "4",
+       "naam": "Kamer 3 · bewaker",
+       "kamer": "kamer3",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 38,
+       "bericht": null
+      },
+      {
+       "id": "5",
+       "naam": "Demo · uurklok",
+       "kamer": "demo",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 11,
+       "bericht": null
+      },
+      {
+       "id": "6",
+       "naam": "Demo · bewaker",
+       "kamer": "demo",
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 44,
+       "bericht": null
+      },
+      {
+       "id": "7",
+       "naam": "Broker-verbinding",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 182,
+       "bericht": null
+      },
+      {
+       "id": "8",
+       "naam": "Marktdata",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 96,
+       "bericht": null
+      },
+      {
+       "id": "9",
+       "naam": "Nieuwsbronnen",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 310,
+       "bericht": null
+      },
+      {
+       "id": "10",
+       "naam": "Observer (minuutlogs)",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-11T12:19:55Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 140,
+       "bericht": null
+      },
+      {
+       "id": "11",
+       "naam": "Cloudflare-tunnel",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": 27,
+       "bericht": null
+      },
+      {
+       "id": "12",
+       "naam": "Schijfruimte",
+       "kamer": null,
+       "staat": "op",
+       "sinds": "2026-12-08T07:00:00Z",
+       "laatste_controle": "2026-12-11T12:19:55Z",
+       "reactietijd_ms": null,
+       "bericht": "61% vrij"
+      }
+     ]
+    }
+   }
+  }
+ }
+]

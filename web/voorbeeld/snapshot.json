@@ -1,0 +1,5720 @@
+{
+ "contract": "1.0.0",
+ "voorbeeld": true,
+ "server_tijd": "2026-12-11T12:18:20Z",
+ "verzamelaar": {
+  "versie": "voorbeeld",
+  "gestart_op": "2026-12-11T06:00:00Z"
+ },
+ "bronnen": {
+  "kamer1.instellingen": {
+   "naam": "Instellingen · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/room_settings.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 120
+  },
+  "kamer1.klok": {
+   "naam": "Uurklok · kamer 1",
+   "soort": "opdracht",
+   "plek": "(voorbeeld) rooms/room-1/systemctl show <kamer>-hourly.timer",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "kamer1.noodstop": {
+   "naam": "Noodstop · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/founder_flat.json",
+   "verversing_s": 5,
+   "max_leeftijd_s": 30
+  },
+  "kamer1.bewaker": {
+   "naam": "Bewaker en remmen · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/policy.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "kamer1.rekening": {
+   "naam": "Rekeningstand van de bewaker · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/account.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "kamer1.markt": {
+   "naam": "Handelsrooster van de broker · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/schedule.json",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "kamer1.posities": {
+   "naam": "Posities en orders bij de broker · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/exposure.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "kamer1.beurten": {
+   "naam": "Beurtverslagen · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/runs/INDEX.json + runs/*/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "kamer1.handelingen": {
+   "naam": "Order- en dealgeschiedenis · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/history.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 180
+  },
+  "kamer1.vermogensreeks": {
+   "naam": "Telemetrie van de bewaker · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/guard/state/telemetry.jsonl",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "kamer1.live": {
+   "naam": "Minuutlog van de lopende beurt · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/sessions/<beurt>/events.jsonl",
+   "verversing_s": 2,
+   "max_leeftijd_s": 30
+  },
+  "kamer1.besluit": {
+   "naam": "Laatste vastgelegde besluit · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/runs/<laatste>/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "kamer1.strategie": {
+   "naam": "Instructie en wijzigingslog · kamer 1",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-1/model-work/AGENTS.md + wijzigingslog",
+   "verversing_s": 60,
+   "max_leeftijd_s": 600
+  },
+  "kamer3.instellingen": {
+   "naam": "Instellingen · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/room_settings.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 120
+  },
+  "kamer3.klok": {
+   "naam": "Uurklok · kamer 3",
+   "soort": "opdracht",
+   "plek": "(voorbeeld) rooms/room-3/systemctl show <kamer>-hourly.timer",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "kamer3.noodstop": {
+   "naam": "Noodstop · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/founder_flat.json",
+   "verversing_s": 5,
+   "max_leeftijd_s": 30
+  },
+  "kamer3.bewaker": {
+   "naam": "Bewaker en remmen · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/policy.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "kamer3.rekening": {
+   "naam": "Rekeningstand van de bewaker · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/account.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "kamer3.markt": {
+   "naam": "Handelsrooster van de broker · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/schedule.json",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "kamer3.posities": {
+   "naam": "Posities en orders bij de broker · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/exposure.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "kamer3.beurten": {
+   "naam": "Beurtverslagen · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/runs/INDEX.json + runs/*/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "kamer3.handelingen": {
+   "naam": "Order- en dealgeschiedenis · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/history.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 180
+  },
+  "kamer3.vermogensreeks": {
+   "naam": "Telemetrie van de bewaker · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/guard/state/telemetry.jsonl",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "kamer3.live": {
+   "naam": "Minuutlog van de lopende beurt · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/sessions/<beurt>/events.jsonl",
+   "verversing_s": 2,
+   "max_leeftijd_s": 30
+  },
+  "kamer3.besluit": {
+   "naam": "Laatste vastgelegde besluit · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/runs/<laatste>/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "kamer3.strategie": {
+   "naam": "Instructie en wijzigingslog · kamer 3",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-3/model-work/AGENTS.md + wijzigingslog",
+   "verversing_s": 60,
+   "max_leeftijd_s": 600
+  },
+  "demo.instellingen": {
+   "naam": "Instellingen · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/room_settings.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 120
+  },
+  "demo.klok": {
+   "naam": "Uurklok · demokamer",
+   "soort": "opdracht",
+   "plek": "(voorbeeld) rooms/room-demo/systemctl show <kamer>-hourly.timer",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "demo.noodstop": {
+   "naam": "Noodstop · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/founder_flat.json",
+   "verversing_s": 5,
+   "max_leeftijd_s": 30
+  },
+  "demo.bewaker": {
+   "naam": "Bewaker en remmen · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/policy.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 60
+  },
+  "demo.rekening": {
+   "naam": "Rekeningstand van de bewaker · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/account.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "demo.markt": {
+   "naam": "Handelsrooster van de broker · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/schedule.json",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "demo.posities": {
+   "naam": "Posities en orders bij de broker · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/exposure.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 90
+  },
+  "demo.beurten": {
+   "naam": "Beurtverslagen · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/runs/INDEX.json + runs/*/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "demo.handelingen": {
+   "naam": "Order- en dealgeschiedenis · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/history.json",
+   "verversing_s": 30,
+   "max_leeftijd_s": 180
+  },
+  "demo.vermogensreeks": {
+   "naam": "Telemetrie van de bewaker · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/guard/state/telemetry.jsonl",
+   "verversing_s": 60,
+   "max_leeftijd_s": 300
+  },
+  "demo.live": {
+   "naam": "Minuutlog van de lopende beurt · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/sessions/<beurt>/events.jsonl",
+   "verversing_s": 2,
+   "max_leeftijd_s": 30
+  },
+  "demo.besluit": {
+   "naam": "Laatste vastgelegde besluit · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/runs/<laatste>/RESULT.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "demo.strategie": {
+   "naam": "Instructie en wijzigingslog · demokamer",
+   "soort": "bestand",
+   "plek": "(voorbeeld) rooms/room-demo/model-work/AGENTS.md + wijzigingslog",
+   "verversing_s": 60,
+   "max_leeftijd_s": 600
+  },
+  "kuma": {
+   "naam": "Uptime Kuma",
+   "soort": "http",
+   "plek": "(voorbeeld) http://127.0.0.1:3001/metrics",
+   "verversing_s": 30,
+   "max_leeftijd_s": 120
+  },
+  "tests": {
+   "naam": "Stand van de achtergrondtests",
+   "soort": "bestand",
+   "plek": "(voorbeeld) var/tests/status.json",
+   "verversing_s": 15,
+   "max_leeftijd_s": 120
+  },
+  "meldingen": {
+   "naam": "Meldingenlog van de bewakers",
+   "soort": "bestand",
+   "plek": "(voorbeeld) var/guard/notifications.jsonl",
+   "verversing_s": 5,
+   "max_leeftijd_s": 60
+  }
+ },
+ "bovenbalk": {
+  "kuma": {
+   "bron": "kuma",
+   "gemeten_op": "2026-12-11T12:18:06Z",
+   "gelezen_op": "2026-12-11T12:18:18Z",
+   "staat": "ok",
+   "melding": null,
+   "waarden": {
+    "monitors": [
+     {
+      "id": "1",
+      "naam": "Kamer 1 · uurklok",
+      "kamer": "kamer1",
+      "staat": "onderhoud",
+      "sinds": "2026-12-11T11:00:10Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": null,
+      "bericht": "Gepauzeerd: de klok staat uit."
+     },
+     {
+      "id": "2",
+      "naam": "Kamer 1 · bewaker",
+      "kamer": "kamer1",
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 41,
+      "bericht": null
+     },
+     {
+      "id": "3",
+      "naam": "Kamer 3 · uurklok",
+      "kamer": "kamer3",
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 12,
+      "bericht": null
+     },
+     {
+      "id": "4",
+      "naam": "Kamer 3 · bewaker",
+      "kamer": "kamer3",
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 38,
+      "bericht": null
+     },
+     {
+      "id": "5",
+      "naam": "Demo · uurklok",
+      "kamer": "demo",
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 11,
+      "bericht": null
+     },
+     {
+      "id": "6",
+      "naam": "Demo · bewaker",
+      "kamer": "demo",
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 44,
+      "bericht": null
+     },
+     {
+      "id": "7",
+      "naam": "Broker-verbinding",
+      "kamer": null,
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 182,
+      "bericht": null
+     },
+     {
+      "id": "8",
+      "naam": "Marktdata",
+      "kamer": null,
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 96,
+      "bericht": null
+     },
+     {
+      "id": "9",
+      "naam": "Nieuwsbronnen",
+      "kamer": null,
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 310,
+      "bericht": null
+     },
+     {
+      "id": "10",
+      "naam": "Observer (minuutlogs)",
+      "kamer": null,
+      "staat": "wacht",
+      "sinds": "2026-12-11T12:16:40Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 2400,
+      "bericht": "Trage reactie: 2.400 ms. Nieuwe poging 1 van 3."
+     },
+     {
+      "id": "11",
+      "naam": "Cloudflare-tunnel",
+      "kamer": null,
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": 27,
+      "bericht": null
+     },
+     {
+      "id": "12",
+      "naam": "Schijfruimte",
+      "kamer": null,
+      "staat": "op",
+      "sinds": "2026-12-08T07:00:00Z",
+      "laatste_controle": "2026-12-11T12:18:00Z",
+      "reactietijd_ms": null,
+      "bericht": "61% vrij"
+     }
+    ]
+   }
+  },
+  "tests": {
+   "bron": "tests",
+   "gemeten_op": "2026-12-11T12:18:13Z",
+   "gelezen_op": "2026-12-11T12:18:18Z",
+   "staat": "ok",
+   "melding": null,
+   "waarden": {
+    "tests": [
+     {
+      "id": "tr2m-native",
+      "naam": "TR2M native checks",
+      "kamer": "kamer1",
+      "staat": "loopt",
+      "gestart_op": "2026-12-11T12:02:00Z",
+      "geeindigd_op": null,
+      "stap": 3,
+      "stappen_totaal": 7,
+      "bericht": "Stap 3: reconcile op oorspronkelijke ID."
+     },
+     {
+      "id": "middernacht",
+      "naam": "Middernachtbewijs",
+      "kamer": null,
+      "staat": "geslaagd",
+      "gestart_op": "2026-12-10T23:00:30Z",
+      "geeindigd_op": "2026-12-10T23:01:12Z",
+      "stap": 3,
+      "stappen_totaal": 3,
+      "bericht": "Dagbasis van alle kamers bevestigd."
+     },
+     {
+      "id": "rooktest-demo",
+      "naam": "Bewaker-rooktest",
+      "kamer": "demo",
+      "staat": "geslaagd",
+      "gestart_op": "2026-12-11T05:00:00Z",
+      "geeindigd_op": "2026-12-11T05:00:48Z",
+      "stap": 5,
+      "stappen_totaal": 5,
+      "bericht": null
+     }
+    ]
+   }
+  },
+  "meldingen": {
+   "bron": "meldingen",
+   "gemeten_op": "2026-12-11T12:18:17Z",
+   "gelezen_op": "2026-12-11T12:18:18Z",
+   "staat": "ok",
+   "melding": null,
+   "waarden": {
+    "meldingen": [
+     {
+      "id": "m-1211-120638",
+      "tijd": "2026-12-11T12:06:38Z",
+      "kamer": "kamer3",
+      "soort": "toegestaan",
+      "code": "RISK_CHECKS_PASS",
+      "tekst": "US500.cash kooplimiet toegestaan: risico $150,00 past binnen $300,00 per trade; samen met de open positie $330,00 tot alle stops, ruimte tot de dagrem $34,20."
+     },
+     {
+      "id": "m-1211-110004",
+      "tijd": "2026-12-11T11:00:04Z",
+      "kamer": "kamer1",
+      "soort": "noodstop",
+      "code": "FOUNDER_FLAT",
+      "tekst": "Noodstop aangezet voor kamer 1. Nieuwe aanvragen worden geweigerd tot de Founder de noodstop opheft."
+     },
+     {
+      "id": "m-1211-100411",
+      "tijd": "2026-12-11T10:04:11Z",
+      "kamer": "kamer3",
+      "soort": "weigering",
+      "code": "QUOTE_STALE",
+      "tekst": "US500.cash kopen geweigerd: de koers is 71 s oud, maximaal 30 s toegestaan. Aanvraag niet verzonden."
+     },
+     {
+      "id": "m-1211-080710",
+      "tijd": "2026-12-11T08:07:10Z",
+      "kamer": "kamer3",
+      "soort": "toegestaan",
+      "code": "RISK_CHECKS_PASS",
+      "tekst": "GER40.cash kopen toegestaan: risico $180,00 past binnen $300,00 per trade; ruimte tot de dagrem daarna $120,00."
+     },
+     {
+      "id": "m-1210-150640",
+      "tijd": "2026-12-10T15:06:40Z",
+      "kamer": "kamer3",
+      "soort": "weigering",
+      "code": "QUOTE_STALE",
+      "tekst": "US100.cash verkopen geweigerd: de koers is 94 s oud, maximaal 30 s toegestaan. Aanvraag niet verzonden."
+     },
+     {
+      "id": "m-1209-200258",
+      "tijd": "2026-12-09T20:02:58Z",
+      "kamer": "demo",
+      "soort": "toegestaan",
+      "code": "CLOSE_BOUND_POSITION",
+      "tekst": "Sluiten van de GBPAUD-positie toegestaan: sluiten verkleint het risico en hoort bij deze rekening."
+     },
+     {
+      "id": "m-1209-200140",
+      "tijd": "2026-12-09T20:01:40Z",
+      "kamer": "demo",
+      "soort": "weigering",
+      "code": "RESOURCE_NOT_IN_BOUND_ACCOUNT",
+      "tekst": "Intrekken geweigerd: deze order hoort niet (meer) bij de gekoppelde rekening; de order was om 17:45 UTC al vervallen. Aanvraag niet verzonden."
+     },
+     {
+      "id": "m-1209-200112",
+      "tijd": "2026-12-09T20:01:12Z",
+      "kamer": "demo",
+      "soort": "weigering",
+      "code": "UNSUPPORTED_MANAGEMENT_FIELD",
+      "tekst": "Intrekken geweigerd: het veld \"symbol\" wordt bij een beheeraanvraag niet ondersteund. Aanvraag niet verzonden."
+     }
+    ]
+   }
+  }
+ },
+ "kamers": [
+  {
+   "id": "kamer1",
+   "naam": "Challenge 1",
+   "soort": "challenge",
+   "volgorde": 1,
+   "instellingen": {
+    "bron": "kamer1.instellingen",
+    "gemeten_op": "2026-12-11T12:18:08Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "fase": "CHALLENGE_PHASE_1",
+     "startsaldo_usd": 10000,
+     "doel_usd": 1000,
+     "min_handelsdagen": 4,
+     "dag_tijdzone": "Europe/Prague",
+     "model": "gpt-6-luna",
+     "redeneerniveau": "max",
+     "live": false,
+     "bewaker_backend": "surgical",
+     "gewijzigd_op": "2026-12-11T11:00:00Z"
+    }
+   },
+   "klok": {
+    "bron": "kamer1.klok",
+    "gemeten_op": "2026-12-11T12:18:14Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "aan": false,
+     "volgende_beurt": null,
+     "laatste_start": "2026-12-11T08:14:17Z",
+     "max_beurtduur_s": 1500
+    }
+   },
+   "noodstop": {
+    "bron": "kamer1.noodstop",
+    "gemeten_op": "2026-12-11T12:18:17Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": true,
+     "sinds": "2026-12-11T11:00:04Z",
+     "reden": "FOUNDER_FLAT: handmatig aangezet door de Founder."
+    }
+   },
+   "bewaker": {
+    "bron": "kamer1.bewaker",
+    "gemeten_op": "2026-12-11T12:18:12Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": true,
+     "laatste_teken": "2026-12-11T12:18:12Z",
+     "risico_per_trade_usd": 300,
+     "dagrem_usd": 300,
+     "totaalrem_usd": 800,
+     "ftmo_dag_usd": 500,
+     "ftmo_totaal_usd": 1000,
+     "waarschuw_fractie": 0.8,
+     "doelslot_aan": true,
+     "doelslot_bereikt_op": null
+    }
+   },
+   "rekening": {
+    "bron": "kamer1.rekening",
+    "gemeten_op": "2026-12-11T12:18:09Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "masker": "…052",
+     "valuta": "USD",
+     "saldo": 10000,
+     "vermogen": 10000,
+     "dagstart_vermogen": 10000,
+     "dagstart_staat": "bevestigd",
+     "risico_open_usd": 0,
+     "handelsdagen": 0
+    }
+   },
+   "markt": {
+    "bron": "kamer1.markt",
+    "gemeten_op": "2026-12-11T11:40:02Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "verouderd",
+    "melding": "Laatste meting is ouder dan 300 s.",
+    "waarden": {
+     "open": true,
+     "open_aantal": 26,
+     "totaal_aantal": 28,
+     "volgende_wissel": "2026-12-11T22:00:00Z",
+     "volgende_wissel_soort": "sluit"
+    }
+   },
+   "posities": {
+    "bron": "kamer1.posities",
+    "gemeten_op": "2026-12-11T12:18:09Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "posities": [],
+     "orders": []
+    }
+   },
+   "beurten": {
+    "bron": "kamer1.beurten",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurten": [
+      {
+       "id": "hourly-20261211T081417Z",
+       "gepland_op": "2026-12-11T08:00:00Z",
+       "gestart_op": "2026-12-11T08:14:17Z",
+       "geeindigd_op": "2026-12-11T08:22:11Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      }
+     ],
+     "overgeslagen": [
+      {
+       "uur": "2026-12-08T00:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T01:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T02:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T03:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T04:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T05:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T06:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T07:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T08:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T09:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T10:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T11:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T12:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T13:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T14:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T15:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T16:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T17:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T18:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T19:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T20:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T21:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T22:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-08T23:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T00:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T01:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T02:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T03:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T04:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T05:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T06:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T07:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T08:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T09:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T10:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T11:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T12:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T13:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T14:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T15:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T16:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T17:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T18:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T19:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T20:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T21:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T22:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-09T23:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T00:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T01:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T02:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T03:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T04:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T05:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T06:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T07:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T08:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T09:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T10:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T11:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T12:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T13:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T14:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T15:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T16:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T17:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T18:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T19:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T20:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T21:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T22:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-10T23:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T00:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T01:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T02:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T03:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T04:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T05:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T06:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T07:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T09:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T10:00:00Z",
+       "reden_code": "KLOK_UIT",
+       "reden": "Uurklok staat uit."
+      },
+      {
+       "uur": "2026-12-11T11:00:00Z",
+       "reden_code": "NOODSTOP",
+       "reden": "Noodstop staat aan; de klok start geen beurt."
+      },
+      {
+       "uur": "2026-12-11T12:00:00Z",
+       "reden_code": "NOODSTOP",
+       "reden": "Noodstop staat aan; de klok start geen beurt."
+      }
+     ]
+    }
+   },
+   "handelingen": {
+    "bron": "kamer1.handelingen",
+    "gemeten_op": "2026-12-11T12:18:00Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "handelingen": []
+    }
+   },
+   "vermogensreeks": {
+    "bron": "kamer1.vermogensreeks",
+    "gemeten_op": "2026-12-11T12:17:40Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "punten": [
+      {
+       "t": "2026-12-08T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T13:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T14:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T15:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T16:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T17:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T18:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T19:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T20:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T21:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T22:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T13:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T14:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T15:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T16:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T17:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T18:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T19:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T20:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T21:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T22:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T13:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T14:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T15:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T16:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T17:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T18:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T19:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T20:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T21:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T22:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-10T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-11T12:17:40Z",
+       "vermogen": 10000
+      }
+     ],
+     "dagstarten": [
+      {
+       "dag": "2026-12-08",
+       "begint_op": "2026-12-07T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-09",
+       "begint_op": "2026-12-08T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-10",
+       "begint_op": "2026-12-09T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-11",
+       "begint_op": "2026-12-10T23:00:00Z",
+       "vermogen": 10000
+      }
+     ]
+    }
+   },
+   "live": {
+    "bron": "kamer1.live",
+    "gemeten_op": "2026-12-11T12:18:18Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": null
+   },
+   "besluit": {
+    "bron": "kamer1.besluit",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurt_id": "hourly-20261211T081417Z",
+     "vastgelegd_op": "2026-12-11T08:21:40Z",
+     "actie": "WAIT",
+     "reden": "Nieuwe positie nu niet onderbouwbaar: het overzicht gaf 0 markten, alle TA-scanrijen ontbreken en EURUSD H1 bars gaf INVALID_INPUT. De rekening- en risicobasis staat nog op 10 december 20:05 UTC terwijl deze beurt van 11 december is. Kalender en gedateerd volledig marktnieuws zijn wel gelezen. Geen entry, stop, omvang, kosten of actuele risicoruimte aangenomen. Geen trade-aanvraag ingediend, dus geen bewakeroordeel of uitvoering.",
+     "horizon": "Tot de volgende beurt met verse brokerdata.",
+     "kandidaten": [],
+     "belemmeringen": [
+      {
+       "gereedschap": "snapshot",
+       "doel": "initiële marktleesroute",
+       "fout": "ValueError: lege instrumentenlijst",
+       "vervolg": "Zelfde mislukte route niet opnieuw geprobeerd."
+      },
+      {
+       "gereedschap": "bars",
+       "doel": "EURUSD H1",
+       "fout": "INVALID_INPUT",
+       "vervolg": "Geen koersreeks aangenomen."
+      },
+      {
+       "gereedschap": "browser",
+       "doel": "CNBC",
+       "fout": "Bron geblokkeerd bij registratie",
+       "vervolg": "Oorspronkelijke bron-URL en letterlijke blokkade vastgelegd."
+      }
+     ]
+    }
+   },
+   "strategie": {
+    "bron": "kamer1.strategie",
+    "gemeten_op": "2026-12-11T12:17:50Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "universum": {
+      "klassen": [
+       "forex",
+       "indices",
+       "grondstoffen",
+       "crypto"
+      ],
+      "symbolen": [
+       "EURUSD",
+       "GBPUSD",
+       "USDJPY",
+       "AUDUSD",
+       "NZDUSD",
+       "USDCAD",
+       "USDCHF",
+       "GBPAUD",
+       "AUDNZD",
+       "EURJPY",
+       "EURGBP",
+       "USDMXN",
+       "USDZAR",
+       "USDSEK",
+       "USDNOK",
+       "USDPLN",
+       "USDILS",
+       "USDSGD",
+       "USDHKD",
+       "USDCZK",
+       "XAUUSD",
+       "USOIL.cash",
+       "US500.cash",
+       "US100.cash",
+       "GER40.cash",
+       "UK100.cash",
+       "DXY.cash",
+       "BTCUSD"
+      ]
+     },
+     "instructie": {
+      "versie": "TR2m",
+      "datum": "2026-12-10T16:20:00Z",
+      "sha256": "1885ccd2e52be6361cc6bf307ffc7dc548d74f3f72a199c571d7623c405fd220",
+      "kernregels": [
+       "Nieuwe posities en wachtende orders vragen in dezelfde run een gelezen kalender, een gedateerd volledig marktartikel en per kandidaat een gedateerd volledig artikel of concrete zoekuitkomst dat niets recents is gevonden.",
+       "Analyse en risicobeperkend beheer vragen geen nieuwscontrole.",
+       "Een koersdoel is verplicht bij elke nieuwe order.",
+       "Een onzekere entry gebruikt de native reconcile op de oorspronkelijke ID en wordt niet opnieuw verzonden.",
+       "De bewaker en de broker handhaven hun grenzen; de trader neemt geen risicoruimte aan die niet bevestigd is."
+      ]
+     },
+     "geldig_sinds": "2026-12-11T11:00:04Z",
+     "geschiedenis": [
+      {
+       "tijd": "2026-12-11T11:00:04Z",
+       "onderdeel": "noodstop",
+       "van": "uit",
+       "naar": "aan"
+      },
+      {
+       "tijd": "2026-12-11T11:00:00Z",
+       "onderdeel": "model",
+       "van": "gpt-6.1-sol",
+       "naar": "gpt-6-luna"
+      },
+      {
+       "tijd": "2026-12-11T11:00:00Z",
+       "onderdeel": "redeneerniveau",
+       "van": "xhigh",
+       "naar": "max"
+      },
+      {
+       "tijd": "2026-12-11T10:30:00Z",
+       "onderdeel": "bewaker",
+       "van": "mock",
+       "naar": "surgical"
+      },
+      {
+       "tijd": "2026-12-10T16:20:00Z",
+       "onderdeel": "instructie",
+       "van": "TR2l",
+       "naar": "TR2m"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "kamer3",
+   "naam": "Challenge 2",
+   "soort": "challenge",
+   "volgorde": 2,
+   "instellingen": {
+    "bron": "kamer3.instellingen",
+    "gemeten_op": "2026-12-11T12:18:06Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "fase": "CHALLENGE_PHASE_1",
+     "startsaldo_usd": 10000,
+     "doel_usd": 1000,
+     "min_handelsdagen": 4,
+     "dag_tijdzone": "Europe/Prague",
+     "model": "gpt-6-luna",
+     "redeneerniveau": "max",
+     "live": true,
+     "bewaker_backend": "surgical",
+     "gewijzigd_op": "2026-12-08T07:30:00Z"
+    }
+   },
+   "klok": {
+    "bron": "kamer3.klok",
+    "gemeten_op": "2026-12-11T12:18:15Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "aan": true,
+     "volgende_beurt": "2026-12-11T13:00:00Z",
+     "laatste_start": "2026-12-11T12:00:02Z",
+     "max_beurtduur_s": 1500
+    }
+   },
+   "noodstop": {
+    "bron": "kamer3.noodstop",
+    "gemeten_op": "2026-12-11T12:18:18Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": false,
+     "sinds": null,
+     "reden": null
+    }
+   },
+   "bewaker": {
+    "bron": "kamer3.bewaker",
+    "gemeten_op": "2026-12-11T12:18:15Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": true,
+     "laatste_teken": "2026-12-11T12:18:15Z",
+     "risico_per_trade_usd": 300,
+     "dagrem_usd": 300,
+     "totaalrem_usd": 800,
+     "ftmo_dag_usd": 500,
+     "ftmo_totaal_usd": 1000,
+     "waarschuw_fractie": 0.8,
+     "doelslot_aan": true,
+     "doelslot_bereikt_op": null
+    }
+   },
+   "rekening": {
+    "bron": "kamer3.rekening",
+    "gemeten_op": "2026-12-11T12:18:13Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "masker": "…417",
+     "valuta": "USD",
+     "saldo": 10348.3,
+     "vermogen": 10412.5,
+     "dagstart_vermogen": 10348.3,
+     "dagstart_staat": "bevestigd",
+     "risico_open_usd": 330,
+     "handelsdagen": 3
+    }
+   },
+   "markt": {
+    "bron": "kamer3.markt",
+    "gemeten_op": "2026-12-11T12:17:45Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "open": true,
+     "open_aantal": 6,
+     "totaal_aantal": 16,
+     "volgende_wissel": "2026-12-11T14:30:00Z",
+     "volgende_wissel_soort": "opent"
+    }
+   },
+   "posities": {
+    "bron": "kamer3.posities",
+    "gemeten_op": "2026-12-11T12:18:13Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "posities": [
+      {
+       "id_masker": "…4417",
+       "symbool": "GER40.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "eenheid": "contracten",
+       "decimalen": 1,
+       "instap": 24318.5,
+       "stop": 24228.5,
+       "doel": 24520,
+       "koers": 24350.6,
+       "open_resultaat_usd": 64.2,
+       "risico_tot_stop_usd": 180,
+       "geopend_op": "2026-12-11T08:07:12Z"
+      }
+     ],
+     "orders": [
+      {
+       "id_masker": "…7120",
+       "symbool": "US500.cash",
+       "richting": "BUY",
+       "ordersoort": "LIMIT",
+       "omvang": 2,
+       "eenheid": "contracten",
+       "decimalen": 1,
+       "prijs": 6905,
+       "stop": 6830,
+       "doel": 7040,
+       "risico_usd": 150,
+       "geplaatst_op": "2026-12-11T12:06:40Z",
+       "geldig_tot": "2026-12-11T15:00:00Z"
+      }
+     ]
+    }
+   },
+   "beurten": {
+    "bron": "kamer3.beurten",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurten": [
+      {
+       "id": "hourly-20261208T070002Z",
+       "gepland_op": "2026-12-08T07:00:00Z",
+       "gestart_op": "2026-12-08T07:00:02Z",
+       "geeindigd_op": "2026-12-08T07:09:59Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T080002Z",
+       "gepland_op": "2026-12-08T08:00:00Z",
+       "gestart_op": "2026-12-08T08:00:02Z",
+       "geeindigd_op": "2026-12-08T08:08:16Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T090002Z",
+       "gepland_op": "2026-12-08T09:00:00Z",
+       "gestart_op": "2026-12-08T09:00:02Z",
+       "geeindigd_op": "2026-12-08T09:08:53Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T100002Z",
+       "gepland_op": "2026-12-08T10:00:00Z",
+       "gestart_op": "2026-12-08T10:00:02Z",
+       "geeindigd_op": "2026-12-08T10:09:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T110002Z",
+       "gepland_op": "2026-12-08T11:00:00Z",
+       "gestart_op": "2026-12-08T11:00:02Z",
+       "geeindigd_op": "2026-12-08T11:10:07Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T120002Z",
+       "gepland_op": "2026-12-08T12:00:00Z",
+       "gestart_op": "2026-12-08T12:00:02Z",
+       "geeindigd_op": "2026-12-08T12:08:24Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T130002Z",
+       "gepland_op": "2026-12-08T13:00:00Z",
+       "gestart_op": "2026-12-08T13:00:02Z",
+       "geeindigd_op": "2026-12-08T13:09:01Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T140002Z",
+       "gepland_op": "2026-12-08T14:00:00Z",
+       "gestart_op": "2026-12-08T14:00:02Z",
+       "geeindigd_op": "2026-12-08T14:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T150002Z",
+       "gepland_op": "2026-12-08T15:00:00Z",
+       "gestart_op": "2026-12-08T15:00:02Z",
+       "geeindigd_op": "2026-12-08T15:10:15Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T160002Z",
+       "gepland_op": "2026-12-08T16:00:00Z",
+       "gestart_op": "2026-12-08T16:00:02Z",
+       "geeindigd_op": "2026-12-08T16:08:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T170002Z",
+       "gepland_op": "2026-12-08T17:00:00Z",
+       "gestart_op": "2026-12-08T17:00:02Z",
+       "geeindigd_op": "2026-12-08T17:09:09Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T180002Z",
+       "gepland_op": "2026-12-08T18:00:00Z",
+       "gestart_op": "2026-12-08T18:00:02Z",
+       "geeindigd_op": "2026-12-08T18:09:46Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T190002Z",
+       "gepland_op": "2026-12-08T19:00:00Z",
+       "gestart_op": "2026-12-08T19:00:02Z",
+       "geeindigd_op": "2026-12-08T19:08:03Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261208T200002Z",
+       "gepland_op": "2026-12-08T20:00:00Z",
+       "gestart_op": "2026-12-08T20:00:02Z",
+       "geeindigd_op": "2026-12-08T20:08:40Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T070002Z",
+       "gepland_op": "2026-12-09T07:00:00Z",
+       "gestart_op": "2026-12-09T07:00:02Z",
+       "geeindigd_op": "2026-12-09T07:09:59Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T080002Z",
+       "gepland_op": "2026-12-09T08:00:00Z",
+       "gestart_op": "2026-12-09T08:00:02Z",
+       "geeindigd_op": "2026-12-09T08:08:16Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T090002Z",
+       "gepland_op": "2026-12-09T09:00:00Z",
+       "gestart_op": "2026-12-09T09:00:02Z",
+       "geeindigd_op": "2026-12-09T09:08:53Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "k3-1209-ger40-koop",
+         "tijd": "2026-12-09T09:04:02Z",
+         "actie": "PLACE",
+         "symbool": "GER40.cash",
+         "richting": "BUY",
+         "ordersoort": "MARKET",
+         "omvang": 2,
+         "instap": 24102,
+         "stop": 24019.5,
+         "doel": 24290,
+         "risico_usd": 165,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GER40.cash kopen toegestaan: risico $165,00 past binnen $300,00 per trade; ruimte tot de dagrem $300,00, tot de totaalrem $800,00.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T100002Z",
+       "gepland_op": "2026-12-09T10:00:00Z",
+       "gestart_op": "2026-12-09T10:00:02Z",
+       "geeindigd_op": "2026-12-09T10:09:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T110002Z",
+       "gepland_op": "2026-12-09T11:00:00Z",
+       "gestart_op": "2026-12-09T11:00:02Z",
+       "geeindigd_op": "2026-12-09T11:10:07Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T120002Z",
+       "gepland_op": "2026-12-09T12:00:00Z",
+       "gestart_op": "2026-12-09T12:00:02Z",
+       "geeindigd_op": "2026-12-09T12:08:24Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T130002Z",
+       "gepland_op": "2026-12-09T13:00:00Z",
+       "gestart_op": "2026-12-09T13:00:02Z",
+       "geeindigd_op": "2026-12-09T13:09:01Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T140002Z",
+       "gepland_op": "2026-12-09T14:00:00Z",
+       "gestart_op": "2026-12-09T14:00:02Z",
+       "geeindigd_op": "2026-12-09T14:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T150002Z",
+       "gepland_op": "2026-12-09T15:00:00Z",
+       "gestart_op": "2026-12-09T15:00:02Z",
+       "geeindigd_op": "2026-12-09T15:10:15Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T160002Z",
+       "gepland_op": "2026-12-09T16:00:00Z",
+       "gestart_op": "2026-12-09T16:00:02Z",
+       "geeindigd_op": "2026-12-09T16:08:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T170002Z",
+       "gepland_op": "2026-12-09T17:00:00Z",
+       "gestart_op": "2026-12-09T17:00:02Z",
+       "geeindigd_op": "2026-12-09T17:09:09Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T180002Z",
+       "gepland_op": "2026-12-09T18:00:00Z",
+       "gestart_op": "2026-12-09T18:00:02Z",
+       "geeindigd_op": "2026-12-09T18:09:46Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T190002Z",
+       "gepland_op": "2026-12-09T19:00:00Z",
+       "gestart_op": "2026-12-09T19:00:02Z",
+       "geeindigd_op": "2026-12-09T19:08:03Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T200002Z",
+       "gepland_op": "2026-12-09T20:00:00Z",
+       "gestart_op": "2026-12-09T20:00:02Z",
+       "geeindigd_op": "2026-12-09T20:08:40Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T070002Z",
+       "gepland_op": "2026-12-10T07:00:00Z",
+       "gestart_op": "2026-12-10T07:00:02Z",
+       "geeindigd_op": "2026-12-10T07:09:59Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T080002Z",
+       "gepland_op": "2026-12-10T08:00:00Z",
+       "gestart_op": "2026-12-10T08:00:02Z",
+       "geeindigd_op": "2026-12-10T08:08:16Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T090002Z",
+       "gepland_op": "2026-12-10T09:00:00Z",
+       "gestart_op": "2026-12-10T09:00:02Z",
+       "geeindigd_op": "2026-12-10T09:08:53Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T100002Z",
+       "gepland_op": "2026-12-10T10:00:00Z",
+       "gestart_op": "2026-12-10T10:00:02Z",
+       "geeindigd_op": "2026-12-10T10:09:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "k3-1210-us500-limiet",
+         "tijd": "2026-12-10T10:05:11Z",
+         "actie": "PLACE",
+         "symbool": "US500.cash",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 2,
+         "instap": 6868,
+         "stop": 6802,
+         "doel": 6990,
+         "risico_usd": 132,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "US500.cash kooplimiet toegestaan: risico $132,00 past binnen $300,00 per trade; ruimte tot de dagrem $300,00.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261210T110002Z",
+       "gepland_op": "2026-12-10T11:00:00Z",
+       "gestart_op": "2026-12-10T11:00:02Z",
+       "geeindigd_op": "2026-12-10T11:10:07Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T120002Z",
+       "gepland_op": "2026-12-10T12:00:00Z",
+       "gestart_op": "2026-12-10T12:00:02Z",
+       "geeindigd_op": "2026-12-10T12:08:24Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T130002Z",
+       "gepland_op": "2026-12-10T13:00:00Z",
+       "gestart_op": "2026-12-10T13:00:02Z",
+       "geeindigd_op": "2026-12-10T13:09:01Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T140002Z",
+       "gepland_op": "2026-12-10T14:00:00Z",
+       "gestart_op": "2026-12-10T14:00:02Z",
+       "geeindigd_op": "2026-12-10T14:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T150002Z",
+       "gepland_op": "2026-12-10T15:00:00Z",
+       "gestart_op": "2026-12-10T15:00:02Z",
+       "geeindigd_op": "2026-12-10T15:10:15Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": [
+        {
+         "id": "k3-1210-us100-verkoop",
+         "tijd": "2026-12-10T15:06:40Z",
+         "actie": "PLACE",
+         "symbool": "US100.cash",
+         "richting": "SELL",
+         "ordersoort": "MARKET",
+         "omvang": 1,
+         "instap": 25310,
+         "stop": 25460,
+         "doel": 25010,
+         "risico_usd": 150,
+         "toegestaan": false,
+         "code": "QUOTE_STALE",
+         "reden": "US100.cash verkopen geweigerd: de koers is 94 s oud, maximaal 30 s toegestaan. Aanvraag niet verzonden.",
+         "verzonden": false
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261210T160002Z",
+       "gepland_op": "2026-12-10T16:00:00Z",
+       "gestart_op": "2026-12-10T16:00:02Z",
+       "geeindigd_op": "2026-12-10T16:08:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T170002Z",
+       "gepland_op": "2026-12-10T17:00:00Z",
+       "gestart_op": "2026-12-10T17:00:02Z",
+       "geeindigd_op": "2026-12-10T17:09:09Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T180002Z",
+       "gepland_op": "2026-12-10T18:00:00Z",
+       "gestart_op": "2026-12-10T18:00:02Z",
+       "geeindigd_op": "2026-12-10T18:09:46Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T190002Z",
+       "gepland_op": "2026-12-10T19:00:00Z",
+       "gestart_op": "2026-12-10T19:00:02Z",
+       "geeindigd_op": "2026-12-10T19:25:02Z",
+       "staat": "onvolledig",
+       "eindstatus": "TIMEOUT",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": null,
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T200002Z",
+       "gepland_op": "2026-12-10T20:00:00Z",
+       "gestart_op": "2026-12-10T20:00:02Z",
+       "geeindigd_op": "2026-12-10T20:08:40Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T070002Z",
+       "gepland_op": "2026-12-11T07:00:00Z",
+       "gestart_op": "2026-12-11T07:00:02Z",
+       "geeindigd_op": "2026-12-11T07:09:59Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T080002Z",
+       "gepland_op": "2026-12-11T08:00:00Z",
+       "gestart_op": "2026-12-11T08:00:02Z",
+       "geeindigd_op": "2026-12-11T08:08:16Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "k3-1211-ger40-koop",
+         "tijd": "2026-12-11T08:07:10Z",
+         "actie": "PLACE",
+         "symbool": "GER40.cash",
+         "richting": "BUY",
+         "ordersoort": "MARKET",
+         "omvang": 2,
+         "instap": 24318.5,
+         "stop": 24228.5,
+         "doel": 24520,
+         "risico_usd": 180,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GER40.cash kopen toegestaan: risico $180,00 past binnen $300,00 per trade; ruimte tot de dagrem daarna $120,00.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261211T090002Z",
+       "gepland_op": "2026-12-11T09:00:00Z",
+       "gestart_op": "2026-12-11T09:00:02Z",
+       "geeindigd_op": "2026-12-11T09:08:53Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T100002Z",
+       "gepland_op": "2026-12-11T10:00:00Z",
+       "gestart_op": "2026-12-11T10:00:02Z",
+       "geeindigd_op": "2026-12-11T10:09:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": [
+        {
+         "id": "k3-1211-us500-koop",
+         "tijd": "2026-12-11T10:04:11Z",
+         "actie": "PLACE",
+         "symbool": "US500.cash",
+         "richting": "BUY",
+         "ordersoort": "MARKET",
+         "omvang": 2,
+         "instap": 6921,
+         "stop": 6846,
+         "doel": 7060,
+         "risico_usd": 150,
+         "toegestaan": false,
+         "code": "QUOTE_STALE",
+         "reden": "US500.cash kopen geweigerd: de koers is 71 s oud, maximaal 30 s toegestaan. Aanvraag niet verzonden.",
+         "verzonden": false
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261211T110002Z",
+       "gepland_op": "2026-12-11T11:00:00Z",
+       "gestart_op": "2026-12-11T11:00:02Z",
+       "geeindigd_op": "2026-12-11T11:10:07Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T120002Z",
+       "gepland_op": "2026-12-11T12:00:00Z",
+       "gestart_op": "2026-12-11T12:00:02Z",
+       "geeindigd_op": "2026-12-11T12:09:14Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6-luna",
+       "redeneerniveau": "max",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "k3-1211-us500-limiet",
+         "tijd": "2026-12-11T12:06:38Z",
+         "actie": "PLACE",
+         "symbool": "US500.cash",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 2,
+         "instap": 6905,
+         "stop": 6830,
+         "doel": 7040,
+         "risico_usd": 150,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "US500.cash kooplimiet toegestaan: risico $150,00 past binnen $300,00 per trade; samen met de open positie $330,00 tot alle stops, ruimte tot de dagrem $34,20.",
+         "verzonden": true
+        }
+       ]
+      }
+     ],
+     "overgeslagen": [
+      {
+       "uur": "2026-12-08T00:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T01:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T02:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T03:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T04:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T05:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T06:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T21:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T22:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-08T23:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T00:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T01:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T02:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T03:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T04:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T05:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T06:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T21:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T22:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-09T23:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T00:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T01:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T02:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T03:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T04:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T05:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T06:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T21:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T22:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-10T23:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T00:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T01:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T02:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T03:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T04:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T05:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      },
+      {
+       "uur": "2026-12-11T06:00:00Z",
+       "reden_code": "MARKT_DICHT",
+       "reden": "Geen markt uit het universum open."
+      }
+     ]
+    }
+   },
+   "handelingen": {
+    "bron": "kamer3.handelingen",
+    "gemeten_op": "2026-12-11T12:17:58Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "handelingen": [
+      {
+       "id": "k3-h1",
+       "tijd": "2026-12-09T09:04:05Z",
+       "soort": "positie_geopend",
+       "symbool": "GER40.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": null,
+       "toelichting": null
+      },
+      {
+       "id": "k3-h2",
+       "tijd": "2026-12-09T14:22:31Z",
+       "soort": "positie_gesloten",
+       "symbool": "GER40.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": 219.9,
+       "toelichting": "Koersdoel geraakt."
+      },
+      {
+       "id": "k3-h3",
+       "tijd": "2026-12-10T10:05:14Z",
+       "soort": "limiet_geplaatst",
+       "symbool": "US500.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": null,
+       "toelichting": "Geldig tot 15:00 UTC."
+      },
+      {
+       "id": "k3-h4",
+       "tijd": "2026-12-10T10:41:50Z",
+       "soort": "positie_geopend",
+       "symbool": "US500.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": null,
+       "toelichting": "Limiet gevuld."
+      },
+      {
+       "id": "k3-h5",
+       "tijd": "2026-12-10T13:37:08Z",
+       "soort": "positie_gesloten",
+       "symbool": "US500.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": 128.4,
+       "toelichting": "Gesloten door de trader vóór de cijfers."
+      },
+      {
+       "id": "k3-h6",
+       "tijd": "2026-12-11T08:07:12Z",
+       "soort": "positie_geopend",
+       "symbool": "GER40.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": null,
+       "toelichting": null
+      },
+      {
+       "id": "k3-h7",
+       "tijd": "2026-12-11T12:06:40Z",
+       "soort": "limiet_geplaatst",
+       "symbool": "US500.cash",
+       "richting": "BUY",
+       "omvang": 2,
+       "resultaat_usd": null,
+       "toelichting": "Geldig tot 15:00 UTC."
+      }
+     ]
+    }
+   },
+   "vermogensreeks": {
+    "bron": "kamer3.vermogensreeks",
+    "gemeten_op": "2026-12-11T12:17:55Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "punten": [
+      {
+       "t": "2026-12-08T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T13:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T14:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T15:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T16:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T17:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T18:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T19:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T20:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T21:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T22:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-09T10:00:00Z",
+       "vermogen": 10031.4
+      },
+      {
+       "t": "2026-12-09T11:00:00Z",
+       "vermogen": 10068.2
+      },
+      {
+       "t": "2026-12-09T12:00:00Z",
+       "vermogen": 10121.7
+      },
+      {
+       "t": "2026-12-09T13:00:00Z",
+       "vermogen": 10164.3
+      },
+      {
+       "t": "2026-12-09T14:00:00Z",
+       "vermogen": 10203.5
+      },
+      {
+       "t": "2026-12-09T15:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T16:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T17:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T18:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T19:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T20:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T21:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T22:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-09T23:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T00:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T01:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T02:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T03:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T04:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T05:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T06:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T07:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T08:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T09:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T10:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "t": "2026-12-10T11:00:00Z",
+       "vermogen": 10241.6
+      },
+      {
+       "t": "2026-12-10T12:00:00Z",
+       "vermogen": 10305.1
+      },
+      {
+       "t": "2026-12-10T13:00:00Z",
+       "vermogen": 10338.8
+      },
+      {
+       "t": "2026-12-10T14:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T15:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T16:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T17:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T18:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T19:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T20:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T21:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T22:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-10T23:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T00:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T01:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T02:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T03:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T04:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T05:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T06:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T07:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T08:00:00Z",
+       "vermogen": 10348.3
+      },
+      {
+       "t": "2026-12-11T09:00:00Z",
+       "vermogen": 10361
+      },
+      {
+       "t": "2026-12-11T10:00:00Z",
+       "vermogen": 10339.4
+      },
+      {
+       "t": "2026-12-11T11:00:00Z",
+       "vermogen": 10377.9
+      },
+      {
+       "t": "2026-12-11T12:00:00Z",
+       "vermogen": 10398.1
+      },
+      {
+       "t": "2026-12-11T12:17:55Z",
+       "vermogen": 10412.5
+      }
+     ],
+     "dagstarten": [
+      {
+       "dag": "2026-12-08",
+       "begint_op": "2026-12-07T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-09",
+       "begint_op": "2026-12-08T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-10",
+       "begint_op": "2026-12-09T23:00:00Z",
+       "vermogen": 10219.9
+      },
+      {
+       "dag": "2026-12-11",
+       "begint_op": "2026-12-10T23:00:00Z",
+       "vermogen": 10348.3
+      }
+     ]
+    }
+   },
+   "live": {
+    "bron": "kamer3.live",
+    "gemeten_op": "2026-12-11T12:18:18Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": null
+   },
+   "besluit": {
+    "bron": "kamer3.besluit",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurt_id": "hourly-20261211T120002Z",
+     "vastgelegd_op": "2026-12-11T12:08:31Z",
+     "actie": "TRADE",
+     "reden": "GER40-long blijft staan: de stop ligt onder het ochtenddal en de trend op H1 en H4 is intact. Kooplimiet op US500 onder de slotkoers van gisteren geplaatst, geldig tot 16:00 Nederlandse tijd. Geen marktorder vóór de opening van Wall Street om 15:30: de koers van US500 was vanochtend te oud voor de bewaker.",
+     "horizon": "Tot de beurt van 16:00; de limiet vervalt dan.",
+     "kandidaten": [
+      {
+       "symbool": "GER40.cash",
+       "blijft": true,
+       "reden": "Bestaande long aanhouden: H1 EMA20 boven EMA50, stop ongewijzigd, koersdoel ongewijzigd."
+      },
+      {
+       "symbool": "US500.cash",
+       "blijft": true,
+       "reden": "Kooplimiet bij terugval naar steun; risico $150,00 tot de stop."
+      },
+      {
+       "symbool": "US100.cash",
+       "blijft": false,
+       "reden": "Volgt US500 te nauw: dubbel risico op dezelfde beweging."
+      },
+      {
+       "symbool": "UK100.cash",
+       "blijft": false,
+       "reden": "Zijwaarts op H4, ADX onder 15: geen trend om te volgen."
+      },
+      {
+       "symbool": "NVDA",
+       "blijft": false,
+       "reden": "Markt dicht tot 15:30; geen gedateerd artikel van vandaag gevonden."
+      },
+      {
+       "symbool": "FRA40.cash",
+       "blijft": false,
+       "reden": "Beweegt gelijk op met GER40; geen tweede positie in dezelfde richting."
+      }
+     ],
+     "belemmeringen": []
+    }
+   },
+   "strategie": {
+    "bron": "kamer3.strategie",
+    "gemeten_op": "2026-12-11T12:17:36Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "universum": {
+      "klassen": [
+       "aandelen",
+       "indices"
+      ],
+      "symbolen": [
+       "GER40.cash",
+       "US500.cash",
+       "US100.cash",
+       "US30.cash",
+       "UK100.cash",
+       "FRA40.cash",
+       "EU50.cash",
+       "JP225.cash",
+       "AAPL",
+       "MSFT",
+       "NVDA",
+       "AMZN",
+       "GOOGL",
+       "META",
+       "TSLA",
+       "ASML"
+      ]
+     },
+     "instructie": {
+      "versie": "TR2m-k3",
+      "datum": "2026-12-08T07:30:00Z",
+      "sha256": "7c1f0e5a93b2d4486a0f2c9d5e8b7a61f3d2c4b5a6978877665544332211f0e9",
+      "kernregels": [
+       "Alleen aandelen en indices; geen forex, grondstoffen of crypto.",
+       "Nieuwe posities en wachtende orders vragen in dezelfde run een gelezen kalender, een gedateerd volledig marktartikel en per kandidaat een gedateerd volledig artikel of concrete zoekuitkomst dat niets recents is gevonden.",
+       "Geen nieuwe positie in een aandeel binnen de horizon van zijn kwartaalcijfers.",
+       "Een koersdoel is verplicht bij elke nieuwe order.",
+       "De bewaker en de broker handhaven hun grenzen; de trader neemt geen risicoruimte aan die niet bevestigd is."
+      ]
+     },
+     "geldig_sinds": "2026-12-08T07:30:00Z",
+     "geschiedenis": [
+      {
+       "tijd": "2026-12-08T07:30:00Z",
+       "onderdeel": "live",
+       "van": "uit",
+       "naar": "aan"
+      },
+      {
+       "tijd": "2026-12-08T07:30:00Z",
+       "onderdeel": "instructie",
+       "van": null,
+       "naar": "TR2m-k3"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "demo",
+   "naam": "Demokamer",
+   "soort": "demo",
+   "volgorde": 3,
+   "instellingen": {
+    "bron": "demo.instellingen",
+    "gemeten_op": "2026-12-11T12:18:10Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "fase": "FREE_TRIAL_PHASE_1",
+     "startsaldo_usd": 10000,
+     "doel_usd": 1000,
+     "min_handelsdagen": 4,
+     "dag_tijdzone": "Europe/Prague",
+     "model": "gpt-6.1-sol",
+     "redeneerniveau": "xhigh",
+     "live": true,
+     "bewaker_backend": "surgical",
+     "gewijzigd_op": "2026-12-08T15:40:00Z"
+    }
+   },
+   "klok": {
+    "bron": "demo.klok",
+    "gemeten_op": "2026-12-11T12:18:16Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "aan": true,
+     "volgende_beurt": "2026-12-11T13:00:00Z",
+     "laatste_start": "2026-12-11T12:00:03Z",
+     "max_beurtduur_s": 1500
+    }
+   },
+   "noodstop": {
+    "bron": "demo.noodstop",
+    "gemeten_op": "2026-12-11T12:18:18Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": false,
+     "sinds": null,
+     "reden": null
+    }
+   },
+   "bewaker": {
+    "bron": "demo.bewaker",
+    "gemeten_op": "2026-12-11T12:18:17Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "actief": true,
+     "laatste_teken": "2026-12-11T12:18:17Z",
+     "risico_per_trade_usd": 300,
+     "dagrem_usd": 300,
+     "totaalrem_usd": 800,
+     "ftmo_dag_usd": 500,
+     "ftmo_totaal_usd": 1000,
+     "waarschuw_fractie": 0.8,
+     "doelslot_aan": true,
+     "doelslot_bereikt_op": null
+    }
+   },
+   "rekening": {
+    "bron": "demo.rekening",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "masker": "…903",
+     "valuta": "USD",
+     "saldo": 10038.82,
+     "vermogen": 10038.82,
+     "dagstart_vermogen": 10038.82,
+     "dagstart_staat": "bevestigd",
+     "risico_open_usd": 0,
+     "handelsdagen": 2
+    }
+   },
+   "markt": {
+    "bron": "demo.markt",
+    "gemeten_op": "2026-12-11T12:17:39Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "open": true,
+     "open_aantal": 26,
+     "totaal_aantal": 28,
+     "volgende_wissel": "2026-12-11T22:00:00Z",
+     "volgende_wissel_soort": "sluit"
+    }
+   },
+   "posities": {
+    "bron": "demo.posities",
+    "gemeten_op": "2026-12-11T12:18:11Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "posities": [],
+     "orders": []
+    }
+   },
+   "beurten": {
+    "bron": "demo.beurten",
+    "gemeten_op": "2026-12-11T12:18:14Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurten": [
+      {
+       "id": "hourly-20261208T230004Z",
+       "gepland_op": "2026-12-08T23:00:00Z",
+       "gestart_op": "2026-12-08T23:00:04Z",
+       "geeindigd_op": "2026-12-08T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T072003Z",
+       "gepland_op": "2026-12-09T07:00:00Z",
+       "gestart_op": "2026-12-09T07:20:03Z",
+       "geeindigd_op": "2026-12-09T07:28:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-6ac7db99-gbpaud-limit",
+         "tijd": "2026-12-09T07:24:10Z",
+         "actie": "PLACE",
+         "symbool": "GBPAUD",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 30000,
+         "instap": 2.0412,
+         "stop": 2.0372,
+         "doel": 2.0502,
+         "risico_usd": 79.6,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GBPAUD kooplimiet 30.000 toegestaan: risico $79,60 past binnen $300,00 per trade; ruimte tot de dagrem $298,04.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T080004Z",
+       "gepland_op": "2026-12-09T08:00:00Z",
+       "gestart_op": "2026-12-09T08:00:04Z",
+       "geeindigd_op": "2026-12-09T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T090005Z",
+       "gepland_op": "2026-12-09T09:00:00Z",
+       "gestart_op": "2026-12-09T09:00:05Z",
+       "geeindigd_op": "2026-12-09T09:10:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T100001Z",
+       "gepland_op": "2026-12-09T10:00:00Z",
+       "gestart_op": "2026-12-09T10:00:01Z",
+       "geeindigd_op": "2026-12-09T10:08:41Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-7aa26aa4-audnzd-limit",
+         "tijd": "2026-12-09T10:03:02Z",
+         "actie": "PLACE",
+         "symbool": "AUDNZD",
+         "richting": "SELL",
+         "ordersoort": "LIMIT",
+         "omvang": 20000,
+         "instap": 1.1068,
+         "stop": 1.1103,
+         "doel": 1.0998,
+         "risico_usd": 40.3,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "AUDNZD verkooplimiet 20.000 toegestaan: risico $40,30 past binnen $300,00 per trade.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T110002Z",
+       "gepland_op": "2026-12-09T11:00:00Z",
+       "gestart_op": "2026-12-09T11:00:02Z",
+       "geeindigd_op": "2026-12-09T11:15:07Z",
+       "staat": "onvolledig",
+       "eindstatus": "INCOMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": null,
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T120003Z",
+       "gepland_op": "2026-12-09T12:00:00Z",
+       "gestart_op": "2026-12-09T12:00:03Z",
+       "geeindigd_op": "2026-12-09T12:10:29Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": [
+        {
+         "id": "tr1-878fc5b9-audnzd-cancel",
+         "tijd": "2026-12-09T12:02:15Z",
+         "actie": "CANCEL",
+         "symbool": "AUDNZD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": true,
+         "code": "CANCEL_BOUND_PENDING_ORDER",
+         "reden": "Intrekken van de wachtende AUDNZD-order toegestaan: de order hoort bij deze rekening en verkleint het risico.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T130004Z",
+       "gepland_op": "2026-12-09T13:00:00Z",
+       "gestart_op": "2026-12-09T13:00:04Z",
+       "geeindigd_op": "2026-12-09T13:08:43Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "TRADE",
+       "aanvragen": [
+        {
+         "id": "tr1-878fc5b9-gbpaud-limit",
+         "tijd": "2026-12-09T13:04:08Z",
+         "actie": "PLACE",
+         "symbool": "GBPAUD",
+         "richting": "BUY",
+         "ordersoort": "LIMIT",
+         "omvang": 20000,
+         "instap": 2.0431,
+         "stop": 2.0386,
+         "doel": 2.0521,
+         "risico_usd": 59.7,
+         "toegestaan": true,
+         "code": "RISK_CHECKS_PASS",
+         "reden": "GBPAUD kooplimiet 20.000 toegestaan: risico $59,70 past binnen $300,00 per trade.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T140005Z",
+       "gepland_op": "2026-12-09T14:00:00Z",
+       "gestart_op": "2026-12-09T14:00:05Z",
+       "geeindigd_op": "2026-12-09T14:09:37Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T200001Z",
+       "gepland_op": "2026-12-09T20:00:00Z",
+       "gestart_op": "2026-12-09T20:00:01Z",
+       "geeindigd_op": "2026-12-09T20:09:31Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "MANAGE",
+       "aanvragen": [
+        {
+         "id": "tr1-dd8d644f-gbpaud-cancel-expired",
+         "tijd": "2026-12-09T20:01:12Z",
+         "actie": "CANCEL",
+         "symbool": "GBPAUD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": false,
+         "code": "UNSUPPORTED_MANAGEMENT_FIELD",
+         "reden": "Intrekken geweigerd: het veld \"symbol\" wordt bij een beheeraanvraag niet ondersteund. Aanvraag niet verzonden.",
+         "verzonden": false
+        },
+        {
+         "id": "tr1-dd8d644f-cancel-2",
+         "tijd": "2026-12-09T20:01:40Z",
+         "actie": "CANCEL",
+         "symbool": null,
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": false,
+         "code": "RESOURCE_NOT_IN_BOUND_ACCOUNT",
+         "reden": "Intrekken geweigerd: deze order hoort niet (meer) bij de gekoppelde rekening; de order was om 17:45 UTC al vervallen. Aanvraag niet verzonden.",
+         "verzonden": false
+        },
+        {
+         "id": "tr1-dd8d644f-close",
+         "tijd": "2026-12-09T20:02:58Z",
+         "actie": "CLOSE",
+         "symbool": "GBPAUD",
+         "richting": null,
+         "ordersoort": null,
+         "omvang": null,
+         "instap": null,
+         "stop": null,
+         "doel": null,
+         "risico_usd": null,
+         "toegestaan": true,
+         "code": "CLOSE_BOUND_POSITION",
+         "reden": "Sluiten van de GBPAUD-positie toegestaan: sluiten verkleint het risico en hoort bij deze rekening.",
+         "verzonden": true
+        }
+       ]
+      },
+      {
+       "id": "hourly-20261209T210002Z",
+       "gepland_op": "2026-12-09T21:00:00Z",
+       "gestart_op": "2026-12-09T21:00:02Z",
+       "geeindigd_op": "2026-12-09T21:10:25Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T220003Z",
+       "gepland_op": "2026-12-09T22:00:00Z",
+       "gestart_op": "2026-12-09T22:00:03Z",
+       "geeindigd_op": "2026-12-09T22:08:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261209T230004Z",
+       "gepland_op": "2026-12-09T23:00:00Z",
+       "gestart_op": "2026-12-09T23:00:04Z",
+       "geeindigd_op": "2026-12-09T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T000001Z",
+       "gepland_op": "2026-12-10T00:00:00Z",
+       "gestart_op": "2026-12-10T00:00:01Z",
+       "geeindigd_op": "2026-12-10T00:07:51Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T010002Z",
+       "gepland_op": "2026-12-10T01:00:00Z",
+       "gestart_op": "2026-12-10T01:00:02Z",
+       "geeindigd_op": "2026-12-10T01:08:45Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T020003Z",
+       "gepland_op": "2026-12-10T02:00:00Z",
+       "gestart_op": "2026-12-10T02:00:03Z",
+       "geeindigd_op": "2026-12-10T02:09:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T030004Z",
+       "gepland_op": "2026-12-10T03:00:00Z",
+       "gestart_op": "2026-12-10T03:00:04Z",
+       "geeindigd_op": "2026-12-10T03:10:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T040005Z",
+       "gepland_op": "2026-12-10T04:00:00Z",
+       "gestart_op": "2026-12-10T04:00:05Z",
+       "geeindigd_op": "2026-12-10T04:08:47Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T050001Z",
+       "gepland_op": "2026-12-10T05:00:00Z",
+       "gestart_op": "2026-12-10T05:00:01Z",
+       "geeindigd_op": "2026-12-10T05:09:36Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T060002Z",
+       "gepland_op": "2026-12-10T06:00:00Z",
+       "gestart_op": "2026-12-10T06:00:02Z",
+       "geeindigd_op": "2026-12-10T06:06:14Z",
+       "staat": "onvolledig",
+       "eindstatus": "KILLED",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T060624Z",
+       "gepland_op": "2026-12-10T06:00:00Z",
+       "gestart_op": "2026-12-10T06:06:24Z",
+       "geeindigd_op": "2026-12-10T06:15:02Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T070003Z",
+       "gepland_op": "2026-12-10T07:00:00Z",
+       "gestart_op": "2026-12-10T07:00:03Z",
+       "geeindigd_op": "2026-12-10T07:08:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T080004Z",
+       "gepland_op": "2026-12-10T08:00:00Z",
+       "gestart_op": "2026-12-10T08:00:04Z",
+       "geeindigd_op": "2026-12-10T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T090005Z",
+       "gepland_op": "2026-12-10T09:00:00Z",
+       "gestart_op": "2026-12-10T09:00:05Z",
+       "geeindigd_op": "2026-12-10T09:10:32Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T100001Z",
+       "gepland_op": "2026-12-10T10:00:00Z",
+       "gestart_op": "2026-12-10T10:00:01Z",
+       "geeindigd_op": "2026-12-10T10:08:41Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T110002Z",
+       "gepland_op": "2026-12-10T11:00:00Z",
+       "gestart_op": "2026-12-10T11:00:02Z",
+       "geeindigd_op": "2026-12-10T11:09:35Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T120003Z",
+       "gepland_op": "2026-12-10T12:00:00Z",
+       "gestart_op": "2026-12-10T12:00:03Z",
+       "geeindigd_op": "2026-12-10T12:10:29Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T130004Z",
+       "gepland_op": "2026-12-10T13:00:00Z",
+       "gestart_op": "2026-12-10T13:00:04Z",
+       "geeindigd_op": "2026-12-10T13:08:43Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T140005Z",
+       "gepland_op": "2026-12-10T14:00:00Z",
+       "gestart_op": "2026-12-10T14:00:05Z",
+       "geeindigd_op": "2026-12-10T14:09:37Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T150001Z",
+       "gepland_op": "2026-12-10T15:00:00Z",
+       "gestart_op": "2026-12-10T15:00:01Z",
+       "geeindigd_op": "2026-12-10T15:10:26Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T160002Z",
+       "gepland_op": "2026-12-10T16:00:00Z",
+       "gestart_op": "2026-12-10T16:00:02Z",
+       "geeindigd_op": "2026-12-10T16:08:40Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T170003Z",
+       "gepland_op": "2026-12-10T17:00:00Z",
+       "gestart_op": "2026-12-10T17:00:03Z",
+       "geeindigd_op": "2026-12-10T17:09:34Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T180004Z",
+       "gepland_op": "2026-12-10T18:00:00Z",
+       "gestart_op": "2026-12-10T18:00:04Z",
+       "geeindigd_op": "2026-12-10T18:10:28Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T190005Z",
+       "gepland_op": "2026-12-10T19:00:00Z",
+       "gestart_op": "2026-12-10T19:00:05Z",
+       "geeindigd_op": "2026-12-10T19:08:42Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T200001Z",
+       "gepland_op": "2026-12-10T20:00:00Z",
+       "gestart_op": "2026-12-10T20:00:01Z",
+       "geeindigd_op": "2026-12-10T20:09:31Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T210002Z",
+       "gepland_op": "2026-12-10T21:00:00Z",
+       "gestart_op": "2026-12-10T21:00:02Z",
+       "geeindigd_op": "2026-12-10T21:10:25Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T220003Z",
+       "gepland_op": "2026-12-10T22:00:00Z",
+       "gestart_op": "2026-12-10T22:00:03Z",
+       "geeindigd_op": "2026-12-10T22:08:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261210T230004Z",
+       "gepland_op": "2026-12-10T23:00:00Z",
+       "gestart_op": "2026-12-10T23:00:04Z",
+       "geeindigd_op": "2026-12-10T23:09:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T000001Z",
+       "gepland_op": "2026-12-11T00:00:00Z",
+       "gestart_op": "2026-12-11T00:00:01Z",
+       "geeindigd_op": "2026-12-11T00:07:51Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T010002Z",
+       "gepland_op": "2026-12-11T01:00:00Z",
+       "gestart_op": "2026-12-11T01:00:02Z",
+       "geeindigd_op": "2026-12-11T01:08:45Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T020003Z",
+       "gepland_op": "2026-12-11T02:00:00Z",
+       "gestart_op": "2026-12-11T02:00:03Z",
+       "geeindigd_op": "2026-12-11T02:09:39Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T030004Z",
+       "gepland_op": "2026-12-11T03:00:00Z",
+       "gestart_op": "2026-12-11T03:00:04Z",
+       "geeindigd_op": "2026-12-11T03:10:33Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T040005Z",
+       "gepland_op": "2026-12-11T04:00:00Z",
+       "gestart_op": "2026-12-11T04:00:05Z",
+       "geeindigd_op": "2026-12-11T04:08:47Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T050001Z",
+       "gepland_op": "2026-12-11T05:00:00Z",
+       "gestart_op": "2026-12-11T05:00:01Z",
+       "geeindigd_op": "2026-12-11T05:09:36Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T060002Z",
+       "gepland_op": "2026-12-11T06:00:00Z",
+       "gestart_op": "2026-12-11T06:00:02Z",
+       "geeindigd_op": "2026-12-11T06:10:30Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T070003Z",
+       "gepland_op": "2026-12-11T07:00:00Z",
+       "gestart_op": "2026-12-11T07:00:03Z",
+       "geeindigd_op": "2026-12-11T07:08:44Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T080004Z",
+       "gepland_op": "2026-12-11T08:00:00Z",
+       "gestart_op": "2026-12-11T08:00:04Z",
+       "geeindigd_op": "2026-12-11T08:09:38Z",
+       "staat": "klaar",
+       "eindstatus": "COMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T100001Z",
+       "gepland_op": "2026-12-11T10:00:00Z",
+       "gestart_op": "2026-12-11T10:00:01Z",
+       "geeindigd_op": "2026-12-11T10:15:06Z",
+       "staat": "onvolledig",
+       "eindstatus": "ERROR",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T110002Z",
+       "gepland_op": "2026-12-11T11:00:00Z",
+       "gestart_op": "2026-12-11T11:00:02Z",
+       "geeindigd_op": "2026-12-11T11:15:07Z",
+       "staat": "onvolledig",
+       "eindstatus": "INCOMPLETE",
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": "WAIT",
+       "aanvragen": []
+      },
+      {
+       "id": "hourly-20261211T120003Z",
+       "gepland_op": "2026-12-11T12:00:00Z",
+       "gestart_op": "2026-12-11T12:00:03Z",
+       "geeindigd_op": null,
+       "staat": "loopt",
+       "eindstatus": null,
+       "model": "gpt-6.1-sol",
+       "redeneerniveau": "xhigh",
+       "besluit": null,
+       "aanvragen": []
+      }
+     ],
+     "overgeslagen": []
+    }
+   },
+   "handelingen": {
+    "bron": "demo.handelingen",
+    "gemeten_op": "2026-12-11T12:18:02Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "handelingen": [
+      {
+       "id": "d-h1",
+       "tijd": "2026-12-09T07:24:12Z",
+       "soort": "limiet_geplaatst",
+       "symbool": "GBPAUD",
+       "richting": "BUY",
+       "omvang": 30000,
+       "resultaat_usd": null,
+       "toelichting": "Geldig tot 09:30 UTC."
+      },
+      {
+       "id": "d-h2",
+       "tijd": "2026-12-09T09:30:00Z",
+       "soort": "order_ingetrokken",
+       "symbool": "GBPAUD",
+       "richting": "BUY",
+       "omvang": 30000,
+       "resultaat_usd": null,
+       "toelichting": "Vervallen om 09:30 UTC, niet gevuld."
+      },
+      {
+       "id": "d-h3",
+       "tijd": "2026-12-09T10:03:05Z",
+       "soort": "limiet_geplaatst",
+       "symbool": "AUDNZD",
+       "richting": "SELL",
+       "omvang": 20000,
+       "resultaat_usd": null,
+       "toelichting": null
+      },
+      {
+       "id": "d-h4",
+       "tijd": "2026-12-09T12:02:18Z",
+       "soort": "order_ingetrokken",
+       "symbool": "AUDNZD",
+       "richting": "SELL",
+       "omvang": 20000,
+       "resultaat_usd": null,
+       "toelichting": "Ingetrokken: doelzone bereikt vóór vulling."
+      },
+      {
+       "id": "d-h5",
+       "tijd": "2026-12-09T13:04:11Z",
+       "soort": "limiet_geplaatst",
+       "symbool": "GBPAUD",
+       "richting": "BUY",
+       "omvang": 20000,
+       "resultaat_usd": null,
+       "toelichting": "Geldig tot 17:45 UTC."
+      },
+      {
+       "id": "d-h6",
+       "tijd": "2026-12-09T14:20:44Z",
+       "soort": "positie_geopend",
+       "symbool": "GBPAUD",
+       "richting": "BUY",
+       "omvang": 20000,
+       "resultaat_usd": null,
+       "toelichting": "Limiet gevuld."
+      },
+      {
+       "id": "d-h7",
+       "tijd": "2026-12-09T20:03:01Z",
+       "soort": "positie_gesloten",
+       "symbool": "GBPAUD",
+       "richting": "BUY",
+       "omvang": 20000,
+       "resultaat_usd": 40.78,
+       "toelichting": "Gesloten door de trader."
+      }
+     ]
+    }
+   },
+   "vermogensreeks": {
+    "bron": "demo.vermogensreeks",
+    "gemeten_op": "2026-12-11T12:17:49Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "punten": [
+      {
+       "t": "2026-12-08T00:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T01:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T02:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T03:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T04:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T05:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T06:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T07:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T08:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T09:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T10:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T11:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T12:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T13:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T14:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T15:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T16:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "t": "2026-12-08T17:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T18:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T19:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T20:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T21:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T22:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-08T23:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T00:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T01:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T02:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T03:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T04:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T05:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T06:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T07:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T08:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T09:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T10:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T11:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T12:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T13:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T14:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "t": "2026-12-09T15:00:00Z",
+       "vermogen": 10004.4
+      },
+      {
+       "t": "2026-12-09T16:00:00Z",
+       "vermogen": 10012.9
+      },
+      {
+       "t": "2026-12-09T17:00:00Z",
+       "vermogen": 10009.2
+      },
+      {
+       "t": "2026-12-09T18:00:00Z",
+       "vermogen": 10021.5
+      },
+      {
+       "t": "2026-12-09T19:00:00Z",
+       "vermogen": 10033.6
+      },
+      {
+       "t": "2026-12-09T20:00:00Z",
+       "vermogen": 10036.1
+      },
+      {
+       "t": "2026-12-09T21:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-09T22:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-09T23:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T00:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T01:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T02:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T03:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T04:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T05:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T06:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T07:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T08:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T09:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T10:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T11:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T12:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T13:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T14:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T15:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T16:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T17:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T18:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T19:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T20:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T21:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T22:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-10T23:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T00:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T01:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T02:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T03:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T04:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T05:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T06:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T07:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T08:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T09:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T10:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T11:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T12:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "t": "2026-12-11T12:17:49Z",
+       "vermogen": 10038.82
+      }
+     ],
+     "dagstarten": [
+      {
+       "dag": "2026-12-08",
+       "begint_op": "2026-12-07T23:00:00Z",
+       "vermogen": 10000
+      },
+      {
+       "dag": "2026-12-09",
+       "begint_op": "2026-12-08T23:00:00Z",
+       "vermogen": 9998.04
+      },
+      {
+       "dag": "2026-12-10",
+       "begint_op": "2026-12-09T23:00:00Z",
+       "vermogen": 10038.82
+      },
+      {
+       "dag": "2026-12-11",
+       "begint_op": "2026-12-10T23:00:00Z",
+       "vermogen": 10038.82
+      }
+     ]
+    }
+   },
+   "live": {
+    "bron": "demo.live",
+    "gemeten_op": "2026-12-11T12:18:19Z",
+    "gelezen_op": "2026-12-11T12:18:19Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurt_id": "hourly-20261211T120003Z",
+     "gestart_op": "2026-12-11T12:00:03Z",
+     "model": "gpt-6.1-sol",
+     "redeneerniveau": "xhigh",
+     "stappen": [
+      {
+       "nr": 1,
+       "tijd": "2026-12-11T12:00:03Z",
+       "klaar_op": "2026-12-11T12:00:04Z",
+       "gereedschap": "beurt",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "tekst": "Beurt gestart door de uurklok."
+       }
+      },
+      {
+       "nr": 2,
+       "tijd": "2026-12-11T12:11:02Z",
+       "klaar_op": "2026-12-11T12:11:03Z",
+       "gereedschap": "memory_read",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "soort": "plan"
+       }
+      },
+      {
+       "nr": 3,
+       "tijd": "2026-12-11T12:11:03Z",
+       "klaar_op": "2026-12-11T12:11:04Z",
+       "gereedschap": "memory_read",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "soort": "les"
+       }
+      },
+      {
+       "nr": 4,
+       "tijd": "2026-12-11T12:11:05Z",
+       "klaar_op": "2026-12-11T12:11:08Z",
+       "gereedschap": "account",
+       "staat": "klaar",
+       "fout": null,
+       "details": {}
+      },
+      {
+       "nr": 5,
+       "tijd": "2026-12-11T12:11:09Z",
+       "klaar_op": "2026-12-11T12:11:13Z",
+       "gereedschap": "calendar",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "kalender": [
+         {
+          "tijd": "2026-12-11T13:30:00Z",
+          "valuta": "USD",
+          "titel": "Producentenprijzen (PPI), november",
+          "belang": "hoog"
+         },
+         {
+          "tijd": "2026-12-11T15:00:00Z",
+          "valuta": "USD",
+          "titel": "Consumentenvertrouwen Michigan, voorlopig",
+          "belang": "midden"
+         },
+         {
+          "tijd": "2026-12-11T16:30:00Z",
+          "valuta": "USD",
+          "titel": "Toespraak Fed-bestuurder",
+          "belang": "midden"
+         },
+         {
+          "tijd": "2026-12-11T07:00:00Z",
+          "valuta": "NOK",
+          "titel": "Kerninflatie Noorwegen, november",
+          "belang": "hoog"
+         }
+        ]
+       }
+      },
+      {
+       "nr": 6,
+       "tijd": "2026-12-11T12:12:01Z",
+       "klaar_op": "2026-12-11T12:12:06Z",
+       "gereedschap": "news",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "groep": "primary",
+        "koppen": [
+         {
+          "titel": "Fed houdt rente gelijk en wijst op geduld",
+          "bron": "Federal Reserve",
+          "tijd": "2026-12-09T19:00:00Z",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+         },
+         {
+          "titel": "Norges Bank: kerninflatie hoger dan verwacht",
+          "bron": "Norges Bank",
+          "tijd": "2026-12-11T07:05:00Z",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 7,
+       "tijd": "2026-12-11T12:12:08Z",
+       "klaar_op": "2026-12-11T12:12:14Z",
+       "gereedschap": "news",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "groep": "market",
+        "koppen": [
+         {
+          "titel": "Forex Today: dollar houdt winst vast na de Fed",
+          "bron": "FXStreet",
+          "tijd": "2026-12-11T06:40:00Z",
+          "url": null
+         },
+         {
+          "titel": "Mexicaanse peso zakt terug na rally",
+          "bron": "FXStreet",
+          "tijd": "2026-12-11T09:15:00Z",
+          "url": null
+         },
+         {
+          "titel": "Rand onder druk door sterkere dollar",
+          "bron": "MarketWatch",
+          "tijd": "2026-12-11T08:30:00Z",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 8,
+       "tijd": "2026-12-11T12:12:20Z",
+       "klaar_op": "2026-12-11T12:12:22Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "FXStreet December 11 2026 Forex Today dollar",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: FXStreet December 11 2026 Forex Today dollar",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 9,
+       "tijd": "2026-12-11T12:12:23Z",
+       "klaar_op": "2026-12-11T12:12:25Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "site:federalreserve.gov December 2026 FOMC statement",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: site:federalreserve.gov December 2026 FOMC statement",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 10,
+       "tijd": "2026-12-11T12:12:26Z",
+       "klaar_op": "2026-12-11T12:12:28Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "MarketWatch Dec. 11, 2026 stocks dollar",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: MarketWatch Dec. 11, 2026 stocks dollar",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 11,
+       "tijd": "2026-12-11T12:12:29Z",
+       "klaar_op": "2026-12-11T12:12:31Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Norges Bank core inflation November 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: Norges Bank core inflation November 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 12,
+       "tijd": "2026-12-11T12:12:32Z",
+       "klaar_op": "2026-12-11T12:12:34Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "USD/MXN outlook Banxico December 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: USD/MXN outlook Banxico December 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 13,
+       "tijd": "2026-12-11T12:12:35Z",
+       "klaar_op": "2026-12-11T12:12:37Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "USD/ZAR rand news December 11 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: USD/ZAR rand news December 11 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 14,
+       "tijd": "2026-12-11T12:12:38Z",
+       "klaar_op": "2026-12-11T12:12:40Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "USD/SEK Riksbank December 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: USD/SEK Riksbank December 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 15,
+       "tijd": "2026-12-11T12:12:41Z",
+       "klaar_op": "2026-12-11T12:12:43Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "USD/PLN NBP rate decision December 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: USD/PLN NBP rate decision December 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 16,
+       "tijd": "2026-12-11T12:12:44Z",
+       "klaar_op": "2026-12-11T12:12:46Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "gold dollar Fed reaction December 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: gold dollar Fed reaction December 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 17,
+       "tijd": "2026-12-11T12:12:47Z",
+       "klaar_op": "2026-12-11T12:12:49Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Japan intervention yen December 2026",
+        "resultaten": [
+         {
+          "titel": "Zoekresultaten voor: Japan intervention yen December 2026",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 18,
+       "tijd": "2026-12-11T12:13:02Z",
+       "klaar_op": "2026-12-11T12:13:06Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Forex Today: dollar houdt winst vast na de Fed",
+         "bron": "FXStreet",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T06:40:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 19,
+       "tijd": "2026-12-11T12:13:07Z",
+       "klaar_op": "2026-12-11T12:13:11Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Federal Reserve issues FOMC statement",
+         "bron": "Federal Reserve",
+         "url": null,
+         "gepubliceerd_op": "2026-12-09T19:00:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 20,
+       "tijd": "2026-12-11T12:13:12Z",
+       "klaar_op": "2026-12-11T12:13:16Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Norway core inflation beats forecasts in November",
+         "bron": "Reuters",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T07:20:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 21,
+       "tijd": "2026-12-11T12:13:17Z",
+       "klaar_op": "2026-12-11T12:13:21Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Banxico seen cutting again as peso retreats",
+         "bron": "Reuters",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T10:02:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 22,
+       "tijd": "2026-12-11T12:13:22Z",
+       "klaar_op": "2026-12-11T12:13:26Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Rand slips as dollar extends post-Fed gains",
+         "bron": "MarketWatch",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T08:30:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 23,
+       "tijd": "2026-12-11T12:13:27Z",
+       "klaar_op": "2026-12-11T12:13:31Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Riksbank minutes: no hurry to move",
+         "bron": "Riksbank",
+         "url": null,
+         "gepubliceerd_op": "2026-12-10T08:30:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 24,
+       "tijd": "2026-12-11T12:13:32Z",
+       "klaar_op": "2026-12-11T12:13:36Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Poland holds rates, signals pause",
+         "bron": "NBP",
+         "url": null,
+         "gepubliceerd_op": "2026-12-09T14:00:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 25,
+       "tijd": "2026-12-11T12:13:37Z",
+       "klaar_op": "2026-12-11T12:13:41Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Gold steadies after two-day slide",
+         "bron": "FXStreet",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T09:45:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 26,
+       "tijd": "2026-12-11T12:13:42Z",
+       "klaar_op": "2026-12-11T12:13:46Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Yen watchers eye intervention line",
+         "bron": "Nikkei Asia",
+         "url": null,
+         "gepubliceerd_op": "2026-12-11T03:10:00Z",
+         "volledig": false
+        }
+       }
+      },
+      {
+       "nr": 27,
+       "tijd": "2026-12-11T12:13:47Z",
+       "klaar_op": "2026-12-11T12:13:51Z",
+       "gereedschap": "browser",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "artikel": {
+         "titel": "Week ahead: speakers after the Fed",
+         "bron": "MarketWatch",
+         "url": null,
+         "gepubliceerd_op": "2026-12-10T21:00:00Z",
+         "volledig": true
+        }
+       }
+      },
+      {
+       "nr": 28,
+       "tijd": "2026-12-11T12:14:05Z",
+       "klaar_op": "2026-12-11T12:14:17Z",
+       "gereedschap": "web_search",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Singapore dollar SGD latest news December 11 2026",
+        "resultaten": []
+       }
+      },
+      {
+       "nr": 29,
+       "tijd": "2026-12-11T12:14:21Z",
+       "klaar_op": "2026-12-11T12:14:33Z",
+       "gereedschap": "web_search",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Hong Kong dollar HKD latest news December 11 2026",
+        "resultaten": []
+       }
+      },
+      {
+       "nr": 30,
+       "tijd": "2026-12-11T12:14:37Z",
+       "klaar_op": "2026-12-11T12:14:49Z",
+       "gereedschap": "web_search",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Czech koruna CZK latest news December 11 2026",
+        "resultaten": []
+       }
+      },
+      {
+       "nr": 31,
+       "tijd": "2026-12-11T12:15:15Z",
+       "klaar_op": "2026-12-11T12:15:17Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDMXN"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 32,
+       "tijd": "2026-12-11T12:15:15.300Z",
+       "klaar_op": "2026-12-11T12:15:17.300Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDMXN"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 33,
+       "tijd": "2026-12-11T12:15:15.600Z",
+       "klaar_op": "2026-12-11T12:15:17.600Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDMXN"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 34,
+       "tijd": "2026-12-11T12:15:15.900Z",
+       "klaar_op": "2026-12-11T12:15:17.900Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDZAR"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 35,
+       "tijd": "2026-12-11T12:15:16.200Z",
+       "klaar_op": "2026-12-11T12:15:18.200Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDZAR"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 36,
+       "tijd": "2026-12-11T12:15:16.500Z",
+       "klaar_op": "2026-12-11T12:15:18.500Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDZAR"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 37,
+       "tijd": "2026-12-11T12:15:16.800Z",
+       "klaar_op": "2026-12-11T12:15:18.800Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDSEK"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 38,
+       "tijd": "2026-12-11T12:15:17.100Z",
+       "klaar_op": "2026-12-11T12:15:19.100Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDSEK"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 39,
+       "tijd": "2026-12-11T12:15:17.400Z",
+       "klaar_op": "2026-12-11T12:15:19.400Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDSEK"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 40,
+       "tijd": "2026-12-11T12:15:17.700Z",
+       "klaar_op": "2026-12-11T12:15:19.700Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDNOK"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 41,
+       "tijd": "2026-12-11T12:15:18Z",
+       "klaar_op": "2026-12-11T12:15:20Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDNOK"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 42,
+       "tijd": "2026-12-11T12:15:18.300Z",
+       "klaar_op": "2026-12-11T12:15:20.300Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDNOK"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 43,
+       "tijd": "2026-12-11T12:15:18.600Z",
+       "klaar_op": "2026-12-11T12:15:20.600Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "DXY.cash"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 44,
+       "tijd": "2026-12-11T12:15:18.900Z",
+       "klaar_op": "2026-12-11T12:15:20.900Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "DXY.cash"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 45,
+       "tijd": "2026-12-11T12:15:19.200Z",
+       "klaar_op": "2026-12-11T12:15:21.200Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "DXY.cash"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 46,
+       "tijd": "2026-12-11T12:15:31Z",
+       "klaar_op": "2026-12-11T12:15:32Z",
+       "gereedschap": "bars",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDZAR"
+        ],
+        "periodes": [
+         "H1"
+        ]
+       }
+      },
+      {
+       "nr": 47,
+       "tijd": "2026-12-11T12:15:55Z",
+       "klaar_op": "2026-12-11T12:15:57Z",
+       "gereedschap": "web_search",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Mexican peso latest exchange rate news Dec 11 2026 Banxico",
+        "resultaten": [
+         {
+          "titel": "Banxico seen cutting again as peso retreats",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 48,
+       "tijd": "2026-12-11T12:16:12Z",
+       "klaar_op": "2026-12-11T12:16:15Z",
+       "gereedschap": "web_search",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "zoekopdracht": "Israeli shekel ILS news December 11 2026 USD ILS currency impact government vote",
+        "resultaten": [
+         {
+          "titel": "Shekel volatile ahead of coalition vote",
+          "url": null
+         }
+        ]
+       }
+      },
+      {
+       "nr": 49,
+       "tijd": "2026-12-11T12:17:04Z",
+       "klaar_op": "2026-12-11T12:17:06Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDPLN"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 50,
+       "tijd": "2026-12-11T12:17:04.400Z",
+       "klaar_op": "2026-12-11T12:17:06.400Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDPLN"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 51,
+       "tijd": "2026-12-11T12:17:04.800Z",
+       "klaar_op": "2026-12-11T12:17:06.800Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDPLN"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 52,
+       "tijd": "2026-12-11T12:17:05.200Z",
+       "klaar_op": "2026-12-11T12:17:07.200Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDILS"
+        ],
+        "periodes": [
+         "H1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 53,
+       "tijd": "2026-12-11T12:17:05.600Z",
+       "klaar_op": "2026-12-11T12:17:07.600Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDILS"
+        ],
+        "periodes": [
+         "H4"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 54,
+       "tijd": "2026-12-11T12:17:06Z",
+       "klaar_op": "2026-12-11T12:17:08Z",
+       "gereedschap": "indicator",
+       "staat": "klaar",
+       "fout": null,
+       "details": {
+        "symbolen": [
+         "USDILS"
+        ],
+        "periodes": [
+         "D1"
+        ],
+        "indicatoren": [
+         "EMA20",
+         "EMA50",
+         "RSI14",
+         "ADX14",
+         "MACD"
+        ]
+       }
+      },
+      {
+       "nr": 55,
+       "tijd": "2026-12-11T12:18:05Z",
+       "klaar_op": null,
+       "gereedschap": "record_decision",
+       "staat": "bezig",
+       "fout": null,
+       "details": {}
+      }
+     ]
+    }
+   },
+   "besluit": {
+    "bron": "demo.besluit",
+    "gemeten_op": "2026-12-11T12:18:14Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "beurt_id": "hourly-20261211T110002Z",
+     "vastgelegd_op": "2026-12-11T11:14:36Z",
+     "actie": "WAIT",
+     "reden": "Geen order: een deel van de brokerkoersen was verouderd en de TA-scan was onvolledig. Kalender gelezen; geen nieuwe positie vóór de Amerikaanse producentenprijzen van 14:30.",
+     "horizon": "Tot de beurt van 13:00.",
+     "kandidaten": [
+      {
+       "symbool": "USDMXN",
+       "blijft": true,
+       "reden": "Sterkste USD-beweging na de Fed; volgende beurt opnieuw bekijken met verse koersen."
+      },
+      {
+       "symbool": "USDZAR",
+       "blijft": true,
+       "reden": "Trend intact op H4; wacht op verse koers."
+      },
+      {
+       "symbool": "EURUSD",
+       "blijft": false,
+       "reden": "Koers verouderd bij de broker; geen instap te onderbouwen."
+      }
+     ],
+     "belemmeringen": [
+      {
+       "gereedschap": "indicator_scan",
+       "doel": "H1/H4/D1 over het universum",
+       "fout": "Onvolledig: 9 van 28 rijen ontbreken",
+       "vervolg": "Geen conclusie getrokken uit de ontbrekende rijen."
+      }
+     ]
+    }
+   },
+   "strategie": {
+    "bron": "demo.strategie",
+    "gemeten_op": "2026-12-11T12:17:28Z",
+    "gelezen_op": "2026-12-11T12:18:18Z",
+    "staat": "ok",
+    "melding": null,
+    "waarden": {
+     "universum": {
+      "klassen": [
+       "forex",
+       "indices",
+       "grondstoffen",
+       "crypto"
+      ],
+      "symbolen": [
+       "EURUSD",
+       "GBPUSD",
+       "USDJPY",
+       "AUDUSD",
+       "NZDUSD",
+       "USDCAD",
+       "USDCHF",
+       "GBPAUD",
+       "AUDNZD",
+       "EURJPY",
+       "EURGBP",
+       "USDMXN",
+       "USDZAR",
+       "USDSEK",
+       "USDNOK",
+       "USDPLN",
+       "USDILS",
+       "USDSGD",
+       "USDHKD",
+       "USDCZK",
+       "XAUUSD",
+       "USOIL.cash",
+       "US500.cash",
+       "US100.cash",
+       "GER40.cash",
+       "UK100.cash",
+       "DXY.cash",
+       "BTCUSD"
+      ]
+     },
+     "instructie": {
+      "versie": "TR2m",
+      "datum": "2026-12-10T16:20:00Z",
+      "sha256": "1885ccd2e52be6361cc6bf307ffc7dc548d74f3f72a199c571d7623c405fd220",
+      "kernregels": [
+       "Nieuwe posities en wachtende orders vragen in dezelfde run een gelezen kalender, een gedateerd volledig marktartikel en per kandidaat een gedateerd volledig artikel of concrete zoekuitkomst dat niets recents is gevonden.",
+       "Analyse en risicobeperkend beheer vragen geen nieuwscontrole.",
+       "Een koersdoel is verplicht bij elke nieuwe order.",
+       "Een onzekere entry gebruikt de native reconcile op de oorspronkelijke ID en wordt niet opnieuw verzonden.",
+       "De bewaker en de broker handhaven hun grenzen; de trader neemt geen risicoruimte aan die niet bevestigd is."
+      ]
+     },
+     "geldig_sinds": "2026-12-10T16:20:00Z",
+     "geschiedenis": [
+      {
+       "tijd": "2026-12-10T16:20:00Z",
+       "onderdeel": "instructie",
+       "van": "TR2l",
+       "naar": "TR2m"
+      },
+      {
+       "tijd": "2026-12-08T15:40:00Z",
+       "onderdeel": "model",
+       "van": null,
+       "naar": "gpt-6.1-sol"
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,1215 @@
+{
+ "contract": "1.0.0",
+ "voorbeeld": true,
+ "kamer": "demo",
+ "bron": "demo.beurten",
+ "gemeten_op": "2026-12-11T12:18:52Z",
+ "beurt": {
+  "id": "hourly-20261211T120003Z",
+  "gepland_op": "2026-12-11T12:00:00Z",
+  "gestart_op": "2026-12-11T12:00:03Z",
+  "geeindigd_op": "2026-12-11T12:18:52Z",
+  "staat": "klaar",
+  "eindstatus": "COMPLETE",
+  "model": "gpt-6.1-sol",
+  "redeneerniveau": "xhigh",
+  "besluit": "WAIT",
+  "aanvragen": []
+ },
+ "stappen": [
+  {
+   "nr": 1,
+   "tijd": "2026-12-11T12:00:03Z",
+   "klaar_op": "2026-12-11T12:00:04Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt gestart door de uurklok."
+   }
+  },
+  {
+   "nr": 2,
+   "tijd": "2026-12-11T12:11:02Z",
+   "klaar_op": "2026-12-11T12:11:03Z",
+   "gereedschap": "memory_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 3,
+   "tijd": "2026-12-11T12:11:03Z",
+   "klaar_op": "2026-12-11T12:11:04Z",
+   "gereedschap": "memory_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "les"
+   }
+  },
+  {
+   "nr": 4,
+   "tijd": "2026-12-11T12:11:05Z",
+   "klaar_op": "2026-12-11T12:11:08Z",
+   "gereedschap": "account",
+   "staat": "klaar",
+   "fout": null,
+   "details": {}
+  },
+  {
+   "nr": 5,
+   "tijd": "2026-12-11T12:11:09Z",
+   "klaar_op": "2026-12-11T12:11:13Z",
+   "gereedschap": "calendar",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "kalender": [
+     {
+      "tijd": "2026-12-11T13:30:00Z",
+      "valuta": "USD",
+      "titel": "Producentenprijzen (PPI), november",
+      "belang": "hoog"
+     },
+     {
+      "tijd": "2026-12-11T15:00:00Z",
+      "valuta": "USD",
+      "titel": "Consumentenvertrouwen Michigan, voorlopig",
+      "belang": "midden"
+     },
+     {
+      "tijd": "2026-12-11T16:30:00Z",
+      "valuta": "USD",
+      "titel": "Toespraak Fed-bestuurder",
+      "belang": "midden"
+     },
+     {
+      "tijd": "2026-12-11T07:00:00Z",
+      "valuta": "NOK",
+      "titel": "Kerninflatie Noorwegen, november",
+      "belang": "hoog"
+     }
+    ]
+   }
+  },
+  {
+   "nr": 6,
+   "tijd": "2026-12-11T12:12:01Z",
+   "klaar_op": "2026-12-11T12:12:06Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "primary",
+    "koppen": [
+     {
+      "titel": "Fed houdt rente gelijk en wijst op geduld",
+      "bron": "Federal Reserve",
+      "tijd": "2026-12-09T19:00:00Z",
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
+     },
+     {
+      "titel": "Norges Bank: kerninflatie hoger dan verwacht",
+      "bron": "Norges Bank",
+      "tijd": "2026-12-11T07:05:00Z",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 7,
+   "tijd": "2026-12-11T12:12:08Z",
+   "klaar_op": "2026-12-11T12:12:14Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "market",
+    "koppen": [
+     {
+      "titel": "Forex Today: dollar houdt winst vast na de Fed",
+      "bron": "FXStreet",
+      "tijd": "2026-12-11T06:40:00Z",
+      "url": null
+     },
+     {
+      "titel": "Mexicaanse peso zakt terug na rally",
+      "bron": "FXStreet",
+      "tijd": "2026-12-11T09:15:00Z",
+      "url": null
+     },
+     {
+      "titel": "Rand onder druk door sterkere dollar",
+      "bron": "MarketWatch",
+      "tijd": "2026-12-11T08:30:00Z",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 8,
+   "tijd": "2026-12-11T12:12:20Z",
+   "klaar_op": "2026-12-11T12:12:22Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "FXStreet December 11 2026 Forex Today dollar",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: FXStreet December 11 2026 Forex Today dollar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 9,
+   "tijd": "2026-12-11T12:12:23Z",
+   "klaar_op": "2026-12-11T12:12:25Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "site:federalreserve.gov December 2026 FOMC statement",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: site:federalreserve.gov December 2026 FOMC statement",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 10,
+   "tijd": "2026-12-11T12:12:26Z",
+   "klaar_op": "2026-12-11T12:12:28Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "MarketWatch Dec. 11, 2026 stocks dollar",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: MarketWatch Dec. 11, 2026 stocks dollar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 11,
+   "tijd": "2026-12-11T12:12:29Z",
+   "klaar_op": "2026-12-11T12:12:31Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Norges Bank core inflation November 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: Norges Bank core inflation November 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 12,
+   "tijd": "2026-12-11T12:12:32Z",
+   "klaar_op": "2026-12-11T12:12:34Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "USD/MXN outlook Banxico December 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: USD/MXN outlook Banxico December 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 13,
+   "tijd": "2026-12-11T12:12:35Z",
+   "klaar_op": "2026-12-11T12:12:37Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "USD/ZAR rand news December 11 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: USD/ZAR rand news December 11 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 14,
+   "tijd": "2026-12-11T12:12:38Z",
+   "klaar_op": "2026-12-11T12:12:40Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "USD/SEK Riksbank December 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: USD/SEK Riksbank December 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 15,
+   "tijd": "2026-12-11T12:12:41Z",
+   "klaar_op": "2026-12-11T12:12:43Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "USD/PLN NBP rate decision December 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: USD/PLN NBP rate decision December 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 16,
+   "tijd": "2026-12-11T12:12:44Z",
+   "klaar_op": "2026-12-11T12:12:46Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "gold dollar Fed reaction December 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: gold dollar Fed reaction December 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 17,
+   "tijd": "2026-12-11T12:12:47Z",
+   "klaar_op": "2026-12-11T12:12:49Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Japan intervention yen December 2026",
+    "resultaten": [
+     {
+      "titel": "Zoekresultaten voor: Japan intervention yen December 2026",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 18,
+   "tijd": "2026-12-11T12:13:02Z",
+   "klaar_op": "2026-12-11T12:13:06Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Forex Today: dollar houdt winst vast na de Fed",
+     "bron": "FXStreet",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T06:40:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 19,
+   "tijd": "2026-12-11T12:13:07Z",
+   "klaar_op": "2026-12-11T12:13:11Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Federal Reserve issues FOMC statement",
+     "bron": "Federal Reserve",
+     "url": null,
+     "gepubliceerd_op": "2026-12-09T19:00:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 20,
+   "tijd": "2026-12-11T12:13:12Z",
+   "klaar_op": "2026-12-11T12:13:16Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Norway core inflation beats forecasts in November",
+     "bron": "Reuters",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T07:20:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 21,
+   "tijd": "2026-12-11T12:13:17Z",
+   "klaar_op": "2026-12-11T12:13:21Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Banxico seen cutting again as peso retreats",
+     "bron": "Reuters",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T10:02:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 22,
+   "tijd": "2026-12-11T12:13:22Z",
+   "klaar_op": "2026-12-11T12:13:26Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Rand slips as dollar extends post-Fed gains",
+     "bron": "MarketWatch",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T08:30:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 23,
+   "tijd": "2026-12-11T12:13:27Z",
+   "klaar_op": "2026-12-11T12:13:31Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Riksbank minutes: no hurry to move",
+     "bron": "Riksbank",
+     "url": null,
+     "gepubliceerd_op": "2026-12-10T08:30:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 24,
+   "tijd": "2026-12-11T12:13:32Z",
+   "klaar_op": "2026-12-11T12:13:36Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Poland holds rates, signals pause",
+     "bron": "NBP",
+     "url": null,
+     "gepubliceerd_op": "2026-12-09T14:00:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 25,
+   "tijd": "2026-12-11T12:13:37Z",
+   "klaar_op": "2026-12-11T12:13:41Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Gold steadies after two-day slide",
+     "bron": "FXStreet",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T09:45:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 26,
+   "tijd": "2026-12-11T12:13:42Z",
+   "klaar_op": "2026-12-11T12:13:46Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Yen watchers eye intervention line",
+     "bron": "Nikkei Asia",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T03:10:00Z",
+     "volledig": false
+    }
+   }
+  },
+  {
+   "nr": 27,
+   "tijd": "2026-12-11T12:13:47Z",
+   "klaar_op": "2026-12-11T12:13:51Z",
+   "gereedschap": "browser",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Week ahead: speakers after the Fed",
+     "bron": "MarketWatch",
+     "url": null,
+     "gepubliceerd_op": "2026-12-10T21:00:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 28,
+   "tijd": "2026-12-11T12:14:05Z",
+   "klaar_op": "2026-12-11T12:14:17Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Singapore dollar SGD latest news December 11 2026",
+    "resultaten": []
+   }
+  },
+  {
+   "nr": 29,
+   "tijd": "2026-12-11T12:14:21Z",
+   "klaar_op": "2026-12-11T12:14:33Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Hong Kong dollar HKD latest news December 11 2026",
+    "resultaten": []
+   }
+  },
+  {
+   "nr": 30,
+   "tijd": "2026-12-11T12:14:37Z",
+   "klaar_op": "2026-12-11T12:14:49Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Czech koruna CZK latest news December 11 2026",
+    "resultaten": []
+   }
+  },
+  {
+   "nr": 31,
+   "tijd": "2026-12-11T12:15:15Z",
+   "klaar_op": "2026-12-11T12:15:17Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDMXN"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 32,
+   "tijd": "2026-12-11T12:15:15.300Z",
+   "klaar_op": "2026-12-11T12:15:17.300Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDMXN"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 33,
+   "tijd": "2026-12-11T12:15:15.600Z",
+   "klaar_op": "2026-12-11T12:15:17.600Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDMXN"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 34,
+   "tijd": "2026-12-11T12:15:15.900Z",
+   "klaar_op": "2026-12-11T12:15:17.900Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDZAR"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 35,
+   "tijd": "2026-12-11T12:15:16.200Z",
+   "klaar_op": "2026-12-11T12:15:18.200Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDZAR"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 36,
+   "tijd": "2026-12-11T12:15:16.500Z",
+   "klaar_op": "2026-12-11T12:15:18.500Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDZAR"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 37,
+   "tijd": "2026-12-11T12:15:16.800Z",
+   "klaar_op": "2026-12-11T12:15:18.800Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDSEK"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 38,
+   "tijd": "2026-12-11T12:15:17.100Z",
+   "klaar_op": "2026-12-11T12:15:19.100Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDSEK"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 39,
+   "tijd": "2026-12-11T12:15:17.400Z",
+   "klaar_op": "2026-12-11T12:15:19.400Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDSEK"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 40,
+   "tijd": "2026-12-11T12:15:17.700Z",
+   "klaar_op": "2026-12-11T12:15:19.700Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDNOK"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 41,
+   "tijd": "2026-12-11T12:15:18Z",
+   "klaar_op": "2026-12-11T12:15:20Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDNOK"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 42,
+   "tijd": "2026-12-11T12:15:18.300Z",
+   "klaar_op": "2026-12-11T12:15:20.300Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDNOK"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 43,
+   "tijd": "2026-12-11T12:15:18.600Z",
+   "klaar_op": "2026-12-11T12:15:20.600Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "DXY.cash"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 44,
+   "tijd": "2026-12-11T12:15:18.900Z",
+   "klaar_op": "2026-12-11T12:15:20.900Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "DXY.cash"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 45,
+   "tijd": "2026-12-11T12:15:19.200Z",
+   "klaar_op": "2026-12-11T12:15:21.200Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "DXY.cash"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 46,
+   "tijd": "2026-12-11T12:15:31Z",
+   "klaar_op": "2026-12-11T12:15:32Z",
+   "gereedschap": "bars",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDZAR"
+    ],
+    "periodes": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "nr": 47,
+   "tijd": "2026-12-11T12:15:55Z",
+   "klaar_op": "2026-12-11T12:15:57Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Mexican peso latest exchange rate news Dec 11 2026 Banxico",
+    "resultaten": [
+     {
+      "titel": "Banxico seen cutting again as peso retreats",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 48,
+   "tijd": "2026-12-11T12:16:12Z",
+   "klaar_op": "2026-12-11T12:16:15Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "Israeli shekel ILS news December 11 2026 USD ILS currency impact government vote",
+    "resultaten": [
+     {
+      "titel": "Shekel volatile ahead of coalition vote",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 49,
+   "tijd": "2026-12-11T12:17:04Z",
+   "klaar_op": "2026-12-11T12:17:06Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDPLN"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 50,
+   "tijd": "2026-12-11T12:17:04.400Z",
+   "klaar_op": "2026-12-11T12:17:06.400Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDPLN"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 51,
+   "tijd": "2026-12-11T12:17:04.800Z",
+   "klaar_op": "2026-12-11T12:17:06.800Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDPLN"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 52,
+   "tijd": "2026-12-11T12:17:05.200Z",
+   "klaar_op": "2026-12-11T12:17:07.200Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDILS"
+    ],
+    "periodes": [
+     "H1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 53,
+   "tijd": "2026-12-11T12:17:05.600Z",
+   "klaar_op": "2026-12-11T12:17:07.600Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDILS"
+    ],
+    "periodes": [
+     "H4"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 54,
+   "tijd": "2026-12-11T12:17:06Z",
+   "klaar_op": "2026-12-11T12:17:08Z",
+   "gereedschap": "indicator",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "USDILS"
+    ],
+    "periodes": [
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14",
+     "MACD"
+    ]
+   }
+  },
+  {
+   "nr": 55,
+   "tijd": "2026-12-11T12:18:05Z",
+   "klaar_op": "2026-12-11T12:18:26Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "WAIT",
+     "reden": "De brede USD-rally na de Fed is zichtbaar, maar er is nu geen nette entry: het H1-momentum draait terug op USD/MXN, USD/ZAR, USD/SEK en USD/PLN, de daggrafieken zijn opgelopen en de H1 ADX op USD/NOK is te laag. De sterkere Noorse kerninflatie steunt bovendien de NOK en conflicteert met een USD/NOK-long. De eerstvolgende USD-sprekers zijn vanmiddag. Kalender gelezen; rekening leeg, geen posities of orders.",
+     "horizon": "Tot de beurt van 14:00.",
+     "kandidaten": [
+      {
+       "symbool": "USDMXN",
+       "blijft": false,
+       "reden": "H1-momentum draait terug en de koers noteert onder de psychologische zone; daggrafiek al opgelopen."
+      },
+      {
+       "symbool": "USDZAR",
+       "blijft": false,
+       "reden": "H1-momentum draait terug na de Fed-rally; geen nette instap boven de laatste top."
+      },
+      {
+       "symbool": "USDSEK",
+       "blijft": false,
+       "reden": "H1-momentum draait terug; H4 nog stijgend maar te ver van het gemiddelde."
+      },
+      {
+       "symbool": "USDPLN",
+       "blijft": false,
+       "reden": "H1-momentum draait terug; daggrafiek opgelopen zonder terugval."
+      },
+      {
+       "symbool": "USDNOK",
+       "blijft": false,
+       "reden": "H1 ADX te laag voor een trend; sterkere Noorse kerninflatie steunt de NOK en botst met een USD/NOK-long."
+      },
+      {
+       "symbool": "USDILS",
+       "blijft": false,
+       "reden": "Regeringsstemming vandaag maakt de richting onzeker; geen positie vóór de uitslag."
+      },
+      {
+       "symbool": "USDSGD",
+       "blijft": false,
+       "reden": "Geen recent nieuws gevonden; beweging te klein voor het risico."
+      },
+      {
+       "symbool": "USDHKD",
+       "blijft": false,
+       "reden": "Gekoppelde munt binnen de band; geen handelbare beweging."
+      },
+      {
+       "symbool": "USDCZK",
+       "blijft": false,
+       "reden": "Geen recent nieuws gevonden; volgt EUR/USD zonder eigen aanleiding."
+      },
+      {
+       "symbool": "DXY.cash",
+       "blijft": true,
+       "reden": "Brede USD-rally na de Fed zichtbaar; alleen volgen, geen order vóór de sprekers van vanmiddag."
+      },
+      {
+       "symbool": "EURUSD",
+       "blijft": false,
+       "reden": "Dicht bij steun van gisteren; wacht op de reactie op de Amerikaanse cijfers."
+      },
+      {
+       "symbool": "GBPUSD",
+       "blijft": false,
+       "reden": "Zelfde USD-beweging als EUR/USD; geen tweede positie op hetzelfde thema."
+      },
+      {
+       "symbool": "USDJPY",
+       "blijft": false,
+       "reden": "Interventierisico boven het recente hoog; stop zou te wijd moeten."
+      },
+      {
+       "symbool": "XAUUSD",
+       "blijft": false,
+       "reden": "Reageert tegengesteld op de USD-rally; geen bevestiging op H4."
+      }
+     ],
+     "belemmeringen": []
+    }
+   }
+  },
+  {
+   "nr": 56,
+   "tijd": "2026-12-11T12:18:31Z",
+   "klaar_op": "2026-12-11T12:18:32Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 57,
+   "tijd": "2026-12-11T12:18:35Z",
+   "klaar_op": "2026-12-11T12:18:36Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "journal"
+   }
+  },
+  {
+   "nr": 58,
+   "tijd": "2026-12-11T12:18:40Z",
+   "klaar_op": "2026-12-11T12:18:45Z",
+   "gereedschap": "report_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Geen trade: de USD-rally na de Fed is zichtbaar, maar het H1-momentum draait op de kandidaten terug. 14 kandidaten bekeken, kalender en 10 artikelen gelezen."
+   }
+  },
+  {
+   "nr": 59,
+   "tijd": "2026-12-11T12:18:51Z",
+   "klaar_op": "2026-12-11T12:18:52Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt afgerond."
+   }
+  }
+ ],
+ "samenvatting": {
+  "eindstatus": "COMPLETE",
+  "besluit": "WAIT",
+  "duur_s": 1949,
+  "tellingen": {
+   "memory_read": 2,
+   "account": 1,
+   "calendar": 1,
+   "news": 2,
+   "browser": 20,
+   "web_search": 5,
+   "indicator": 21,
+   "bars": 1,
+   "record_decision": 1,
+   "memory_write": 2,
+   "report_write": 1
+  },
+  "tekst": "Geen trade: de USD-rally na de Fed is zichtbaar, maar het H1-momentum draait op de kandidaten terug. 14 kandidaten bekeken, kalender en 10 artikelen gelezen."
+ }
+}

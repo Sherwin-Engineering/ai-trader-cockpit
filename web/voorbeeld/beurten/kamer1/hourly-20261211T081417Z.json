@@ -1,0 +1,378 @@
+{
+ "contract": "1.0.0",
+ "voorbeeld": true,
+ "kamer": "kamer1",
+ "bron": "kamer1.beurten",
+ "gemeten_op": "2026-12-11T12:18:20Z",
+ "beurt": {
+  "id": "hourly-20261211T081417Z",
+  "gepland_op": "2026-12-11T08:00:00Z",
+  "gestart_op": "2026-12-11T08:14:17Z",
+  "geeindigd_op": "2026-12-11T08:22:11Z",
+  "staat": "klaar",
+  "eindstatus": "COMPLETE",
+  "model": "gpt-6.1-sol",
+  "redeneerniveau": "xhigh",
+  "besluit": "WAIT",
+  "aanvragen": []
+ },
+ "stappen": [
+  {
+   "nr": 1,
+   "tijd": "2026-12-11T08:14:17Z",
+   "klaar_op": "2026-12-11T08:14:18Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt handmatig gestart."
+   }
+  },
+  {
+   "nr": 2,
+   "tijd": "2026-12-11T08:14:40Z",
+   "klaar_op": "2026-12-11T08:14:41Z",
+   "gereedschap": "memory_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 3,
+   "tijd": "2026-12-11T08:14:44Z",
+   "klaar_op": "2026-12-11T08:14:46Z",
+   "gereedschap": "account",
+   "staat": "klaar",
+   "fout": null,
+   "details": {}
+  },
+  {
+   "nr": 4,
+   "tijd": "2026-12-11T08:14:50Z",
+   "klaar_op": "2026-12-11T08:14:53Z",
+   "gereedschap": "calendar",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "kalender": [
+     {
+      "tijd": "2026-12-11T13:30:00Z",
+      "valuta": "USD",
+      "titel": "Producentenprijzen (PPI), november",
+      "belang": "hoog"
+     }
+    ]
+   }
+  },
+  {
+   "nr": 5,
+   "tijd": "2026-12-11T08:15:02Z",
+   "klaar_op": "2026-12-11T08:15:06Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "primary",
+    "koppen": [
+     {
+      "titel": "Fed houdt rente gelijk en wijst op geduld",
+      "bron": "Federal Reserve",
+      "tijd": "2026-12-09T19:00:00Z",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 6,
+   "tijd": "2026-12-11T08:15:10Z",
+   "klaar_op": "2026-12-11T08:15:15Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "market",
+    "koppen": [
+     {
+      "titel": "Forex Today: dollar houdt winst vast na de Fed",
+      "bron": "FXStreet",
+      "tijd": "2026-12-11T06:40:00Z",
+      "url": null
+     },
+     {
+      "titel": "Bitcoin zakt mee met aandelen",
+      "bron": "CoinDesk",
+      "tijd": "2026-12-11T05:50:00Z",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 7,
+   "tijd": "2026-12-11T08:15:30Z",
+   "klaar_op": "2026-12-11T08:15:39Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Forex Today: dollar houdt winst vast na de Fed",
+     "bron": "FXStreet",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T06:40:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 8,
+   "tijd": "2026-12-11T08:15:42Z",
+   "klaar_op": "2026-12-11T08:15:45Z",
+   "gereedschap": "overview",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Overzicht gaf 0 markten."
+   }
+  },
+  {
+   "nr": 9,
+   "tijd": "2026-12-11T08:15:50Z",
+   "klaar_op": "2026-12-11T08:15:56Z",
+   "gereedschap": "indicator_scan",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "periodes": [
+     "H1",
+     "H4",
+     "D1"
+    ],
+    "tekst": "Alle TA-scanrijen ontbreken."
+   }
+  },
+  {
+   "nr": 10,
+   "tijd": "2026-12-11T08:16:01Z",
+   "klaar_op": "2026-12-11T08:16:05Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "primary",
+    "koppen": []
+   }
+  },
+  {
+   "nr": 11,
+   "tijd": "2026-12-11T08:16:03Z",
+   "klaar_op": "2026-12-11T08:16:05Z",
+   "gereedschap": "bars",
+   "staat": "fout",
+   "fout": "INVALID_INPUT",
+   "details": {
+    "symbolen": [
+     "EURUSD"
+    ],
+    "periodes": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "nr": 12,
+   "tijd": "2026-12-11T08:16:20Z",
+   "klaar_op": "2026-12-11T08:16:28Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "FXStreet December 11 2026 forex dollar stocks market news",
+    "resultaten": []
+   }
+  },
+  {
+   "nr": 13,
+   "tijd": "2026-12-11T08:16:40Z",
+   "klaar_op": "2026-12-11T08:16:50Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Bitcoin zakt mee met aandelen",
+     "bron": "CoinDesk",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T05:50:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 14,
+   "tijd": "2026-12-11T08:16:55Z",
+   "klaar_op": "2026-12-11T08:17:04Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Stocks slip as traders weigh the Fed",
+     "bron": "MarketWatch",
+     "url": "https://www.marketwatch.com/markets",
+     "gepubliceerd_op": "2026-12-10T21:10:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 15,
+   "tijd": "2026-12-11T08:17:10Z",
+   "klaar_op": "2026-12-11T08:17:21Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Week ahead: speakers after the Fed",
+     "bron": "MarketWatch",
+     "url": null,
+     "gepubliceerd_op": "2026-12-10T21:00:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 16,
+   "tijd": "2026-12-11T08:19:30Z",
+   "klaar_op": "2026-12-11T08:19:32Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "WAIT",
+     "reden": "Nieuwe positie nu niet onderbouwbaar: het overzicht gaf 0 markten, alle TA-scanrijen ontbreken en EURUSD H1 bars gaf INVALID_INPUT.",
+     "horizon": null,
+     "kandidaten": [],
+     "belemmeringen": [
+      {
+       "gereedschap": "snapshot",
+       "doel": "initiële marktleesroute",
+       "fout": "ValueError: lege instrumentenlijst",
+       "vervolg": "Zelfde mislukte route niet opnieuw geprobeerd."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nr": 17,
+   "tijd": "2026-12-11T08:20:48Z",
+   "klaar_op": "2026-12-11T08:20:50Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "WAIT",
+     "reden": "WAIT: overzicht 0 markten, volledige H1/H4/D1-TA-scan leeg, EURUSD H1 bars INVALID_INPUT. Rekening- en risicobasis van 10 december: actuele blootstelling en risicoruimte niet bevestigd.",
+     "horizon": null,
+     "kandidaten": [],
+     "belemmeringen": []
+    }
+   }
+  },
+  {
+   "nr": 18,
+   "tijd": "2026-12-11T08:21:40Z",
+   "klaar_op": "2026-12-11T08:21:42Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "WAIT",
+     "reden": "Aanvulling op het opgeslagen WAIT-besluit: letterlijke CNBC-bronblokkade met oorspronkelijke bron vastgelegd. Ongewijzigd geen trade wegens lege brokerdata.",
+     "horizon": null,
+     "kandidaten": [],
+     "belemmeringen": [
+      {
+       "gereedschap": "browser",
+       "doel": "CNBC",
+       "fout": "Bron geblokkeerd bij registratie",
+       "vervolg": "Oorspronkelijke bron-URL vastgelegd."
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nr": 19,
+   "tijd": "2026-12-11T08:21:50Z",
+   "klaar_op": "2026-12-11T08:21:51Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 20,
+   "tijd": "2026-12-11T08:21:53Z",
+   "klaar_op": "2026-12-11T08:21:54Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "journal"
+   }
+  },
+  {
+   "nr": 21,
+   "tijd": "2026-12-11T08:22:02Z",
+   "klaar_op": "2026-12-11T08:22:05Z",
+   "gereedschap": "report_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Geen trade: brokerdata leeg, rekeningstand van gisteren. Kalender en marktnieuws gelezen."
+   }
+  },
+  {
+   "nr": 22,
+   "tijd": "2026-12-11T08:22:10Z",
+   "klaar_op": "2026-12-11T08:22:11Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt afgerond."
+   }
+  }
+ ],
+ "samenvatting": {
+  "eindstatus": "COMPLETE",
+  "besluit": "WAIT",
+  "duur_s": 474,
+  "tellingen": {
+   "memory_read": 1,
+   "account": 1,
+   "calendar": 1,
+   "news": 3,
+   "news_read": 4,
+   "overview": 1,
+   "indicator_scan": 1,
+   "bars": 1,
+   "web_search": 1,
+   "record_decision": 3,
+   "memory_write": 2,
+   "report_write": 1
+  },
+  "tekst": "Geen trade: brokerdata leeg, rekeningstand van gisteren. Kalender en marktnieuws gelezen."
+ }
+}

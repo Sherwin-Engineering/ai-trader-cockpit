@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit · AI Trader</title>
+<!-- Waar de gegevens vandaan komen: "live" (de verzamelaar) of "voorbeeld" (web/voorbeeld). Ook te kiezen met ?voorbeeld in het adres. -->
+<meta name="cockpit-bron" content="live">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<link rel="preload" href="lettertypes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="cockpit.css">
+</head>
+<body>
+<header id="bovenbalk" class="bovenbalk"><div class="balk"><span class="merk">Cockpit</span></div></header>
+<div id="balken" class="balken" aria-live="polite"></div>
+<main id="kamers" class="kamers" aria-label="Kamers"></main>
+<noscript><p class="melding melding-alarm">De cockpit heeft JavaScript nodig.</p></noscript>
+<script type="module" src="js/start.js"></script>
+</body>
+</html>

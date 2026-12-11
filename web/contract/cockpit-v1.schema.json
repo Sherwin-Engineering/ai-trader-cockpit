@@ -1,0 +1,3351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cockpit-v1.schema.json",
+  "title": "Cockpit-contract v1: de momentopname",
+  "description": "Het ene leescontract tussen de verzamelaar en zijn lezers (de voorkant, later ook de regie). Zie CONTRACT.md.",
+  "x-contract-versie": "1.0.0",
+  "type": "object",
+  "properties": {
+    "contract": {
+      "type": "string",
+      "description": "Versie van dit contract (semver). Lezers accepteren alleen hoofdversie 1.",
+      "pattern": "^1\\.\\d+\\.\\d+$"
+    },
+    "voorbeeld": {
+      "type": "boolean",
+      "description": "true alleen bij voorbeelddata. De echte verzamelaar stuurt altijd false; de voorkant toont bij true een vaste balk 'voorbeelddata'."
+    },
+    "server_tijd": {
+      "$ref": "#/$defs/tijd",
+      "description": "Klok van de server bij het maken van deze momentopname."
+    },
+    "verzamelaar": {
+      "type": "object",
+      "properties": {
+        "versie": {
+          "type": "string",
+          "description": "Versie (git-tag) van de verzamelaar."
+        },
+        "gestart_op": {
+          "$ref": "#/$defs/tijd",
+          "description": "Start van de verzamelaar."
+        }
+      },
+      "required": [
+        "versie",
+        "gestart_op"
+      ],
+      "additionalProperties": false,
+      "description": "Over de verzamelaar zelf."
+    },
+    "bronnen": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/bron"
+      },
+      "description": "Alle benoemde bronnen, op sleutel. Elk blok verwijst naar precies één sleutel."
+    },
+    "bovenbalk": {
+      "type": "object",
+      "properties": {
+        "kuma": {
+          "$ref": "#/$defs/blok_kuma"
+        },
+        "tests": {
+          "$ref": "#/$defs/blok_tests"
+        },
+        "meldingen": {
+          "$ref": "#/$defs/blok_meldingen"
+        }
+      },
+      "required": [
+        "kuma",
+        "tests",
+        "meldingen"
+      ],
+      "additionalProperties": false,
+      "description": "De blokken van de bovenbalk."
+    },
+    "kamers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/kamer"
+      },
+      "description": "Alle kamers."
+    }
+  },
+  "required": [
+    "contract",
+    "voorbeeld",
+    "server_tijd",
+    "verzamelaar",
+    "bronnen",
+    "bovenbalk",
+    "kamers"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "tijd": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,6})?Z$",
+      "description": "Tijdstip in UTC, ISO 8601 met Z (bv. 2026-12-11T12:18:20Z). De voorkant toont Nederlandse tijd."
+    },
+    "bron": {
+      "type": "object",
+      "properties": {
+        "naam": {
+          "type": "string",
+          "description": "Leesbare naam van de bron, in het Nederlands (bv. 'Rekeningstand van de bewaker, kamer 1')."
+        },
+        "soort": {
+          "type": "string",
+          "enum": [
+            "bestand",
+            "opdracht",
+            "http",
+            "database"
+          ],
+          "description": "Wat voor bron het is."
+        },
+        "plek": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Pad, opdracht of adres op de server. Zonder geheimen, tokens of volledige rekeningnummers."
+        },
+        "verversing_s": {
+          "type": "integer",
+          "description": "Om de hoeveel seconden de verzamelaar deze bron leest.",
+          "minimum": 1
+        },
+        "max_leeftijd_s": {
+          "type": "integer",
+          "description": "Na hoeveel seconden zonder verse meting de voorkant de waarden 'verouderd' noemt.",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "naam",
+        "soort",
+        "plek",
+        "verversing_s",
+        "max_leeftijd_s"
+      ],
+      "additionalProperties": false,
+      "description": "Eén benoemde live bron op de server."
+    },
+    "aanvraag": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Kenmerk van de aanvraag bij de bewaker."
+        },
+        "tijd": {
+          "$ref": "#/$defs/tijd",
+          "description": "Moment van het oordeel van de bewaker."
+        },
+        "actie": {
+          "type": "string",
+          "description": "Wat er gevraagd werd, de ruwe code van de bewaker: PLACE, CANCEL, CLOSE of MODIFY."
+        },
+        "symbool": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Markt waar de aanvraag over gaat (bv. GBPAUD)."
+        },
+        "richting": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "BUY",
+            "SELL",
+            null
+          ],
+          "description": "Koop of verkoop."
+        },
+        "ordersoort": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Soort order, ruwe code: MARKET, LIMIT of STOP."
+        },
+        "omvang": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Gevraagde omvang in eenheden van de broker."
+        },
+        "instap": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Gevraagde instapprijs."
+        },
+        "stop": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Gevraagde stop."
+        },
+        "doel": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Gevraagd koersdoel."
+        },
+        "risico_usd": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Risico tot de stop in dollars, zoals de bewaker het berekende."
+        },
+        "toegestaan": {
+          "type": "boolean",
+          "description": "true = toegestaan, false = geweigerd."
+        },
+        "code": {
+          "type": "string",
+          "description": "Code van het oordeel (bv. RISK_CHECKS_PASS, QUOTE_STALE)."
+        },
+        "reden": {
+          "type": "string",
+          "description": "De Nederlandse reden van de bewaker, letterlijk, met getallen. De voorkant vertaalt of bewerkt deze tekst niet."
+        },
+        "verzonden": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true = naar de broker verzonden; false = niet verzonden."
+        }
+      },
+      "required": [
+        "id",
+        "tijd",
+        "actie",
+        "symbool",
+        "richting",
+        "ordersoort",
+        "omvang",
+        "instap",
+        "stop",
+        "doel",
+        "risico_usd",
+        "toegestaan",
+        "code",
+        "reden",
+        "verzonden"
+      ],
+      "additionalProperties": false,
+      "description": "Eén aanvraag aan de bewaker met zijn oordeel."
+    },
+    "kandidaat": {
+      "type": "object",
+      "properties": {
+        "symbool": {
+          "type": "string",
+          "description": "Markt."
+        },
+        "blijft": {
+          "type": "boolean",
+          "description": "true = blijft kandidaat, false = valt af."
+        },
+        "reden": {
+          "type": "string",
+          "description": "Reden van de trader waarom de kandidaat blijft of afvalt, letterlijk uit het besluit."
+        }
+      },
+      "required": [
+        "symbool",
+        "blijft",
+        "reden"
+      ],
+      "additionalProperties": false
+    },
+    "belemmering": {
+      "type": "object",
+      "properties": {
+        "gereedschap": {
+          "type": "string",
+          "description": "Gereedschap dat faalde."
+        },
+        "doel": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Waar het gereedschap zich op richtte."
+        },
+        "fout": {
+          "type": "string",
+          "description": "De foutmelding."
+        },
+        "vervolg": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Wat de trader daarna deed."
+        }
+      },
+      "required": [
+        "gereedschap",
+        "doel",
+        "fout",
+        "vervolg"
+      ],
+      "additionalProperties": false
+    },
+    "besluit": {
+      "type": "object",
+      "properties": {
+        "actie": {
+          "type": "string",
+          "description": "Het besluit, ruwe code: WAIT, TRADE of MANAGE."
+        },
+        "reden": {
+          "type": "string",
+          "description": "De reden van de trader, letterlijk uit het vastgelegde besluit."
+        },
+        "horizon": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tot wanneer het besluit geldt, letterlijk."
+        },
+        "kandidaten": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/kandidaat"
+          },
+          "description": "Bekeken markten met reden."
+        },
+        "belemmeringen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/belemmering"
+          },
+          "description": "Wat misging tijdens de beurt."
+        }
+      },
+      "required": [
+        "actie",
+        "reden",
+        "horizon",
+        "kandidaten",
+        "belemmeringen"
+      ],
+      "additionalProperties": false,
+      "description": "Een vastgelegd besluit van de trader."
+    },
+    "stap": {
+      "type": "object",
+      "properties": {
+        "nr": {
+          "type": "integer",
+          "description": "Volgnummer binnen de beurt, oplopend vanaf 1. Een stap die van 'bezig' naar 'klaar' gaat houdt hetzelfde nummer.",
+          "minimum": 1
+        },
+        "tijd": {
+          "$ref": "#/$defs/tijd",
+          "description": "Start van de stap."
+        },
+        "klaar_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Einde van de stap; leeg zolang hij bezig is."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Einde van de stap; leeg zolang hij bezig is."
+        },
+        "gereedschap": {
+          "type": "string",
+          "description": "Naam van het gereedschap zoals het kamerloket het noemt (bv. bars, indicator, news, news_read, browser, web_search, calendar, account, overview, indicator_scan, memory_read, memory_write, record_decision, trade_request, report_write, beurt)."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "bezig",
+            "klaar",
+            "fout"
+          ],
+          "description": "Stand van de stap."
+        },
+        "fout": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Foutmelding bij staat 'fout'."
+        },
+        "details": {
+          "type": "object",
+          "properties": {
+            "symbolen": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Markt."
+              },
+              "description": "Markten waar de stap over ging."
+            },
+            "periodes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Periode (bv. H1, H4, D1)."
+              },
+              "description": "Tijdsperiodes."
+            },
+            "indicatoren": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "description": "Indicator (bv. EMA20, RSI14, ADX14)."
+              },
+              "description": "Berekende indicatoren."
+            },
+            "groep": {
+              "type": "string",
+              "description": "Nieuwsgroep (bv. primary, market)."
+            },
+            "koppen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "description": "Kop van het nieuwsbericht."
+                  },
+                  "bron": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Uitgever."
+                  },
+                  "tijd": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Publicatietijd."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Publicatietijd."
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Adres van het bericht."
+                  }
+                },
+                "required": [
+                  "titel",
+                  "bron",
+                  "tijd",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Nieuwskoppen die de stap opleverde."
+            },
+            "artikel": {
+              "type": "object",
+              "properties": {
+                "titel": {
+                  "type": "string",
+                  "description": "Titel van het gelezen artikel."
+                },
+                "bron": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Uitgever."
+                },
+                "url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Adres."
+                },
+                "gepubliceerd_op": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/tijd",
+                      "description": "Publicatietijd."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Publicatietijd."
+                },
+                "volledig": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "true = bewezen volledig gelezen (tot het einde)."
+                }
+              },
+              "required": [
+                "titel",
+                "bron",
+                "url",
+                "gepubliceerd_op",
+                "volledig"
+              ],
+              "additionalProperties": false,
+              "description": "Het artikel dat gelezen werd."
+            },
+            "zoekopdracht": {
+              "type": "string",
+              "description": "De letterlijke zoekopdracht."
+            },
+            "resultaten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "titel": {
+                    "type": "string",
+                    "description": "Titel van het resultaat."
+                  },
+                  "url": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Adres."
+                  }
+                },
+                "required": [
+                  "titel",
+                  "url"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Zoekresultaten."
+            },
+            "kalender": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tijd": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Tijd van de gebeurtenis."
+                  },
+                  "valuta": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Valuta of regio."
+                  },
+                  "titel": {
+                    "type": "string",
+                    "description": "Naam van de gebeurtenis."
+                  },
+                  "belang": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Belang volgens de kalender (bv. hoog)."
+                  }
+                },
+                "required": [
+                  "tijd",
+                  "valuta",
+                  "titel",
+                  "belang"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Gelezen kalendergebeurtenissen."
+            },
+            "soort": {
+              "type": "string",
+              "description": "Soort geheugen of verslag (bv. plan, les, journal)."
+            },
+            "besluit": {
+              "$ref": "#/$defs/besluit",
+              "description": "Het besluit dat in deze stap werd vastgelegd."
+            },
+            "aanvraag": {
+              "$ref": "#/$defs/aanvraag",
+              "description": "De aanvraag aan de bewaker met zijn oordeel."
+            },
+            "tekst": {
+              "type": "string",
+              "description": "Vrije tekst uit de bron (bv. de samenvatting uit het beurtverslag)."
+            }
+          },
+          "required": [],
+          "additionalProperties": false,
+          "description": "Wat de stap precies deed. Alleen de onderdelen die bij het gereedschap horen zijn aanwezig."
+        }
+      },
+      "required": [
+        "nr",
+        "tijd",
+        "klaar_op",
+        "gereedschap",
+        "staat",
+        "fout",
+        "details"
+      ],
+      "additionalProperties": false,
+      "description": "Eén stap van de trader binnen een beurt."
+    },
+    "beurt": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Kenmerk van de beurt (bv. hourly-20261211T120003Z)."
+        },
+        "gepland_op": {
+          "$ref": "#/$defs/tijd",
+          "description": "Het hele uur waar de beurt bij hoort (het uurblok in de tijdlijn)."
+        },
+        "gestart_op": {
+          "$ref": "#/$defs/tijd",
+          "description": "Werkelijke start."
+        },
+        "geeindigd_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Werkelijk einde; leeg zolang de beurt loopt."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Werkelijk einde; leeg zolang de beurt loopt."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "loopt",
+            "klaar",
+            "onvolledig"
+          ],
+          "description": "loopt = nu bezig; klaar = volledig afgerond; onvolledig = afgebroken of fout."
+        },
+        "eindstatus": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ruwe eindstatus uit het beurtverslag (COMPLETE, INCOMPLETE, KILLED, ERROR, TIMEOUT)."
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Model waarop deze beurt werkelijk draaide, uit het eigen beurtverslag."
+        },
+        "redeneerniveau": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Redeneerniveau van deze beurt, uit het eigen beurtverslag."
+        },
+        "besluit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Besluit van de beurt, ruwe code: WAIT, TRADE of MANAGE."
+        },
+        "aanvragen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/aanvraag"
+          },
+          "description": "Alle aanvragen aan de bewaker in deze beurt."
+        }
+      },
+      "required": [
+        "id",
+        "gepland_op",
+        "gestart_op",
+        "geeindigd_op",
+        "staat",
+        "eindstatus",
+        "model",
+        "redeneerniveau",
+        "besluit",
+        "aanvragen"
+      ],
+      "additionalProperties": false,
+      "description": "Eén beurt van de uurklok."
+    },
+    "samenvatting": {
+      "type": "object",
+      "properties": {
+        "eindstatus": {
+          "type": "string",
+          "description": "Ruwe eindstatus (COMPLETE, INCOMPLETE, KILLED, ERROR, TIMEOUT)."
+        },
+        "besluit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Eindbesluit, ruwe code."
+        },
+        "duur_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Duur van de beurt in seconden."
+        },
+        "tellingen": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Aantal aanroepen per gereedschap (uit het beurtverslag)."
+        },
+        "tekst": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "De samenvatting uit het beurtverslag, letterlijk."
+        }
+      },
+      "required": [
+        "eindstatus",
+        "besluit",
+        "duur_s",
+        "tellingen",
+        "tekst"
+      ],
+      "additionalProperties": false,
+      "description": "Eindsamenvatting van een afgeronde beurt."
+    },
+    "blok_instellingen": {
+      "type": "object",
+      "title": "Instellingen van de kamer",
+      "description": "Wat voor deze kamer is ingesteld. Verandert zelden.",
+      "x-verversing-s": 30,
+      "x-max-leeftijd-s": 120,
+      "x-bronhint": "Vermoedelijk room_settings.json plus de modelkeuze van de kamer (model_roster.json / trader.config.toml).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "fase": {
+              "type": "string",
+              "description": "Fase, ruwe code uit de kamerinstellingen (bv. CHALLENGE_PHASE_1, CHALLENGE_PHASE_2, FREE_TRIAL_PHASE_1)."
+            },
+            "startsaldo_usd": {
+              "type": "number",
+              "description": "Startsaldo van de rekening in dollars."
+            },
+            "doel_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Winstdoel van deze fase in dollars boven het startsaldo (fase 1: 1000, fase 2: 500)."
+            },
+            "min_handelsdagen": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Minimaal aantal handelsdagen."
+            },
+            "dag_tijdzone": {
+              "type": "string",
+              "description": "Tijdzone waarin de handelsdag begint (bv. Europe/Prague)."
+            },
+            "model": {
+              "type": "string",
+              "description": "Model dat voor deze kamer is ingesteld."
+            },
+            "redeneerniveau": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Ingesteld redeneerniveau (bv. max, xhigh)."
+            },
+            "live": {
+              "type": "boolean",
+              "description": "true = de kamer mag echte orders aanvragen; false = live staat uit."
+            },
+            "bewaker_backend": {
+              "type": "string",
+              "description": "Welke bewaker de kamer gebruikt: 'surgical' = de echte bewaker, 'mock' = simulatie."
+            },
+            "gewijzigd_op": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Laatste wijziging van de instellingen."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Laatste wijziging van de instellingen."
+            }
+          },
+          "required": [
+            "fase",
+            "startsaldo_usd",
+            "doel_usd",
+            "min_handelsdagen",
+            "dag_tijdzone",
+            "model",
+            "redeneerniveau",
+            "live",
+            "bewaker_backend",
+            "gewijzigd_op"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_klok": {
+      "type": "object",
+      "title": "Uurklok",
+      "description": "De timer die elk uur een beurt start.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 60,
+      "x-bronhint": "Vermoedelijk de systemd-timer van de kamer (aan/uit, volgende start) en de time-out van de beurtdienst.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "aan": {
+              "type": "boolean",
+              "description": "true = de klok start elk uur een beurt."
+            },
+            "volgende_beurt": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Geplande start van de volgende beurt; leeg als de klok uit staat."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Geplande start van de volgende beurt; leeg als de klok uit staat."
+            },
+            "laatste_start": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Start van de laatste beurt."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Start van de laatste beurt."
+            },
+            "max_beurtduur_s": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Na hoeveel seconden een beurt wordt afgebroken. De voorkant noemt een beurt 'vastgelopen' als hij langer loopt."
+            }
+          },
+          "required": [
+            "aan",
+            "volgende_beurt",
+            "laatste_start",
+            "max_beurtduur_s"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_noodstop": {
+      "type": "object",
+      "title": "Noodstop",
+      "description": "De noodstop van de kamer.",
+      "x-verversing-s": 5,
+      "x-max-leeftijd-s": 30,
+      "x-bronhint": "Door Surgical aan te wijzen (vermoedelijk de FOUNDER_FLAT-stand van de bewaker).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "actief": {
+              "type": "boolean",
+              "description": "true = de noodstop staat aan."
+            },
+            "sinds": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Sinds wanneer de noodstop aan staat."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sinds wanneer de noodstop aan staat."
+            },
+            "reden": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Reden, letterlijk uit de bron."
+            }
+          },
+          "required": [
+            "actief",
+            "sinds",
+            "reden"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_bewaker": {
+      "type": "object",
+      "title": "Bewaker en remmen",
+      "description": "Of de bewaker leeft, en de grenzen die hij handhaaft. Alle bedragen komen uit het beleid van de bewaker, niet uit de voorkant.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 60,
+      "x-bronhint": "Vermoedelijk het risicobeleid van de bewaker (ait39_risk_policy) en zijn dienststatus.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "actief": {
+              "type": "boolean",
+              "description": "true = de bewaker draait en beoordeelt aanvragen."
+            },
+            "laatste_teken": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Laatste levensteken van de bewaker."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Laatste levensteken van de bewaker."
+            },
+            "risico_per_trade_usd": {
+              "type": "number",
+              "description": "Maximaal risico per trade in dollars (300)."
+            },
+            "dagrem_usd": {
+              "type": "number",
+              "description": "Eigen dagrem: maximaal verlies per handelsdag in dollars, als positief getal (300)."
+            },
+            "totaalrem_usd": {
+              "type": "number",
+              "description": "Eigen totaalrem: maximaal verlies onder het startsaldo, als positief getal (800)."
+            },
+            "ftmo_dag_usd": {
+              "type": "number",
+              "description": "Daggrens van FTMO, als positief getal (500)."
+            },
+            "ftmo_totaal_usd": {
+              "type": "number",
+              "description": "Totaalgrens van FTMO, als positief getal (1000)."
+            },
+            "waarschuw_fractie": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Vanaf welk deel van een rem de bewaker waarschuwt (bv. 0.8). Leeg = geen waarschuwdrempel; dan meldt de voorkant alleen wat de bewaker zelf meldt.",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "doelslot_aan": {
+              "type": "boolean",
+              "description": "true = het doelslot sluit alles bij het doel."
+            },
+            "doelslot_bereikt_op": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Moment waarop het doelslot alles sloot; leeg als dat niet gebeurd is."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Moment waarop het doelslot alles sloot; leeg als dat niet gebeurd is."
+            }
+          },
+          "required": [
+            "actief",
+            "laatste_teken",
+            "risico_per_trade_usd",
+            "dagrem_usd",
+            "totaalrem_usd",
+            "ftmo_dag_usd",
+            "ftmo_totaal_usd",
+            "waarschuw_fractie",
+            "doelslot_aan",
+            "doelslot_bereikt_op"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_rekening": {
+      "type": "object",
+      "title": "Rekening",
+      "description": "De stand van de rekening, live van de broker via de bewaker.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 90,
+      "x-bronhint": "Vermoedelijk de rekeningkaart van de bewaker (ait39-account-monitor).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "masker": {
+              "type": "string",
+              "description": "Rekeningnummer, altijd gemaskeerd: … plus de laatste drie cijfers (bv. …052). Het volledige nummer verlaat de server nooit.",
+              "pattern": "^…\\d{3}$"
+            },
+            "valuta": {
+              "type": "string",
+              "description": "Valuta van de rekening (USD)."
+            },
+            "saldo": {
+              "type": "number",
+              "description": "Saldo (gesloten resultaat verwerkt)."
+            },
+            "vermogen": {
+              "type": "number",
+              "description": "Vermogen (saldo plus open resultaat)."
+            },
+            "dagstart_vermogen": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Vermogen bij het begin van de handelsdag: de basis voor de dagrem."
+            },
+            "dagstart_staat": {
+              "type": "string",
+              "enum": [
+                "bevestigd",
+                "voorzichtig",
+                "onbekend"
+              ],
+              "description": "Hoe zeker de dagbasis is: bevestigd (VERIFIED), voorzichtig (CONSERVATIVE_FALLBACK) of onbekend (UNKNOWN)."
+            },
+            "risico_open_usd": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Risico tot alle stops van open posities en orders samen, in dollars."
+            },
+            "handelsdagen": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Aantal getelde handelsdagen in deze fase.",
+              "minimum": 0
+            }
+          },
+          "required": [
+            "masker",
+            "valuta",
+            "saldo",
+            "vermogen",
+            "dagstart_vermogen",
+            "dagstart_staat",
+            "risico_open_usd",
+            "handelsdagen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_markt": {
+      "type": "object",
+      "title": "Markt open of dicht",
+      "description": "Of de markten van deze kamer nu open zijn.",
+      "x-verversing-s": 60,
+      "x-max-leeftijd-s": 300,
+      "x-bronhint": "Vermoedelijk het handelsrooster van de broker (BROKER_SCHEDULE) via de bewaker.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "open": {
+              "type": "boolean",
+              "description": "true = minstens één markt uit het universum van deze kamer is nu open."
+            },
+            "open_aantal": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Aantal markten dat nu open is.",
+              "minimum": 0
+            },
+            "totaal_aantal": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "description": "Aantal markten in het universum.",
+              "minimum": 0
+            },
+            "volgende_wissel": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Eerstvolgende moment waarop open/dicht verandert."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Eerstvolgende moment waarop open/dicht verandert."
+            },
+            "volgende_wissel_soort": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "opent",
+                "sluit",
+                null
+              ],
+              "description": "Wat er dan gebeurt."
+            }
+          },
+          "required": [
+            "open",
+            "open_aantal",
+            "totaal_aantal",
+            "volgende_wissel",
+            "volgende_wissel_soort"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_posities": {
+      "type": "object",
+      "title": "Posities en orders",
+      "description": "Open posities en wachtende orders met instap, stop en doel. Alleen uit de live bron op de server.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 90,
+      "x-bronhint": "De live brokerstand via de bewaker (ait39-account-exposure). Nooit de leeskopie.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "posities": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id_masker": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Kenmerk van de positie, ingekort."
+                  },
+                  "symbool": {
+                    "type": "string",
+                    "description": "Markt."
+                  },
+                  "richting": {
+                    "type": "string",
+                    "enum": [
+                      "BUY",
+                      "SELL"
+                    ],
+                    "description": "Koop of verkoop."
+                  },
+                  "omvang": {
+                    "type": "number",
+                    "description": "Omvang in eenheden van de broker."
+                  },
+                  "eenheid": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Eenheid van de omvang (bv. eenheden, contracten)."
+                  },
+                  "decimalen": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Aantal decimalen van de prijs van deze markt.",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "instap": {
+                    "type": "number",
+                    "description": "Instapprijs."
+                  },
+                  "stop": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Stop; leeg = geen stop."
+                  },
+                  "doel": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Koersdoel; leeg = geen doel."
+                  },
+                  "koers": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Laatste koers."
+                  },
+                  "open_resultaat_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Open resultaat in dollars."
+                  },
+                  "risico_tot_stop_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Verlies in dollars als de stop geraakt wordt."
+                  },
+                  "geopend_op": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Moment van openen."
+                  }
+                },
+                "required": [
+                  "id_masker",
+                  "symbool",
+                  "richting",
+                  "omvang",
+                  "eenheid",
+                  "decimalen",
+                  "instap",
+                  "stop",
+                  "doel",
+                  "koers",
+                  "open_resultaat_usd",
+                  "risico_tot_stop_usd",
+                  "geopend_op"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Open posities."
+            },
+            "orders": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id_masker": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Kenmerk van de order, ingekort."
+                  },
+                  "symbool": {
+                    "type": "string",
+                    "description": "Markt."
+                  },
+                  "richting": {
+                    "type": "string",
+                    "enum": [
+                      "BUY",
+                      "SELL"
+                    ],
+                    "description": "Koop of verkoop."
+                  },
+                  "ordersoort": {
+                    "type": "string",
+                    "description": "Soort order, ruwe code: LIMIT of STOP."
+                  },
+                  "omvang": {
+                    "type": "number",
+                    "description": "Omvang in eenheden van de broker."
+                  },
+                  "eenheid": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Eenheid van de omvang."
+                  },
+                  "decimalen": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Aantal decimalen van de prijs van deze markt.",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "prijs": {
+                    "type": "number",
+                    "description": "Orderprijs."
+                  },
+                  "stop": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Stop."
+                  },
+                  "doel": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Koersdoel."
+                  },
+                  "risico_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Risico tot de stop in dollars."
+                  },
+                  "geplaatst_op": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Moment van plaatsen."
+                  },
+                  "geldig_tot": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Vervaltijd; leeg = geen vervaltijd."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Vervaltijd; leeg = geen vervaltijd."
+                  }
+                },
+                "required": [
+                  "id_masker",
+                  "symbool",
+                  "richting",
+                  "ordersoort",
+                  "omvang",
+                  "eenheid",
+                  "decimalen",
+                  "prijs",
+                  "stop",
+                  "doel",
+                  "risico_usd",
+                  "geplaatst_op",
+                  "geldig_tot"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Wachtende orders."
+            }
+          },
+          "required": [
+            "posities",
+            "orders"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_beurten": {
+      "type": "object",
+      "title": "Beurten (tijdlijn)",
+      "description": "De beurten van de uurklok met uitkomst, model en alle aanvragen aan de bewaker.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 120,
+      "x-bronhint": "Vermoedelijk runs/INDEX.json en runs/<id>/RESULT.json (status, decisions, guard_requests, service_status.model).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "beurten": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/beurt"
+              },
+              "description": "Alle beurten van de laatste 72 uur of meer, oudste eerst."
+            },
+            "overgeslagen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "uur": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Het hele uur waarin geen beurt startte."
+                  },
+                  "reden_code": {
+                    "type": "string",
+                    "description": "Waarom: KLOK_UIT, MARKT_DICHT, NOODSTOP of ANDERS."
+                  },
+                  "reden": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Toelichting, letterlijk uit de bron."
+                  }
+                },
+                "required": [
+                  "uur",
+                  "reden_code",
+                  "reden"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Uren waarin bewust geen beurt startte, met reden. Een uur zonder beurt en zonder regel hier toont de voorkant als 'geen beurt, reden onbekend'."
+            }
+          },
+          "required": [
+            "beurten",
+            "overgeslagen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_handelingen": {
+      "type": "object",
+      "title": "Handelingen (bolletjes in de tijdlijn)",
+      "description": "Wat er bij de broker gebeurde: geopend, geplaatst, gesloten, ingetrokken.",
+      "x-verversing-s": 30,
+      "x-max-leeftijd-s": 180,
+      "x-bronhint": "De order- en dealgeschiedenis van de broker via de bewaker.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "handelingen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kenmerk van de handeling."
+                  },
+                  "tijd": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Moment van de handeling bij de broker."
+                  },
+                  "soort": {
+                    "type": "string",
+                    "enum": [
+                      "positie_geopend",
+                      "limiet_geplaatst",
+                      "positie_gesloten",
+                      "order_ingetrokken"
+                    ],
+                    "description": "positie_geopend = positie geopend (ook gevulde limiet); limiet_geplaatst = wachtende order geplaatst; positie_gesloten = positie gesloten; order_ingetrokken = order ingetrokken, geannuleerd of vervallen."
+                  },
+                  "symbool": {
+                    "type": "string",
+                    "description": "Markt."
+                  },
+                  "richting": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "enum": [
+                      "BUY",
+                      "SELL",
+                      null
+                    ],
+                    "description": "Koop of verkoop."
+                  },
+                  "omvang": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Omvang."
+                  },
+                  "resultaat_usd": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Bij positie_gesloten: het gerealiseerde resultaat in dollars (winst positief, verlies negatief). Anders leeg."
+                  },
+                  "toelichting": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Korte toelichting uit de bron (bv. 'vervallen om 17:45')."
+                  }
+                },
+                "required": [
+                  "id",
+                  "tijd",
+                  "soort",
+                  "symbool",
+                  "richting",
+                  "omvang",
+                  "resultaat_usd",
+                  "toelichting"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Handelingen van de laatste 72 uur of meer, oudste eerst."
+            }
+          },
+          "required": [
+            "handelingen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_vermogensreeks": {
+      "type": "object",
+      "title": "Vermogen in de tijd (grafiek)",
+      "description": "Het verloop van het vermogen, voor de grafiek tegen doel en remmen.",
+      "x-verversing-s": 60,
+      "x-max-leeftijd-s": 300,
+      "x-bronhint": "Vermoedelijk de telemetrie van de bewaker (ait39_telemetry) en zijn middernachtbewijs.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "punten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "t": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Meetmoment."
+                  },
+                  "vermogen": {
+                    "type": "number",
+                    "description": "Vermogen op dat moment."
+                  }
+                },
+                "required": [
+                  "t",
+                  "vermogen"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Vermogen sinds het begin van de fase, oudste eerst. Minstens één punt per uur; fijner mag."
+            },
+            "dagstarten": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "dag": {
+                    "type": "string",
+                    "description": "Handelsdag (JJJJ-MM-DD in de dagtijdzone).",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "begint_op": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Begin van die handelsdag."
+                  },
+                  "vermogen": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Dagbasis: vermogen bij het begin van die dag. Leeg = onbekend."
+                  }
+                },
+                "required": [
+                  "dag",
+                  "begint_op",
+                  "vermogen"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Per handelsdag de dagbasis voor de dagrem, oudste eerst."
+            }
+          },
+          "required": [
+            "punten",
+            "dagstarten"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_live": {
+      "type": "object",
+      "title": "Lopende beurt (live)",
+      "description": "De beurt die nu loopt, stap voor stap. Nieuwe stappen komen ook los binnen via de stroom.",
+      "x-verversing-s": 2,
+      "x-max-leeftijd-s": 30,
+      "x-bronhint": "De bron achter `sudo ait59-live <kamer>` op de server (niet de markdown in de leeskopie), aangevuld met wat het kamerloket per gereedschap vastlegt.",
+      "x-leeg-mag": true,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "beurt_id": {
+              "type": "string",
+              "description": "Kenmerk van de lopende beurt."
+            },
+            "gestart_op": {
+              "$ref": "#/$defs/tijd",
+              "description": "Start van de beurt."
+            },
+            "model": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Model van deze beurt."
+            },
+            "redeneerniveau": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Redeneerniveau van deze beurt."
+            },
+            "stappen": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/stap"
+              },
+              "description": "Alle stappen tot nu toe, in volgorde."
+            }
+          },
+          "required": [
+            "beurt_id",
+            "gestart_op",
+            "model",
+            "redeneerniveau",
+            "stappen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) betekent: er loopt nu geen beurt."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_besluit": {
+      "type": "object",
+      "title": "Laatste besluit",
+      "description": "Het laatst vastgelegde besluit van de trader.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 120,
+      "x-bronhint": "Vermoedelijk het laatste item van 'decisions' in het nieuwste RESULT.json.",
+      "x-leeg-mag": true,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "beurt_id": {
+              "type": "string",
+              "description": "Beurt waarin het besluit viel."
+            },
+            "vastgelegd_op": {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment van vastleggen."
+            },
+            "actie": {
+              "type": "string",
+              "description": "Het besluit, ruwe code: WAIT, TRADE of MANAGE."
+            },
+            "reden": {
+              "type": "string",
+              "description": "De reden van de trader, letterlijk."
+            },
+            "horizon": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Tot wanneer het besluit geldt, letterlijk."
+            },
+            "kandidaten": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/kandidaat"
+              },
+              "description": "Bekeken markten met reden."
+            },
+            "belemmeringen": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/belemmering"
+              },
+              "description": "Wat misging."
+            }
+          },
+          "required": [
+            "beurt_id",
+            "vastgelegd_op",
+            "actie",
+            "reden",
+            "horizon",
+            "kandidaten",
+            "belemmeringen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) betekent: er is in deze kamer nog geen besluit vastgelegd."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_strategie": {
+      "type": "object",
+      "title": "Strategie",
+      "description": "Wat deze kamer uniek maakt. Model, redeneerniveau, risico, remmen, fase en doel staan in de blokken 'instellingen' en 'bewaker'; dit blok voegt universum, instructie en geschiedenis toe.",
+      "x-verversing-s": 60,
+      "x-max-leeftijd-s": 600,
+      "x-bronhint": "Vermoedelijk model-work/AGENTS.md (instructie + sha256), de instrumentenlijst van de bewaker en een wijzigingslog (git of auditlog).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "universum": {
+              "type": "object",
+              "properties": {
+                "klassen": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Marktklasse (bv. forex, indices, aandelen, grondstoffen, crypto)."
+                  },
+                  "description": "Welke soorten markten de kamer mag handelen."
+                },
+                "symbolen": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Markt."
+                  },
+                  "description": "Alle markten in het universum."
+                }
+              },
+              "required": [
+                "klassen",
+                "symbolen"
+              ],
+              "additionalProperties": false,
+              "description": "Het universum van de kamer."
+            },
+            "instructie": {
+              "type": "object",
+              "properties": {
+                "versie": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Versie van de instructie."
+                },
+                "datum": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/$defs/tijd",
+                      "description": "Datum van de instructie."
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Datum van de instructie."
+                },
+                "sha256": {
+                  "type": "string",
+                  "description": "Vingerafdruk van het instructiebestand.",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "kernregels": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "description": "Eén regel, letterlijk uit de instructie."
+                  },
+                  "description": "De kernregels, letterlijk uit het instructiebestand. De verzamelaar kiest of herschrijft geen woorden."
+                }
+              },
+              "required": [
+                "versie",
+                "datum",
+                "sha256",
+                "kernregels"
+              ],
+              "additionalProperties": false,
+              "description": "De vaste instructie van de trader."
+            },
+            "geldig_sinds": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/tijd",
+                  "description": "Sinds wanneer de huidige combinatie van instellingen en instructie geldt."
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sinds wanneer de huidige combinatie van instellingen en instructie geldt."
+            },
+            "geschiedenis": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "tijd": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Moment van de wijziging."
+                  },
+                  "onderdeel": {
+                    "type": "string",
+                    "description": "Wat er veranderde (bv. model, redeneerniveau, instructie, noodstop, live, klok, remmen)."
+                  },
+                  "van": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Oude waarde."
+                  },
+                  "naar": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Nieuwe waarde."
+                  }
+                },
+                "required": [
+                  "tijd",
+                  "onderdeel",
+                  "van",
+                  "naar"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Wijzigingen, nieuwste eerst."
+            }
+          },
+          "required": [
+            "universum",
+            "instructie",
+            "geldig_sinds",
+            "geschiedenis"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "kamer": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Vaste sleutel van de kamer (bv. kamer1, kamer3, demo).",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "naam": {
+          "type": "string",
+          "description": "Naam op de tegel (bv. Challenge 1)."
+        },
+        "soort": {
+          "type": "string",
+          "enum": [
+            "challenge",
+            "demo"
+          ],
+          "description": "Soort kamer."
+        },
+        "volgorde": {
+          "type": "integer",
+          "description": "Vaste volgorde op het scherm (klein = links)."
+        },
+        "instellingen": {
+          "$ref": "#/$defs/blok_instellingen"
+        },
+        "klok": {
+          "$ref": "#/$defs/blok_klok"
+        },
+        "noodstop": {
+          "$ref": "#/$defs/blok_noodstop"
+        },
+        "bewaker": {
+          "$ref": "#/$defs/blok_bewaker"
+        },
+        "rekening": {
+          "$ref": "#/$defs/blok_rekening"
+        },
+        "markt": {
+          "$ref": "#/$defs/blok_markt"
+        },
+        "posities": {
+          "$ref": "#/$defs/blok_posities"
+        },
+        "beurten": {
+          "$ref": "#/$defs/blok_beurten"
+        },
+        "handelingen": {
+          "$ref": "#/$defs/blok_handelingen"
+        },
+        "vermogensreeks": {
+          "$ref": "#/$defs/blok_vermogensreeks"
+        },
+        "live": {
+          "$ref": "#/$defs/blok_live"
+        },
+        "besluit": {
+          "$ref": "#/$defs/blok_besluit"
+        },
+        "strategie": {
+          "$ref": "#/$defs/blok_strategie"
+        }
+      },
+      "required": [
+        "id",
+        "naam",
+        "soort",
+        "volgorde",
+        "instellingen",
+        "klok",
+        "noodstop",
+        "bewaker",
+        "rekening",
+        "markt",
+        "posities",
+        "beurten",
+        "handelingen",
+        "vermogensreeks",
+        "live",
+        "besluit",
+        "strategie"
+      ],
+      "additionalProperties": false,
+      "description": "Eén kamer."
+    },
+    "blok_kuma": {
+      "type": "object",
+      "title": "Uptime Kuma",
+      "description": "De stand van de diensten volgens Uptime Kuma. Alleen lezen.",
+      "x-verversing-s": 30,
+      "x-max-leeftijd-s": 120,
+      "x-bronhint": "Uptime Kuma (alleen-lezen: statuspagina-API of metrics). Het leestoken staat in het instellingenbestand op de server, nooit in de repo.",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "monitors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kenmerk van de monitor in Kuma."
+                  },
+                  "naam": {
+                    "type": "string",
+                    "description": "Naam van de monitor."
+                  },
+                  "kamer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Kamer waar de monitor bij hoort (id), of leeg voor algemene diensten."
+                  },
+                  "staat": {
+                    "type": "string",
+                    "enum": [
+                      "op",
+                      "neer",
+                      "wacht",
+                      "onderhoud"
+                    ],
+                    "description": "Stand volgens Kuma."
+                  },
+                  "sinds": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Sinds wanneer deze stand geldt."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Sinds wanneer deze stand geldt."
+                  },
+                  "laatste_controle": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Laatste controle door Kuma."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Laatste controle door Kuma."
+                  },
+                  "reactietijd_ms": {
+                    "type": [
+                      "number",
+                      "null"
+                    ],
+                    "description": "Laatste reactietijd in milliseconden."
+                  },
+                  "bericht": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Bericht van Kuma bij de laatste controle."
+                  }
+                },
+                "required": [
+                  "id",
+                  "naam",
+                  "kamer",
+                  "staat",
+                  "sinds",
+                  "laatste_controle",
+                  "reactietijd_ms",
+                  "bericht"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Alle monitors."
+            }
+          },
+          "required": [
+            "monitors"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_tests": {
+      "type": "object",
+      "title": "Achtergrondtests",
+      "description": "Tests die op de achtergrond lopen.",
+      "x-verversing-s": 15,
+      "x-max-leeftijd-s": 120,
+      "x-bronhint": "Door Surgical aan te wijzen (waar de achtergrondtests hun stand schrijven).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Kenmerk van de test."
+                  },
+                  "naam": {
+                    "type": "string",
+                    "description": "Naam van de test."
+                  },
+                  "kamer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Kamer (id) of leeg."
+                  },
+                  "staat": {
+                    "type": "string",
+                    "enum": [
+                      "loopt",
+                      "geslaagd",
+                      "mislukt",
+                      "wacht"
+                    ],
+                    "description": "Stand van de test."
+                  },
+                  "gestart_op": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Start."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Start."
+                  },
+                  "geeindigd_op": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/tijd",
+                        "description": "Einde."
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "description": "Einde."
+                  },
+                  "stap": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Huidige stap.",
+                    "minimum": 0
+                  },
+                  "stappen_totaal": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "description": "Totaal aantal stappen.",
+                    "minimum": 0
+                  },
+                  "bericht": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Laatste bericht van de test."
+                  }
+                },
+                "required": [
+                  "id",
+                  "naam",
+                  "kamer",
+                  "staat",
+                  "gestart_op",
+                  "geeindigd_op",
+                  "stap",
+                  "stappen_totaal",
+                  "bericht"
+                ],
+                "additionalProperties": false
+              },
+              "description": "Lopende tests en de laatst afgeronde."
+            }
+          },
+          "required": [
+            "tests"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "blok_meldingen": {
+      "type": "object",
+      "title": "Meldingen van de bewakers",
+      "description": "Wat de bewakers het laatst meldden, over alle kamers.",
+      "x-verversing-s": 5,
+      "x-max-leeftijd-s": 60,
+      "x-bronhint": "Vermoedelijk het meldingenlog van de bewaker (ait39_guard_notify).",
+      "x-leeg-mag": false,
+      "properties": {
+        "bron": {
+          "type": "string",
+          "description": "Sleutel in 'bronnen': de ene benoemde bron waar alle waarden van dit blok uit komen."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop deze waarden voor het laatst waar waren volgens de bron (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing)."
+        },
+        "gelezen_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop de verzamelaar de bron voor het laatst probeerde te lezen."
+        },
+        "staat": {
+          "type": "string",
+          "enum": [
+            "ok",
+            "verouderd",
+            "onbekend"
+          ],
+          "description": "ok = gelezen en vers; verouderd = gelezen maar ouder dan max_leeftijd_s; onbekend = bron ontbreekt of is onleesbaar."
+        },
+        "melding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Korte uitleg bij 'verouderd' of 'onbekend' (bv. 'bestand niet gevonden'). Anders leeg."
+        },
+        "waarden": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "meldingen": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "description": "Uniek kenmerk van de melding (voor ontdubbelen van browsermeldingen)."
+                  },
+                  "tijd": {
+                    "$ref": "#/$defs/tijd",
+                    "description": "Moment van de melding."
+                  },
+                  "kamer": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Kamer (id) of leeg."
+                  },
+                  "soort": {
+                    "type": "string",
+                    "description": "Soort: weigering, toegestaan, noodstop, rem_bijna, rem_geraakt, doelslot, beurt of overig."
+                  },
+                  "code": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "Code van de bewaker."
+                  },
+                  "tekst": {
+                    "type": "string",
+                    "description": "De Nederlandse tekst van de bewaker, letterlijk."
+                  }
+                },
+                "required": [
+                  "id",
+                  "tijd",
+                  "kamer",
+                  "soort",
+                  "code",
+                  "tekst"
+                ],
+                "additionalProperties": false
+              },
+              "description": "De laatste meldingen, nieuwste eerst (minstens de laatste 20)."
+            }
+          },
+          "required": [
+            "meldingen"
+          ],
+          "additionalProperties": false,
+          "description": "De inhoud van dit blok. Leeg (null) alleen bij staat 'onbekend'."
+        }
+      },
+      "required": [
+        "bron",
+        "gemeten_op",
+        "gelezen_op",
+        "staat",
+        "melding",
+        "waarden"
+      ],
+      "additionalProperties": false
+    },
+    "beurtverslag": {
+      "type": "object",
+      "properties": {
+        "contract": {
+          "type": "string",
+          "description": "Versie van het contract.",
+          "pattern": "^1\\.\\d+\\.\\d+$"
+        },
+        "voorbeeld": {
+          "type": "boolean",
+          "description": "true alleen bij voorbeelddata."
+        },
+        "kamer": {
+          "type": "string",
+          "description": "Kamer (id)."
+        },
+        "bron": {
+          "type": "string",
+          "description": "Sleutel van de bron (zoals in 'bronnen' van de momentopname)."
+        },
+        "gemeten_op": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/tijd",
+              "description": "Moment waarop het verslag voor het laatst waar was."
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Moment waarop het verslag voor het laatst waar was."
+        },
+        "beurt": {
+          "$ref": "#/$defs/beurt"
+        },
+        "stappen": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stap"
+          },
+          "description": "Alle stappen van de beurt, in volgorde."
+        },
+        "samenvatting": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/samenvatting"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "contract",
+        "voorbeeld",
+        "kamer",
+        "bron",
+        "gemeten_op",
+        "beurt",
+        "stappen",
+        "samenvatting"
+      ],
+      "additionalProperties": false,
+      "description": "Het volledige verslag van één beurt: GET /api/v1/kamers/{kamer}/beurten/{beurt_id}."
+    },
+    "stroom_blok": {
+      "type": "object",
+      "properties": {
+        "pad": {
+          "type": "string",
+          "description": "Welk blok vervangen wordt: 'bovenbalk/<blok>' of 'kamers/<kamer-id>/<blok>'.",
+          "pattern": "^(bovenbalk/(kuma|tests|meldingen)|kamers/[a-z0-9-]+/(instellingen|klok|noodstop|bewaker|rekening|markt|posities|beurten|handelingen|vermogensreeks|live|besluit|strategie))$"
+        },
+        "blok": {
+          "type": "object",
+          "description": "Het hele nieuwe blok, in dezelfde vorm als in de momentopname."
+        }
+      },
+      "required": [
+        "pad",
+        "blok"
+      ],
+      "additionalProperties": false,
+      "description": "Stroombericht 'blok': één blok heeft nieuwe waarden of een nieuwe staat."
+    },
+    "stroom_vers": {
+      "type": "object",
+      "properties": {
+        "metingen": {
+          "type": "array",
+          "description": "De blokken die opnieuw gemeten zijn zonder dat hun waarden veranderden.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pad": {
+                "type": "string",
+                "description": "Welk blok: zelfde schrijfwijze als bij het bericht 'blok'.",
+                "pattern": "^(bovenbalk/(kuma|tests|meldingen)|kamers/[a-z0-9-]+/(instellingen|klok|noodstop|bewaker|rekening|markt|posities|beurten|handelingen|vermogensreeks|live|besluit|strategie))$"
+              },
+              "gemeten_op": {
+                "$ref": "#/$defs/tijd",
+                "description": "Nieuwe meettijd van het blok."
+              },
+              "gelezen_op": {
+                "$ref": "#/$defs/tijd",
+                "description": "Wanneer de verzamelaar de bron las."
+              }
+            },
+            "required": [
+              "pad",
+              "gemeten_op",
+              "gelezen_op"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "metingen"
+      ],
+      "additionalProperties": false,
+      "description": "Stroombericht 'vers': een bron is opnieuw gelezen en de waarden zijn gelijk gebleven. Alleen de meettijd schuift op; staat en waarden blijven. Verandert de staat of een waarde, dan komt er een bericht 'blok'."
+    },
+    "stroom_stap": {
+      "type": "object",
+      "properties": {
+        "kamer": {
+          "type": "string",
+          "description": "Kamer (id)."
+        },
+        "beurt_id": {
+          "type": "string",
+          "description": "De lopende beurt."
+        },
+        "stap": {
+          "$ref": "#/$defs/stap"
+        }
+      },
+      "required": [
+        "kamer",
+        "beurt_id",
+        "stap"
+      ],
+      "additionalProperties": false,
+      "description": "Stroombericht 'stap': een nieuwe of bijgewerkte stap van de lopende beurt."
+    },
+    "stroom_hartslag": {
+      "type": "object",
+      "properties": {
+        "server_tijd": {
+          "$ref": "#/$defs/tijd",
+          "description": "Klok van de server."
+        }
+      },
+      "required": [
+        "server_tijd"
+      ],
+      "additionalProperties": false,
+      "description": "Stroombericht 'hartslag': elke 15 seconden, zodat de voorkant weet dat de verbinding leeft."
+    }
+  }
+}

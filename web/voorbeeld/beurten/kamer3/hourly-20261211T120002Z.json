@@ -1,0 +1,343 @@
+{
+ "contract": "1.0.0",
+ "voorbeeld": true,
+ "kamer": "kamer3",
+ "bron": "kamer3.beurten",
+ "gemeten_op": "2026-12-11T12:18:20Z",
+ "beurt": {
+  "id": "hourly-20261211T120002Z",
+  "gepland_op": "2026-12-11T12:00:00Z",
+  "gestart_op": "2026-12-11T12:00:02Z",
+  "geeindigd_op": "2026-12-11T12:09:14Z",
+  "staat": "klaar",
+  "eindstatus": "COMPLETE",
+  "model": "gpt-6-luna",
+  "redeneerniveau": "max",
+  "besluit": "TRADE",
+  "aanvragen": [
+   {
+    "id": "k3-1211-us500-limiet",
+    "tijd": "2026-12-11T12:06:38Z",
+    "actie": "PLACE",
+    "symbool": "US500.cash",
+    "richting": "BUY",
+    "ordersoort": "LIMIT",
+    "omvang": 2,
+    "instap": 6905,
+    "stop": 6830,
+    "doel": 7040,
+    "risico_usd": 150,
+    "toegestaan": true,
+    "code": "RISK_CHECKS_PASS",
+    "reden": "US500.cash kooplimiet toegestaan: risico $150,00 past binnen $300,00 per trade; samen met de open positie $330,00 tot alle stops, ruimte tot de dagrem $34,20.",
+    "verzonden": true
+   }
+  ]
+ },
+ "stappen": [
+  {
+   "nr": 1,
+   "tijd": "2026-12-11T12:00:02Z",
+   "klaar_op": "2026-12-11T12:00:03Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt gestart door de uurklok."
+   }
+  },
+  {
+   "nr": 2,
+   "tijd": "2026-12-11T12:00:20Z",
+   "klaar_op": "2026-12-11T12:00:21Z",
+   "gereedschap": "memory_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 3,
+   "tijd": "2026-12-11T12:00:24Z",
+   "klaar_op": "2026-12-11T12:00:26Z",
+   "gereedschap": "account",
+   "staat": "klaar",
+   "fout": null,
+   "details": {}
+  },
+  {
+   "nr": 4,
+   "tijd": "2026-12-11T12:00:31Z",
+   "klaar_op": "2026-12-11T12:00:34Z",
+   "gereedschap": "calendar",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "kalender": [
+     {
+      "tijd": "2026-12-11T13:30:00Z",
+      "valuta": "USD",
+      "titel": "Producentenprijzen (PPI), november",
+      "belang": "hoog"
+     },
+     {
+      "tijd": "2026-12-11T14:30:00Z",
+      "valuta": "USD",
+      "titel": "Opening Wall Street",
+      "belang": "midden"
+     }
+    ]
+   }
+  },
+  {
+   "nr": 5,
+   "tijd": "2026-12-11T12:01:02Z",
+   "klaar_op": "2026-12-11T12:01:08Z",
+   "gereedschap": "news",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "groep": "market",
+    "koppen": [
+     {
+      "titel": "DAX hoger na sterke orders industrie",
+      "bron": "Reuters",
+      "tijd": "2026-12-11T09:20:00Z",
+      "url": null
+     },
+     {
+      "titel": "Futures Wall Street vlak vóór producentenprijzen",
+      "bron": "MarketWatch",
+      "tijd": "2026-12-11T11:40:00Z",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "nr": 6,
+   "tijd": "2026-12-11T12:01:30Z",
+   "klaar_op": "2026-12-11T12:01:42Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "DAX hoger na sterke orders industrie",
+     "bron": "Reuters",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T09:20:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 7,
+   "tijd": "2026-12-11T12:02:10Z",
+   "klaar_op": "2026-12-11T12:02:24Z",
+   "gereedschap": "news_read",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "artikel": {
+     "titel": "Futures Wall Street vlak vóór producentenprijzen",
+     "bron": "MarketWatch",
+     "url": null,
+     "gepubliceerd_op": "2026-12-11T11:40:00Z",
+     "volledig": true
+    }
+   }
+  },
+  {
+   "nr": 8,
+   "tijd": "2026-12-11T12:03:01Z",
+   "klaar_op": "2026-12-11T12:03:05Z",
+   "gereedschap": "overview",
+   "staat": "klaar",
+   "fout": null,
+   "details": {}
+  },
+  {
+   "nr": 9,
+   "tijd": "2026-12-11T12:03:20Z",
+   "klaar_op": "2026-12-11T12:03:29Z",
+   "gereedschap": "indicator_scan",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "GER40.cash",
+     "US500.cash",
+     "US100.cash",
+     "UK100.cash",
+     "FRA40.cash"
+    ],
+    "periodes": [
+     "H1",
+     "H4",
+     "D1"
+    ],
+    "indicatoren": [
+     "EMA20",
+     "EMA50",
+     "RSI14",
+     "ADX14"
+    ]
+   }
+  },
+  {
+   "nr": 10,
+   "tijd": "2026-12-11T12:04:02Z",
+   "klaar_op": "2026-12-11T12:04:04Z",
+   "gereedschap": "bars",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "symbolen": [
+     "US500.cash"
+    ],
+    "periodes": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "nr": 11,
+   "tijd": "2026-12-11T12:04:30Z",
+   "klaar_op": "2026-12-11T12:04:38Z",
+   "gereedschap": "web_search",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "zoekopdracht": "NVDA news December 11 2026",
+    "resultaten": []
+   }
+  },
+  {
+   "nr": 12,
+   "tijd": "2026-12-11T12:06:30Z",
+   "klaar_op": "2026-12-11T12:06:38Z",
+   "gereedschap": "trade_request",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "aanvraag": {
+     "id": "k3-1211-us500-limiet",
+     "tijd": "2026-12-11T12:06:38Z",
+     "actie": "PLACE",
+     "symbool": "US500.cash",
+     "richting": "BUY",
+     "ordersoort": "LIMIT",
+     "omvang": 2,
+     "instap": 6905,
+     "stop": 6830,
+     "doel": 7040,
+     "risico_usd": 150,
+     "toegestaan": true,
+     "code": "RISK_CHECKS_PASS",
+     "reden": "US500.cash kooplimiet toegestaan: risico $150,00 past binnen $300,00 per trade; samen met de open positie $330,00 tot alle stops, ruimte tot de dagrem $34,20.",
+     "verzonden": true
+    }
+   }
+  },
+  {
+   "nr": 13,
+   "tijd": "2026-12-11T12:08:29Z",
+   "klaar_op": "2026-12-11T12:08:31Z",
+   "gereedschap": "record_decision",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "besluit": {
+     "actie": "TRADE",
+     "reden": "GER40-long blijft staan; kooplimiet op US500 geplaatst, geldig tot 16:00 Nederlandse tijd.",
+     "horizon": "Tot de beurt van 16:00; de limiet vervalt dan.",
+     "kandidaten": [
+      {
+       "symbool": "GER40.cash",
+       "blijft": true,
+       "reden": "Bestaande long aanhouden."
+      },
+      {
+       "symbool": "US500.cash",
+       "blijft": true,
+       "reden": "Kooplimiet bij terugval naar steun."
+      },
+      {
+       "symbool": "US100.cash",
+       "blijft": false,
+       "reden": "Volgt US500 te nauw."
+      }
+     ],
+     "belemmeringen": []
+    }
+   }
+  },
+  {
+   "nr": 14,
+   "tijd": "2026-12-11T12:08:50Z",
+   "klaar_op": "2026-12-11T12:08:51Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "plan"
+   }
+  },
+  {
+   "nr": 15,
+   "tijd": "2026-12-11T12:08:53Z",
+   "klaar_op": "2026-12-11T12:08:54Z",
+   "gereedschap": "memory_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "soort": "journal"
+   }
+  },
+  {
+   "nr": 16,
+   "tijd": "2026-12-11T12:09:02Z",
+   "klaar_op": "2026-12-11T12:09:05Z",
+   "gereedschap": "report_write",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Kooplimiet US500 geplaatst en toegestaan; GER40-long aangehouden."
+   }
+  },
+  {
+   "nr": 17,
+   "tijd": "2026-12-11T12:09:13Z",
+   "klaar_op": "2026-12-11T12:09:14Z",
+   "gereedschap": "beurt",
+   "staat": "klaar",
+   "fout": null,
+   "details": {
+    "tekst": "Beurt afgerond."
+   }
+  }
+ ],
+ "samenvatting": {
+  "eindstatus": "COMPLETE",
+  "besluit": "TRADE",
+  "duur_s": 552,
+  "tellingen": {
+   "memory_read": 1,
+   "account": 1,
+   "calendar": 1,
+   "news": 1,
+   "news_read": 2,
+   "overview": 1,
+   "indicator_scan": 1,
+   "bars": 1,
+   "web_search": 1,
+   "trade_request": 1,
+   "record_decision": 1,
+   "memory_write": 2,
+   "report_write": 1
+  },
+  "tekst": "Kooplimiet US500 geplaatst en toegestaan; GER40-long aangehouden."
+ }
+}
