@@ -411,6 +411,7 @@ summary { cursor: pointer; color: var(--sub); }
   .balk-rechts { order: 2; flex: 1 1 100%; justify-content: space-between; }
   .balk-midden { order: 3; flex-basis: 100%; overflow-x: auto; scrollbar-width: none; }
   .balk-midden::-webkit-scrollbar { display: none; }
+  .balk-midden .balkknop { flex: none; max-width: none; }
   .balk-tekst { max-width: 30ch; }
   .paneel { left: 8px; right: 8px; padding: 12px; }
   .paneel .tabel { display: block; overflow-x: auto; }
