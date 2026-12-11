@@ -17,7 +17,7 @@ De machineleesbare vorm staat in [`web/contract/cockpit-v1.schema.json`](web/con
 3. **Nooit een gok.** Is een bron weg of onleesbaar, dan is het blok `onbekend` en zijn de waarden leeg. Is een bron te oud, dan is het blok `verouderd`: de laatste waarden blijven zichtbaar, maar duidelijk gemerkt met "verouderd sinds …". De verzamelaar vult nooit een standaardwaarde in.
 4. **Alleen lezen.** De verzamelaar leest bestanden en Kuma en schrijft nergens. Hij kent alleen `GET`. Er is geen adres dat iets aan kamers, bewakers of rekeningen verandert.
 5. **Geen geheimen.** Volledige rekeningnummers verlaten de server nooit: de verzamelaar maskeert ze tot `…` plus de laatste drie cijfers. Geen tokens, wachtwoorden of sleutels in dit contract, in `plek`, of in de repo.
-6. **Letterlijk waar het om woorden gaat.** Redenen van de bewaker, besluiten van de trader, kernregels van de instructie en codes gaan letterlijk door. De verzamelaar en de voorkant vertalen, verkorten of herschrijven ze niet.
+6. **Letterlijk waar het om woorden gaat.** Redenen van de bewaker, besluiten en technische problemen van de trader, kernregels van de instructie en codes gaan letterlijk door. De verzamelaar en de voorkant vertalen, verkorten of herschrijven ze niet.
 
 ## 2. De leesdeur
 
