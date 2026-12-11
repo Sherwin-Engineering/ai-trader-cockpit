@@ -36,7 +36,7 @@ function positie(p, ctx, pad) {
       veld('Doel', aanraakbaar(el('span', { class: 'w', tekst: p.doel == null ? 'geen doel' : prijs(p.doel, p.decimalen) }), h('Doel'))),
       veld('Koers nu', aanraakbaar(el('span', { class: 'w', tekst: prijs(p.koers, p.decimalen) }), h('Koers nu'))),
       veld('Risico tot stop', aanraakbaar(el('span', { class: 'w', tekst: p.risico_tot_stop_usd == null ? 'onbekend' : usd(p.risico_tot_stop_usd) }), h('Risico tot de stop')))),
-    el('footer', { class: 'positie-voet', tekst: `Geopend ${tijdOfDag(p.geopend_op, ctx.nu)} · ticket ${p.id_masker}` }));
+    el('footer', { class: 'positie-voet', tekst: `Geopend ${tijdOfDag(p.geopend_op, ctx.nu)} · ticket ${p.id_masker ?? 'onbekend'}` }));
 }
 
 function order(o, ctx, pad) {
@@ -52,7 +52,7 @@ function order(o, ctx, pad) {
       veld('Doel', aanraakbaar(el('span', { class: 'w', tekst: o.doel == null ? 'geen doel' : prijs(o.doel, o.decimalen) }), h('Doel'))),
       veld('Risico', aanraakbaar(el('span', { class: 'w', tekst: o.risico_usd == null ? 'onbekend' : usd(o.risico_usd) }), h('Risico van de order'))),
       veld('Geldig tot', aanraakbaar(el('span', { class: 'w', tekst: o.geldig_tot ? tijdOfDag(o.geldig_tot, ctx.nu) : 'tot intrekken' }), h('Geldig tot')))),
-    el('footer', { class: 'positie-voet', tekst: `Geplaatst ${tijdOfDag(o.geplaatst_op, ctx.nu)} · ticket ${o.id_masker}` }));
+    el('footer', { class: 'positie-voet', tekst: `Geplaatst ${tijdOfDag(o.geplaatst_op, ctx.nu)} · ticket ${o.id_masker ?? 'onbekend'}` }));
 }
 
 export function teken(ctx) {

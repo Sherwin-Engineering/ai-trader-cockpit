@@ -76,6 +76,9 @@ function tekenBalken() {
       el('strong', { tekst: `Geen verbinding met de verzamelaar${v.sinds ? ` sinds ${tijdOfDag(v.sinds, stand.nu())}` : ''}. ` }),
       'Alles hieronder is de stand van dat moment. De cockpit probeert vanzelf opnieuw te verbinden.'));
   }
+  if (m && !fataal && m.kamers.length === 0) {
+    balken.push(el('div', { class: 'melding melding-alarm', role: 'alert' }, el('strong', { tekst: 'De verzamelaar meldt geen enkele kamer. ' }), 'Er is niets te tonen. Controleer het instellingenbestand van de verzamelaar.'));
+  }
   if (afwijkingen.length) {
     balken.push(el('details', { class: 'melding melding-alarm', role: 'alert' },
       el('summary', {}, el('strong', { tekst: `De gegevens wijken af van contract ${HOOFDVERSIE}.x. ` }), `${afwijkingen.length} ${afwijkingen.length === 1 ? 'afwijking' : 'afwijkingen'}; wat hieronder staat kan onvolledig zijn.`),

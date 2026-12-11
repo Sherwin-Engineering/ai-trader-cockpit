@@ -10,7 +10,7 @@ const paden = (ctx, namen) => namen.map((n) => (n.includes('/') ? n : `kamers/${
 
 /**
  * Een waarde uit één blok. `fn` krijgt de waarden van het blok en geeft tekst (of een element) terug.
- * Geeft `fn` null, dan staat er een streepje: de bron kent die waarde niet.
+ * Geeft `fn` null (of alleen een streepje), dan staat er een streepje: de bron is gelezen maar kent die waarde niet.
  */
 export function w(ctx, naam, titel, fn, opties = {}) {
   const l = ctx.lees(naam);
@@ -19,7 +19,9 @@ export function w(ctx, naam, titel, fn, opties = {}) {
     return aanraakbaar(el(opties.tag ?? 'span', { class: ['w', 'w-onbekend', opties.class], tekst: opties.leeg ?? 'onbekend' }), beschrijving);
   }
   const inhoud = fn(l.w);
-  return aanraakbaar(el(opties.tag ?? 'span', { class: ['w', l.staat === 'verouderd' && 'w-oud', inhoud == null && 'w-leeg', opties.class] }, inhoud ?? STREEP), beschrijving);
+  const leeg = inhoud == null || inhoud === STREEP;
+  if (leeg) beschrijving.tekst ??= 'De bron is gelezen, maar geeft voor deze waarde niets door.';
+  return aanraakbaar(el(opties.tag ?? 'span', { class: ['w', l.staat === 'verouderd' && 'w-oud', leeg && 'w-leeg', opties.class] }, inhoud ?? STREEP), beschrijving);
 }
 
 /** Een waarde die de cockpit zelf uitrekent uit meerdere blokken. `tekst` is null als een bouwsteen ontbreekt. */

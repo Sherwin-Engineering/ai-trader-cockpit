@@ -51,7 +51,7 @@ Blijft de hartslag 45 seconden weg, dan toont de voorkant "geen verbinding met d
 - **Tijd.** Altijd UTC in ISO 8601 met `Z` (`2026-12-11T12:18:20Z`). De voorkant toont Nederlandse tijd (Europe/Amsterdam).
 - **Geld.** Dollars als getal met punt (`10038.82`). De voorkant schrijft `$10.038,82`, `+$611,03` en `−$372,38`, zoals Kompas.
 - **Grenzen zijn positieve getallen.** `dagrem_usd: 300` betekent een maximaal dagverlies van $300; de voorkant tekent het minteken.
-- **Leeg is `null`, nooit een verzonnen waarde.** Elk veld is altijd aanwezig; onbekend is `null` waar het type dat toelaat. Alleen in `stap.details` zijn onderdelen aanwezig naar gelang het gereedschap.
+- **Leeg is `null`, nooit een verzonnen waarde.** Elk veld is altijd aanwezig; onbekend is `null` waar het type dat toelaat. Alleen in `stap.details` zijn onderdelen aanwezig naar gelang het gereedschap. De voorkant toont een leeg veld als een streepje (—) met bij aanraken "de bron geeft voor deze waarde niets door"; een bron die helemaal ontbreekt toont hij als *onbekend*. Waar leeg iets betekent (geen stop, geen doel, geen vervaltijd) staat dat bij het veld.
 - **Ruwe codes blijven ruw.** `PLACE`, `BUY`, `WAIT`, `COMPLETE`, `RISK_CHECKS_PASS`: de verzamelaar geeft door wat de bron schrijft. De voorkant zet er een Nederlands woord bij en toont een onbekende code ongewijzigd.
 - **Gemeten en gelezen.** `gemeten_op` is het moment waarop de waarden waar waren *volgens de bron* (bij een meting: de tijd in de meting; bij een instellingenbestand: de laatste geslaagde lezing). `gelezen_op` is het moment waarop de verzamelaar het voor het laatst probeerde.
 - **Verouderd.** Een blok is verouderd als de verzamelaar dat zegt (`staat`), óf als de voorkant ziet dat `gemeten_op` ouder is dan `max_leeftijd_s` van de bron. De voorkant rekent met de klok van de server (`server_tijd` en de hartslag), niet met de klok van de telefoon.
@@ -320,8 +320,8 @@ Open posities en wachtende orders met instap, stop en doel. Alleen uit de live b
 | `orders[].eenheid` | tekst, of leeg | Eenheid van de omvang. |  |
 | `orders[].decimalen` | geheel getal, of leeg | Aantal decimalen van de prijs van deze markt. |  |
 | `orders[].prijs` | getal | Orderprijs. |  |
-| `orders[].stop` | getal, of leeg | Stop. |  |
-| `orders[].doel` | getal, of leeg | Koersdoel. |  |
+| `orders[].stop` | getal, of leeg | Stop; leeg = geen stop. |  |
+| `orders[].doel` | getal, of leeg | Koersdoel; leeg = geen doel. |  |
 | `orders[].risico_usd` | getal, of leeg | Risico tot de stop in dollars. |  |
 | `orders[].geplaatst_op` | tijdstip | Moment van plaatsen. |  |
 | `orders[].geldig_tot` | tijdstip, of leeg | Vervaltijd; leeg = geen vervaltijd. |  |

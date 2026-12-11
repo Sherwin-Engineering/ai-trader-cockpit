@@ -25,7 +25,7 @@ function bronDeel(stand, pad) {
   const rijen = [];
   const rij = (label, tekst, klasse) => rijen.push(el('div', { class: ['wolk-rij', klasse] }, el('span', { class: 'wolk-label', tekst: label }), el('span', { class: 'wolk-tekst', tekst })));
   rij('Bron', bron?.naam ?? blok?.bron ?? pad);
-  if (bron) rij('Plek', `${SOORT[bron.soort] ?? bron.soort} · ${bron.plek}`);
+  if (bron) rij('Plek', `${SOORT[bron.soort] ?? bron.soort} · ${bron.plek ?? 'plek niet opgegeven'}`);
   if (blok?.gemeten_op) rij('Gemeten', `${dagTijd(blok.gemeten_op)}:${tijdSec(blok.gemeten_op).slice(-2)} · ${leeftijd(s.leeftijd_s)} geleden`);
   if (blok?.gelezen_op) rij('Gelezen', `${tijdSec(blok.gelezen_op)} door de verzamelaar`);
   if (bron) rij('Verversing', `elke ${tussenpoos(bron.verversing_s)} · verouderd na ${tussenpoos(bron.max_leeftijd_s)}`);

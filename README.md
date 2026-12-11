@@ -57,6 +57,15 @@ npm test
 | `tests/stand.test.mjs` | hoe berichten uit de stroom de stand bijwerken; de naspeler van de voorbeelddata |
 | `tests/voorbeeldserver.test.mjs` | alleen GET, alleen 127.0.0.1, niets buiten `web/`, de stroom houdt zich aan het contract |
 | `tests/voorkant.test.mjs` | niets van buiten geladen, tekst nooit als HTML, de voorkant stuurt nooit iets terug, nummers gemaskeerd, geen geheimen in de repo |
+| `tests/varianten.test.mjs` | 54 varianten van de voorbeelddata die het contract toestaat (bronnen weg of verouderd, lege waarden, lege lijsten, mengsels): de afleidingen geven steeds een nette uitkomst en nooit een gok |
+
+Daarnaast is er een **kliktest in een echte browser** (optioneel, alleen voor ontwikkelen; vraagt Playwright met Chromium op de eigen machine, hoort niet op de server):
+
+```bash
+npm run kliktest
+```
+
+Hij voedt de voorkant met dezelfde 54 varianten en klikt alles aan: de zeven weergaven, de uren van de tijdlijn, de grafiekkeuzes, de beurtkiezer, de bronwolkjes en de bovenbalk. Elke paginafout en elke lege waarde die als code op het scherm lekt (`null`, `undefined`, `NaN`) telt als fout. Met `node hulp/kliktest.mjs --momentopname pad.json` doet hij hetzelfde op een eigen, opgenomen momentopname: handig zodra de verzamelaar echte gegevens levert.
 
 ## Mappen
 
@@ -74,6 +83,8 @@ hulp/
   maak-voorbeeld.mjs             maakt web/voorbeeld            (npm run voorbeeld)
   contract-doc.mjs               zet de veldtabellen in CONTRACT.md  (npm run contract-doc)
   voorbeeldserver.mjs            voorbeelddata over de adressen van de verzamelaar  (npm start)
+  varianten.mjs                  maakt varianten van een momentopname die het contract toestaat (voor de tests)
+  kliktest.mjs                   klikt de voorkant door in een browser, op elke variant  (npm run kliktest, optioneel)
 tests/
 ```
 

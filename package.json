@@ -8,6 +8,7 @@
     "test": "node --test",
     "voorbeeld": "node hulp/maak-voorbeeld.mjs",
     "contract-doc": "node hulp/contract-doc.mjs",
-    "start": "node hulp/voorbeeldserver.mjs"
+    "start": "node hulp/voorbeeldserver.mjs",
+    "kliktest": "node hulp/kliktest.mjs"
   }
 }

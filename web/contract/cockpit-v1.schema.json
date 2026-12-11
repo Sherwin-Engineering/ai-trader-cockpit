@@ -1797,14 +1797,14 @@
                       "number",
                       "null"
                     ],
-                    "description": "Stop."
+                    "description": "Stop; leeg = geen stop."
                   },
                   "doel": {
                     "type": [
                       "number",
                       "null"
                     ],
-                    "description": "Koersdoel."
+                    "description": "Koersdoel; leeg = geen doel."
                   },
                   "risico_usd": {
                     "type": [
