@@ -30,11 +30,14 @@ const HANDELING = { positie_geopend: 'Positie geopend', limiet_geplaatst: 'Limie
 
 /** Eén dag als rij van uurblokken met bolletjes. `kies(uur)` wordt aangeroepen bij aanraken. */
 export function uurRij(rij, { gekozen = null, kies, compact = false } = {}) {
-  return el('div', { class: ['uren', compact && 'uren-compact'], role: 'list' }, rij.uren.map((u) => {
+  // Zomer- en wintertijd: een dag van 23 uur laat het ontbrekende uur open, een dag van 25 uur krijgt een vakje erbij.
+  const dubbelUur = new Set(rij.uren.map((u) => u.uur)).size !== rij.uren.length;
+  return el('div', { class: ['uren', compact && 'uren-compact'], role: 'list', stijl: dubbelUur ? { 'grid-template-columns': `repeat(${rij.uren.length}, minmax(0, 1fr))` } : null }, rij.uren.map((u) => {
     const zichtbaar = u.stippen.slice(0, 3);
     const titel = `${String(u.uur).padStart(2, '0')}:00 · ${BLOK_UITLEG[u.soort][0]}${u.loopt && u.soort !== 'loopt' ? ' · loopt nu' : ''}${u.problemen.length ? ` · ${u.problemen.length} ${u.problemen.length === 1 ? 'technisch probleem' : 'technische problemen'}` : ''}${u.stippen.length ? ` · ${u.stippen.length} ${u.stippen.length === 1 ? 'handeling' : 'handelingen'}` : ''}`;
     return el('button', {
       type: 'button', role: 'listitem', class: ['uur', gekozen === u.u && 'is-gekozen'], title: titel, 'aria-label': titel,
+      stijl: dubbelUur ? null : { 'grid-column': String(u.uur + 1) },
       op: { click: () => kies?.(u) },
     },
       el('span', { class: ['uurblok', `uurblok-${u.soort}`, u.loopt && 'uurblok-nu', u.nu && 'is-dit-uur', u.problemen.length && 'heeft-probleem'] }),

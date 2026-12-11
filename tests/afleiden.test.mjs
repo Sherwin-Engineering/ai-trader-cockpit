@@ -233,3 +233,14 @@ test('technische problemen van een beurt komen op het uurblok', () => {
   assert.equal(fout.technische_problemen, null);
   assert.equal(kamer(m, 'demo').live.waarden.technische_problemen, null, 'een lopende beurt heeft de kop nog niet geschreven');
 });
+
+test('de tijdlijn volgt de Nederlandse klok, ook als die verspringt', () => {
+  const lees = () => ({ w: null, staat: 'onbekend' });
+  const uren = (nu) => tijdlijn(lees, Date.parse(nu), 1)[0].uren.map((u) => u.uur);
+  // wintertijd gaat in: het uur van 02:00 komt twee keer voor, de dag telt 25 uur
+  assert.deepEqual(uren('2026-10-25T12:00:00Z').slice(0, 5), [0, 1, 2, 2, 3]);
+  assert.equal(uren('2026-10-25T12:00:00Z').length, 25);
+  // zomertijd gaat in: het uur van 02:00 bestaat niet, de dag telt 23 uur
+  assert.deepEqual(uren('2027-03-28T12:00:00Z').slice(0, 4), [0, 1, 3, 4]);
+  assert.equal(uren('2027-03-28T12:00:00Z').length, 23);
+});

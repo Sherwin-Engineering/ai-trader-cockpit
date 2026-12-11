@@ -34,7 +34,7 @@ test('bij elke variant geven de afleidingen een nette uitkomst en nooit een gok'
       }
       const rijen = tijdlijn(s.lees, ctx.nu, 3);
       assert.equal(rijen.length, 3, `${waar} tijdlijn`);
-      for (const rij of rijen) assert.equal(rij.uren.length, 24, `${waar} tijdlijn ${rij.dag}`);
+      for (const rij of rijen) assert.equal(rij.uren.length, 24, `${waar} tijdlijn ${rij.datum}`);
       assert.equal(typeof handtekening(kamer, ctx), 'string');
     }
     assert.equal(urgentie(m.kamers, statussen).length, m.kamers.length, naam);
